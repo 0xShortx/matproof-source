@@ -1,0 +1,212 @@
+model CsrdDisclosure {
+  id              String       @id @default(dbgenerated("generate_prefixed_cuid('csd'::text)"))
+  esrsStandard    EsrsStandard
+  disclosureRef   String
+  disclosureTitle String?
+
+  // Content
+  narrativeResponse String?
+  dataPoints        Json?
+  xbrlTags          Json?
+
+  // ESRS template metadata (populated when seeded from DMA)
+  esrsParagraph      String?
+  requiredDataPoints String[] @default([])
+  isQuantitative     Boolean  @default(false)
+
+  // Status
+  status CsrdDisclosureStatus @default(not_started)
+
+  // Evidence
+  evidenceS3Keys String[]
+  evidenceNotes  String?
+
+  // Review
+  reviewedById String?
+  reviewedAt   DateTime?
+  reviewNotes  String?
+
+  // Dates
+  reportingYear Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relationships
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, esrsStandard, disclosureRef, reportingYear])
+  @@index([organizationId])
+  @@index([esrsStandard])
+  @@index([status])
+}
+
+model CsrdGovernance {
+  id            String @id @default(dbgenerated("generate_prefixed_cuid('csg'::text)"))
+  reportingYear Int
+
+  // GOV-1: Board composition & sustainability oversight
+  boardHasSustainabilityOversight Boolean @default(false)
+  sustainabilityCommitteeExists   Boolean @default(false)
+  boardSustainabilityExpertise    String?
+
+  // GOV-2: Sustainability matters in strategy
+  sustainabilityIntegratedInStrategy Boolean @default(false)
+  strategyNotes                      String?
+
+  // GOV-3: Incentive schemes
+  sustainabilityLinkedIncentives Boolean @default(false)
+  incentiveDetails               String?
+
+  // GOV-4: Due diligence
+  dueDiligenceProcessExists Boolean @default(false)
+  dueDiligenceDescription   String?
+
+  // GOV-5: Risk management
+  sustainabilityRisksInERM Boolean @default(false)
+  ermIntegrationNotes      String?
+
+  // Additional ESRS 2 fields
+  stakeholderEngagementProcess String?
+  materialImpactsDescription   String?
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, reportingYear])
+  @@index([organizationId])
+}
+
+model CsrdOwnGhg {
+  id            String @id @default(dbgenerated("generate_prefixed_cuid('cog'::text)"))
+  reportingYear Int
+
+  // Scope 1
+  scope1Total   Float?
+  scope1Sources Json?
+  scope1Method  String?
+
+  // Scope 2
+  scope2LocationBased Float?
+  scope2MarketBased   Float?
+  scope2Sources       Json?
+  scope2Method        String?
+
+  // Targets
+  reductionTargetPct  Float?
+  reductionTargetYear Int?
+  baselineYear        Int?
+  baselineEmissions   Float?
+
+  // Verification
+  isVerified   Boolean   @default(false)
+  verifierName String?
+  verifiedAt   DateTime?
+
+  // Notes
+  methodologyNotes String?
+  exclusionNotes   String?
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, reportingYear])
+  @@index([organizationId])
+}
+
+// --- CSRD Own-Company Enums ---
+
+enum EsrsStandard {
+  esrs_2
+  esrs_e1
+  esrs_e2
+  esrs_e3
+  esrs_e4
+  esrs_e5
+  esrs_s1
+  esrs_s2
+  esrs_s3
+  esrs_s4
+  esrs_g1
+}
+
+enum CsrdDisclosureStatus {
+  not_started
+  in_progress
+  draft
+  under_review
+  approved
+  published
+}
+
+model CsrdOwnScope3 {
+  id                   String               @id @default(dbgenerated("generate_prefixed_cuid('cos'::text)"))
+  reportingYear        Int
+  category             Scope3Category
+  activityAmount       Float
+  activityUnit         String
+  emissionFactorKgCo2e Float
+  emissionFactorSource String
+  totalEmissionsTco2e  Float
+  calculationMethod    GhgCalculationMethod @default(spend_based)
+  dataQuality          EsgDataQuality       @default(no_data)
+  isMaterialCategory   Boolean              @default(false)
+  notes                String?
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, reportingYear, category])
+  @@index([organizationId])
+  @@index([reportingYear])
+}
+
+model CsrdAssuranceEngagement {
+  id                    String                    @id @default(dbgenerated("generate_prefixed_cuid('cae'::text)"))
+  reportingYear         Int
+  assuranceProvider     String
+  assuranceLevel        CsrdAssuranceLevel        @default(limited)
+  status                AssuranceEngagementStatus @default(not_started)
+  scope                 String?
+  findings              Json?
+  certificateS3Key      String?
+  engagementLetterS3Key String?
+  startDate             DateTime?
+  completedDate         DateTime?
+  notes                 String?
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, reportingYear])
+  @@index([organizationId])
+}
+
+enum AssuranceEngagementStatus {
+  not_started
+  planning
+  fieldwork
+  review
+  completed
+  signed_off
+}

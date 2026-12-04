@@ -1,0 +1,269 @@
+{
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "description": "Proves that public zones enforce HTTPS, use a modern TLS floor, and that account access requires two-factor authentication.",
+  "category": "Infrastructure",
+  "logoUrl": "https://img.logo.dev/cloudflare.com",
+  "docsUrl": "https://developers.cloudflare.com/api/",
+  "baseUrl": "https://api.cloudflare.com/client/v4",
+  "authConfig": {
+    "type": "api_key",
+    "config": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer ",
+      "setupInstructions": "1. Open the Cloudflare dashboard, then My Profile, then API Tokens.\n2. Create a token with these read permissions: Zone.Zone Settings Read, Zone.Zone Read, Zone.DNSSEC Read, Account.Account Settings Read, Account.Members Read.\n3. Copy the token. Cloudflare shows it once."
+    }
+  },
+  "capabilities": [
+    "checks"
+  ],
+  "isActive": false,
+  "checks": [
+    {
+      "checkSlug": "always_use_https",
+      "name": "Zones redirect HTTP to HTTPS",
+      "description": "Every zone must force plain HTTP requests to HTTPS. Traffic that stays on HTTP exposes session cookies and credentials in transit.",
+      "defaultSeverity": "high",
+      "taskMapping": "frk_tt_68406f411fe27e47a0d6d5f3",
+      "definition": {
+        "steps": [
+          {
+            "type": "fetchPages",
+            "path": "/zones",
+            "as": "zones",
+            "pagination": {
+              "strategy": "page",
+              "perPage": 50,
+              "dataPath": "result"
+            }
+          },
+          {
+            "type": "forEach",
+            "collection": "zones",
+            "itemAs": "zone",
+            "resourceType": "zone",
+            "resourceIdPath": "zone.id",
+            "steps": [
+              {
+                "type": "fetch",
+                "path": "/zones/{{zone.id}}/settings/always_use_https",
+                "as": "setting",
+                "dataPath": "result",
+                "onError": "skip"
+              }
+            ],
+            "skipWhen": {
+              "field": "setting",
+              "operator": "notExists"
+            },
+            "conditions": [
+              {
+                "field": "setting.value",
+                "operator": "eq",
+                "value": "on"
+              }
+            ],
+            "onPass": {
+              "title": "{{zone.name}} forces HTTPS",
+              "description": "Always Use HTTPS is on, so HTTP requests are redirected.",
+              "resourceType": "zone",
+              "resourceId": "{{zone.id}}"
+            },
+            "onFail": {
+              "title": "{{zone.name}} serves plain HTTP",
+              "description": "Always Use HTTPS is off, so requests can complete over an unencrypted connection.",
+              "resourceType": "zone",
+              "resourceId": "{{zone.id}}",
+              "severity": "high",
+              "remediation": "Open the zone, then SSL/TLS, then Edge Certificates, and turn on Always Use HTTPS."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "checkSlug": "min_tls_version",
+      "name": "Zones require TLS 1.2 or higher",
+      "description": "TLS 1.0 and 1.1 are deprecated and fail most audit baselines. Every zone must set its minimum version to 1.2 or 1.3.",
+      "defaultSeverity": "high",
+      "taskMapping": "frk_tt_68406f411fe27e47a0d6d5f3",
+      "definition": {
+        "steps": [
+          {
+            "type": "fetchPages",
+            "path": "/zones",
+            "as": "zones",
+            "pagination": {
+              "strategy": "page",
+              "perPage": 50,
+              "dataPath": "result"
+            }
+          },
+          {
+            "type": "forEach",
+            "collection": "zones",
+            "itemAs": "zone",
+            "resourceType": "zone",
+            "resourceIdPath": "zone.id",
+            "steps": [
+              {
+                "type": "fetch",
+                "path": "/zones/{{zone.id}}/settings/min_tls_version",
+                "as": "setting",
+                "dataPath": "result",
+                "onError": "skip"
+              }
+            ],
+            "skipWhen": {
+              "field": "setting",
+              "operator": "notExists"
+            },
+            "conditions": [
+              {
+                "field": "setting.value",
+                "operator": "in",
+                "value": [
+                  "1.2",
+                  "1.3"
+                ]
+              }
+            ],
+            "onPass": {
+              "title": "{{zone.name}} requires TLS {{setting.value}}",
+              "description": "The zone rejects handshakes below TLS 1.2.",
+              "resourceType": "zone",
+              "resourceId": "{{zone.id}}"
+            },
+            "onFail": {
+              "title": "{{zone.name}} accepts obsolete TLS",
+              "description": "The minimum TLS version is below 1.2, so deprecated protocol versions are still accepted.",
+              "resourceType": "zone",
+              "resourceId": "{{zone.id}}",
+              "severity": "high",
+              "remediation": "Open the zone, then SSL/TLS, then Edge Certificates, and set Minimum TLS Version to 1.2."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "checkSlug": "dnssec_enabled",
+      "name": "Zones have DNSSEC active",
+      "description": "DNSSEC signs DNS answers so a resolver can detect a forged record. Without it, a poisoned answer can redirect a whole domain.",
+      "defaultSeverity": "medium",
+      "definition": {
+        "steps": [
+          {
+            "type": "fetchPages",
+            "path": "/zones",
+            "as": "zones",
+            "pagination": {
+              "strategy": "page",
+              "perPage": 50,
+              "dataPath": "result"
+            }
+          },
+          {
+            "type": "forEach",
+            "collection": "zones",
+            "itemAs": "zone",
+            "resourceType": "zone",
+            "resourceIdPath": "zone.id",
+            "steps": [
+              {
+                "type": "fetch",
+                "path": "/zones/{{zone.id}}/dnssec",
+                "as": "dnssec",
+                "dataPath": "result",
+                "onError": "skip"
+              }
+            ],
+            "skipWhen": {
+              "field": "dnssec",
+              "operator": "notExists"
+            },
+            "conditions": [
+              {
+                "field": "dnssec.status",
+                "operator": "eq",
+                "value": "active"
+              }
+            ],
+            "onPass": {
+              "title": "DNSSEC is active on {{zone.name}}",
+              "description": "DNS answers for this zone are signed.",
+              "resourceType": "zone",
+              "resourceId": "{{zone.id}}"
+            },
+            "onFail": {
+              "title": "DNSSEC is not active on {{zone.name}}",
+              "description": "DNS answers for this zone are unsigned, so a resolver cannot detect a forged record.",
+              "resourceType": "zone",
+              "resourceId": "{{zone.id}}",
+              "severity": "medium",
+              "remediation": "Open the zone, then DNS, then Settings, enable DNSSEC, and publish the DS record at the registrar."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "checkSlug": "members_two_factor",
+      "name": "Account members use two-factor authentication",
+      "description": "Cloudflare controls DNS and TLS for every domain on the account. A member without a second factor is a single stolen password away from full control.",
+      "defaultSeverity": "critical",
+      "taskMapping": "frk_tt_68406cd9dde2d8cd4c463fe0",
+      "variables": [
+        {
+          "id": "account_id",
+          "label": "Account ID",
+          "type": "text",
+          "required": true,
+          "helpText": "Found on the Cloudflare dashboard overview page, in the right sidebar."
+        }
+      ],
+      "definition": {
+        "steps": [
+          {
+            "type": "fetchPages",
+            "path": "/accounts/{{variables.account_id}}/members",
+            "as": "members",
+            "pagination": {
+              "strategy": "page",
+              "perPage": 50,
+              "dataPath": "result"
+            }
+          },
+          {
+            "type": "forEach",
+            "collection": "members",
+            "itemAs": "member",
+            "resourceType": "account_member",
+            "resourceIdPath": "member.id",
+            "conditions": [
+              {
+                "field": "member.user.two_factor_authentication_enabled",
+                "operator": "truthy"
+              }
+            ],
+            "onPass": {
+              "title": "{{member.user.email}} has two-factor authentication",
+              "description": "The member cannot sign in with a password alone.",
+              "resourceType": "account_member",
+              "resourceId": "{{member.id}}"
+            },
+            "onFail": {
+              "title": "{{member.user.email}} has no second factor",
+              "description": "This member can reach the account with a password alone, and the account controls DNS and TLS for every domain on it.",
+              "resourceType": "account_member",
+              "resourceId": "{{member.id}}",
+              "severity": "critical",
+              "remediation": "Ask the member to enable two-factor authentication under My Profile, then Authentication. Enforce it for everyone under Account, then Members, then Enforce 2FA."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

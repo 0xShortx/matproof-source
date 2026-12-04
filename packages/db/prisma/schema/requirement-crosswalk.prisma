@@ -1,0 +1,55 @@
+// Cross-framework requirement mapping (e.g., ISO 42001 ↔ EU AI Act).
+//
+// Lives at the FrameworkEditorRequirement level (NOT Control level) so the
+// mapping is org-agnostic: the same ISO 42001 Clause 6.1.4 ↔ AI Act Art. 27
+// crosswalk is true for every org that has both frameworks enabled.
+//
+// Coverage is computed at query time. A requirement is "inherited-covered"
+// when a crosswalk with evidenceInheritance: full points TO it from a
+// requirement that has approved evidence. We do NOT auto-create shadow
+// EvidenceLinks — keeps the audit trail honest (every EvidenceLink is one
+// a human created) and avoids the orphan-control problem if the target
+// framework has no Control mapping yet.
+
+model RequirementCrosswalk {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('cwlk'::text)"))
+
+  sourceRequirementId String
+  sourceRequirement   FrameworkEditorRequirement @relation("CrosswalkSource", fields: [sourceRequirementId], references: [id], onDelete: Cascade)
+
+  targetRequirementId String
+  targetRequirement   FrameworkEditorRequirement @relation("CrosswalkTarget", fields: [targetRequirementId], references: [id], onDelete: Cascade)
+
+  evidenceInheritance EvidenceInheritance @default(full)
+
+  // Why this mapping exists, in plain language. Surfaced in the UI on
+  // requirement detail so customers (and auditors) can sanity-check.
+  rationale String?
+
+  // Notes from the regulatory curator who established the mapping.
+  // Not user-facing by default.
+  curatorNotes String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([sourceRequirementId, targetRequirementId])
+  @@index([sourceRequirementId])
+  @@index([targetRequirementId])
+}
+
+enum EvidenceInheritance {
+  // Evidence satisfying the source fully satisfies the target — no extra
+  // artifacts needed. UI shows the requirement as covered.
+  full
+
+  // Evidence is relevant but the target requirement is stricter and likely
+  // needs additional artifacts. UI shows the requirement as partially covered
+  // with a "review needed" indicator.
+  partial
+
+  // Mapped for discoverability/audit only; no automatic coverage propagates.
+  // Use when two requirements address the same theme but the auditor must
+  // form their own judgement.
+  none
+}

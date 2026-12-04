@@ -1,0 +1,58 @@
+service: matproof-editor
+image: 0xshortx/matproof-editor
+
+servers:
+  web:
+    - <SERVER_IP>
+
+proxy:
+  hosts:
+    - editor.matproof.com
+  ssl: true
+  app_port: 3000
+  healthcheck:
+    path: /
+    interval: 3
+    timeout: 30
+
+registry:
+  server: ghcr.io
+  username: 0xShortx
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch:
+    - arm64
+  remote: ssh://root@<SERVER_IP>
+  cache:
+    type: registry
+    options: mode=max
+    image: 0xshortx/matproof-editor-build-cache
+  dockerfile: Dockerfile.kamal.editor
+  context: .
+  args:
+    NEXT_PUBLIC_API_URL: https://api.matproof.com
+    NEXT_PUBLIC_BETTER_AUTH_URL: https://app.matproof.com
+    # ERB-evaluated at deploy time. Per the env.secret/clear gotcha,
+    # builder.args under `secret:` silently bakes the literal string;
+    # ERB is the only path that actually substitutes the value.
+    NEXT_PUBLIC_SENTRY_DSN: <%= ENV['NEXT_PUBLIC_SENTRY_DSN'] %>
+    SENTRY_AUTH_TOKEN: <%= ENV['SENTRY_AUTH_TOKEN'] %>
+    NEXT_PUBLIC_GIT_SHA: <%= ENV['GITHUB_SHA'] %>
+
+env:
+  clear:
+    NODE_ENV: production
+    PORT: "3000"
+    HOSTNAME: "0.0.0.0"
+    NEXT_PUBLIC_API_URL: https://api.matproof.com
+    NEXT_PUBLIC_BETTER_AUTH_URL: https://app.matproof.com
+    BACKEND_API_URL: http://matproof-api-web:3333
+    ALLOWED_ADMIN_DOMAINS: matproof.com,example.com
+    NEXT_PUBLIC_SENTRY_DSN: <%= ENV['NEXT_PUBLIC_SENTRY_DSN'] %>
+  secret:
+    - DATABASE_URL
+    - AUTH_SECRET
+
+retain_containers: 2

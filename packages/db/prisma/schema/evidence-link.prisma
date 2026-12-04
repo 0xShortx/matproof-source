@@ -1,0 +1,31 @@
+model EvidenceLink {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('evl'::text)"))
+
+  evidenceSubmissionId String
+  evidenceSubmission   EvidenceSubmission @relation(fields: [evidenceSubmissionId], references: [id], onDelete: Cascade)
+
+  controlId String
+  control   Control @relation(fields: [controlId], references: [id], onDelete: Cascade)
+
+  // Optional: link to specific requirement within a framework instance
+  // If null, evidence applies to the control generally
+  requirementMapId String?
+  requirementMap   RequirementMap? @relation(fields: [requirementMapId], references: [id], onDelete: Cascade)
+
+  note String? // e.g. "Proves annual pen test per Art. 25(1)"
+
+  linkedById String
+  linkedBy   Member @relation("EvidenceLinkCreatedBy", fields: [linkedById], references: [id])
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  // Explicit map: prod's 63-char truncation of the auto-generated name differs
+  // from what current Prisma emits. Pinning the name avoids false drift.
+  @@unique([evidenceSubmissionId, controlId, requirementMapId], map: "EvidenceLink_evidenceSubmissionId_controlId_requirementMapId_ke")
+  @@index([controlId])
+  @@index([requirementMapId])
+  @@index([organizationId])
+}

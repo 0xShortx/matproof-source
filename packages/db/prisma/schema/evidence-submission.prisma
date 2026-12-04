@@ -1,0 +1,59 @@
+enum EvidenceSubmissionStatus {
+  pending
+  approved
+  rejected
+}
+
+enum EvidenceCategory {
+  documentation // Policy PDFs, procedure docs
+  operational // Logs, incident reports, meeting minutes
+  configuration // RBAC exports, firewall rules, system configs
+  testing // Pen tests, DR tests, backup restore tests
+  certification // ISO certs, SOC2 reports, vendor attestations
+  automated // Cloud check results, continuous monitoring
+}
+
+enum EvidenceFormType {
+  board_meeting
+  it_leadership_meeting
+  risk_committee_meeting
+  meeting
+  access_request
+  whistleblower_report
+  penetration_test
+  rbac_matrix
+  infrastructure_inventory
+  employee_performance_evaluation
+
+  /// A page in the customer's own Confluence that documents a control.
+  /// The submission holds a snapshot taken at approval plus a live link, so the
+  /// evidence survives the page being edited, restricted or deleted.
+  confluence_page
+}
+
+model EvidenceSubmission {
+  id           String                   @id @default(dbgenerated("generate_prefixed_cuid('es'::text)"))
+  formType     EvidenceFormType
+  status       EvidenceSubmissionStatus @default(pending)
+  data         Json
+  category     EvidenceCategory?
+  validUntil   DateTime?
+  reviewReason String?
+  submittedAt  DateTime                 @default(now())
+  reviewedAt   DateTime?
+  createdAt    DateTime                 @default(now())
+  updatedAt    DateTime                 @updatedAt
+
+  submittedById  String
+  submittedBy    Member         @relation("EvidenceSubmittedBy", fields: [submittedById], references: [id])
+  reviewedById   String?
+  reviewedBy     Member?        @relation("EvidenceReviewedBy", fields: [reviewedById], references: [id])
+  organizationId String
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  findings       Finding[]
+  evidenceLinks  EvidenceLink[]
+
+  @@index([organizationId])
+  @@index([organizationId, formType])
+  @@index([submittedById])
+}

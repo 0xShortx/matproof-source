@@ -1,0 +1,110 @@
+/// Append-only change ledger for AI systems, with a substantial-modification
+/// verdict attached to every entry.
+///
+/// EU AI Act Art. 111 grandfathers high-risk AI systems that were lawfully
+/// placed on the market before the applicable compliance date — but ONLY for
+/// as long as the design remains unchanged. A significant change in design
+/// pulls the system back into full scope, and under Art. 43(4) a substantial
+/// modification requires a fresh conformity assessment.
+///
+/// For an ML system "design unchanged" is fragile by construction: retraining,
+/// fine-tuning, swapping a base model or changing a data source can each cross
+/// the line. The provider therefore has to be able to answer, at any time and
+/// for any past date, "did this change void our exemption, and why?".
+/// Annex IV §6 requires exactly this record — a description of changes made
+/// through the system's lifecycle.
+///
+/// Append-only by convention: the application only ever INSERTs. The one
+/// permitted UPDATE is a human reviewer signing off a verdict
+/// (`reviewedById` / `reviewedAt`), which records a decision rather than
+/// rewriting history. Mirrors AssetChangeLog.
+model AiSystemChangeLog {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('aicl'::text)"))
+
+  /// Nullable + SetNull so the ledger survives AiSystem deletion — a
+  /// market surveillance authority can ask about a system that was
+  /// withdrawn. The `before` snapshot still carries name + purpose.
+  aiSystemId String?   @map("ai_system_id")
+  aiSystem   AiSystem? @relation(fields: [aiSystemId], references: [id], onDelete: SetNull)
+
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  /// Who made the change. NULL when the mutation was system-driven — a
+  /// scheduled connector sync, an integration handler, a seed.
+  changedById String? @map("changed_by_id")
+  changedBy   Member? @relation("AiSystemChangeLogChangedBy", fields: [changedById], references: [id])
+
+  /// What kind of change. Free string with these canonical values:
+  ///   "created"                — first INSERT of the AiSystem
+  ///   "updated"                — generic field update
+  ///   "classification_changed" — risk category / Annex III category moved
+  ///   "model_version_changed"  — base model, family or version swapped
+  ///   "training_data_changed"  — training data source or provenance moved
+  ///   "performance_changed"    — declared accuracy / robustness metrics moved
+  ///   "oversight_changed"      — human oversight arrangement changed
+  ///   "connector_sync"         — drift detected by a connector re-sync
+  ///   "deleted"                — AiSystem removed
+  changeType String @map("change_type")
+
+  /// JSON snapshots for diff. `before` is null on "created", `after` is null
+  /// on "deleted".
+  before Json?
+  after  Json?
+
+  /// Top-level field names that changed, so the UI can render a compact diff
+  /// without parsing both snapshots.
+  changedFields String[] @map("changed_fields")
+
+  /// Substantial-modification assessment for THIS change, produced by the
+  /// deterministic rule engine in apps/api/src/ai-systems/substantial-modification.ts.
+  ///
+  /// Deliberately NOT LLM-generated: a verdict may have to be defended to a
+  /// notified body or a market surveillance authority, so it must be
+  /// reproducible and explainable. The LLM drafts the Annex IV §6 narrative
+  /// from these rows; it never renders the verdict.
+  verdict AiModificationVerdict @default(needs_review)
+
+  /// Human-readable justification citing the article(s) relied on.
+  rationale String?
+
+  /// Rule ids that fired, e.g. ["intended_purpose", "accuracy_delta"].
+  /// Empty when the verdict is `none`.
+  triggeredBy String[] @map("triggered_by")
+
+  /// Reviewer sign-off. A `substantial` verdict blocks the Annex IV document
+  /// (status -> needs_update) until a human confirms or overrides it.
+  reviewedById String? @map("reviewed_by_id")
+  reviewedBy   Member? @relation("AiSystemChangeLogReviewedBy", fields: [reviewedById], references: [id])
+  reviewedAt   DateTime? @map("reviewed_at")
+
+  changedAt DateTime @default(now()) @map("changed_at")
+
+  @@index([aiSystemId, changedAt(sort: Desc)])
+  @@index([organizationId, changedAt(sort: Desc)])
+  @@index([organizationId, verdict])
+  @@index([changedById])
+  @@map("ai_system_change_log")
+}
+
+/// Outcome of the substantial-modification assessment.
+///
+/// `needs_review` is the FAIL-CLOSED default: an unmapped or ambiguous change
+/// surfaces for human judgement rather than silently recording `none`. In a
+/// compliance product a false "nothing changed" is the expensive direction of
+/// error — it is the answer that quietly voids an Art. 111 exemption.
+enum AiModificationVerdict {
+  /// No compliance-relevant field moved.
+  none
+
+  /// Compliance-relevant fields moved, but not in a way that engages
+  /// Chapter III Section 2 requirements or the intended purpose.
+  minor
+
+  /// Crosses the Art. 3(23) substantial-modification line — triggers a fresh
+  /// conformity assessment under Art. 43(4) and voids Art. 111 grandfathering.
+  substantial
+
+  /// Could not be assessed deterministically. Requires human review.
+  needs_review
+}

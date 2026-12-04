@@ -1,0 +1,15 @@
+{
+  "slug": "hibob",
+  "name": "HiBob",
+  "description": "Sync employees from HiBob (Bob) - the modern HR platform for dynamic companies",
+  "category": "HR & People",
+  "authType": "api_key",
+  "docsUrl": "https://apidocs.hibob.com/reference/getting-started",
+  "capabilities": [
+    "sync"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

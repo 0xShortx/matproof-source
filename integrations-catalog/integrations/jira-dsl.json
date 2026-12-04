@@ -1,0 +1,22 @@
+{
+  "slug": "jira-dsl",
+  "name": "Jira",
+  "description": "Declarative port of the hand-written Jira manifest. Reports projects with no issue security levels configured.",
+  "category": "Development",
+  "authType": "basic",
+  "docsUrl": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "dynamic",
+  "status": "unverified",
+  "checkCount": 1,
+  "checks": [
+    {
+      "slug": "project_permissions",
+      "name": "Project Permission Review",
+      "description": "Check Jira project permission schemes for overly permissive access configurations",
+      "defaultSeverity": "medium"
+    }
+  ]
+}

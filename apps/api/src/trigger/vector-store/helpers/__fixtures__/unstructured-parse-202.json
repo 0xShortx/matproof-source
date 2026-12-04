@@ -1,0 +1,12 @@
+{
+  "id": "00dd9aaa-2525-4dbe-aa7d-8bd560838c3b",
+  "status": "queued",
+  "poll_url": "/api/v2/jobs/00dd9aaa-2525-4dbe-aa7d-8bd560838c3b",
+  "prompt": null,
+  "source": {
+    "file_id": "unst-probe-8fe3f51b.pdf",
+    "filename": "unst-probe.pdf",
+    "mimetype": "application/pdf",
+    "expires_at": "2026-12-05T08:50:29.134887Z"
+  }
+}

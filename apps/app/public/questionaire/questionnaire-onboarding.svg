@@ -1,0 +1,30 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI-assisted security questionnaire illustration">
+  <!-- Decorative onboarding illustration (not an interactive uploader).
+       Brand-green line art on transparent bg so it reads on light + dark. -->
+  <g stroke="#1f6b52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- back document -->
+    <rect x="96" y="70" width="150" height="196" rx="12" fill="#1f6b52" fill-opacity="0.05"/>
+    <!-- front document -->
+    <rect x="132" y="104" width="150" height="196" rx="12" fill="#ffffff" fill-opacity="0.9"/>
+    <!-- folded corner -->
+    <path d="M244 104 v34 h34" fill="none"/>
+    <!-- question lines -->
+    <line x1="156" y1="150" x2="234" y2="150"/>
+    <line x1="156" y1="176" x2="258" y2="176"/>
+    <line x1="156" y1="202" x2="222" y2="202"/>
+    <line x1="156" y1="228" x2="252" y2="228"/>
+    <!-- answered checkmarks -->
+    <circle cx="150" cy="150" r="7"/>
+    <path d="M147 150 l2.5 2.5 l4 -5" stroke-width="2.4"/>
+    <circle cx="150" cy="176" r="7"/>
+    <path d="M147 176 l2.5 2.5 l4 -5" stroke-width="2.4"/>
+    <!-- AI sparkle badge -->
+    <g transform="translate(268 236)">
+      <circle cx="0" cy="0" r="34" fill="#1f6b52" fill-opacity="0.08"/>
+      <path d="M0 -18 L4.5 -4.5 L18 0 L4.5 4.5 L0 18 L-4.5 4.5 L-18 0 L-4.5 -4.5 Z" fill="#1f6b52" fill-opacity="0.9" stroke="none"/>
+    </g>
+    <!-- small sparkles -->
+    <path d="M300 120 l0 -16 M300 120 l0 16 M300 120 l-14 0 M300 120 l14 0" stroke-width="2.4"/>
+    <path d="M110 300 l0 -11 M110 300 l0 11 M110 300 l-10 0 M110 300 l10 0" stroke-width="2.4"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+{
+  "slug": "aikido",
+  "name": "Aikido Security",
+  "description": "Connect Aikido Security to monitor vulnerabilities, code security, and compliance status across your repositories and infrastructure.",
+  "category": "Security",
+  "authType": "oauth2",
+  "docsUrl": "https://docs.matproof.com/integrations/aikido",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 3,
+  "checks": [
+    {
+      "slug": "open_security_issues",
+      "name": "No Open Security Issues",
+      "description": "Verify that there are no open high or critical security vulnerabilities detected by Aikido",
+      "defaultSeverity": "high"
+    },
+    {
+      "slug": "code_repository_scanning",
+      "name": "Code Repositories Actively Scanned",
+      "description": "Verify that all code repositories are being actively scanned for vulnerabilities",
+      "defaultSeverity": "medium"
+    },
+    {
+      "slug": "issue_count_threshold",
+      "name": "Issue Count Within Threshold",
+      "description": "Verify that the total number of open security issues is within acceptable limits",
+      "defaultSeverity": "medium"
+    }
+  ]
+}

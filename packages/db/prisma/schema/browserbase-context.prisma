@@ -1,0 +1,266 @@
+/// Stores Browserbase context IDs for browser-based automation
+/// One context per organization - shared like a normal browser
+model BrowserbaseContext {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('bbc'::text)"))
+
+  /// Organization that owns this browser context
+  organizationId String       @unique
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  /// Browserbase context ID from their API
+  contextId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
+}
+
+/// Auth state for one website identity, backed by a Browserbase context.
+///
+/// Phase 1 is deliberately session-only: the signed-in state lives in the
+/// Browserbase context's own cookie jar and nothing else. We store NO password
+/// and NO TOTP seed — a lapsed session is repaired by the customer signing in
+/// again through the live browser, not by us replaying credentials.
+///
+/// The `vault*` columns are placeholders for a later phase that may take
+/// credential custody (encrypted via CredentialVaultService, the same path that
+/// already holds OAuth client secrets). They exist now so adding that is a
+/// provider swap rather than another migration. They must stay null until that
+/// decision is explicitly made.
+model BrowserAuthProfile {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('bap'::text)"))
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  /// Vendor host this identity belongs to, normalized (e.g. "console.aws.amazon.com").
+  hostname String
+  /// The username/email the customer signed in as. Empty string when the vendor
+  /// never revealed one (SSO handoff), which is why it defaults rather than
+  /// being nullable — it participates in the uniqueness constraint.
+  loginIdentity String @default("")
+  displayName   String
+
+  /// The vendor's own label for the identifier field (e.g. "IAM username"),
+  /// detected at connect time, so reconnect prompts show the real field name
+  /// instead of a generic "username".
+  identifierLabel String?
+
+  /// Browserbase context holding the signed-in cookie jar.
+  contextId String
+
+  status           BrowserAuthProfileStatus @default(unverified)
+  lastVerifiedAt   DateTime?
+  lastAuthCheckUrl String?
+  blockedReason    String?
+
+  /// Outcome of the most recent connect attempt — a stable code, a
+  /// human-readable detail, and when it happened. Persisted so a "can't
+  /// connect" support ticket can be diagnosed from this row alone instead of
+  /// from ephemeral run logs. Diagnostic breadcrumb, NOT live state: `status`
+  /// is the live state.
+  lastSignInOutcome String?
+  lastSignInDetail  String?
+  lastSignInAt      DateTime?
+
+  /// Reserved for a future credential-custody phase. Null in Phase 1.
+  vaultProvider        String?
+  vaultExternalItemRef String?
+  vaultConnectionId    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  automations BrowserAutomation[]
+  runs        BrowserAutomationRun[]
+
+  @@unique([organizationId, hostname, loginIdentity])
+  @@index([organizationId])
+  @@index([organizationId, hostname])
+  @@index([status])
+}
+
+/// Browser automation configuration linked to a task
+model BrowserAutomation {
+  id          String  @id @default(dbgenerated("generate_prefixed_cuid('bau'::text)"))
+  name        String
+  description String?
+
+  /// Task this automation belongs to
+  taskId String
+  task   Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  /// Connection this automation signs in through. Nullable so removing a
+  /// connection leaves the automation in place needing a re-bind, rather than
+  /// deleting the customer's configuration.
+  profileId String?
+  profile   BrowserAuthProfile? @relation(fields: [profileId], references: [id], onDelete: SetNull)
+
+  /// Starting URL for the automation
+  targetUrl String
+
+  /// Natural language instruction for the AI agent
+  instruction String
+
+  /// Optional natural-language criteria used to evaluate whether the
+  /// automation's outcome satisfies the auditor's requirement.
+  /// When null, runs don't produce a pass/fail verdict — only a screenshot.
+  evaluationCriteria String?
+
+  /// Whether automation is enabled for scheduled runs
+  isEnabled Boolean @default(false)
+
+  /// How often this automation should run when enabled. The Trigger.dev
+  /// scheduler ticks every cron interval but skips individual automations
+  /// whose lastRunAt + scheduleFrequency hasn't elapsed yet. See
+  /// apps/api/src/trigger/shared/is-due-today.ts.
+  scheduleFrequency TaskFrequency @default(daily)
+
+  /// Wall-clock UTC timestamp of the last successful run. Null = never run.
+  /// Used by isDueToday() to decide whether to fire on this cron tick.
+  lastRunAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  runs BrowserAutomationRun[]
+
+  @@index([taskId])
+  @@index([profileId])
+}
+
+/// Records of browser automation executions
+model BrowserAutomationRun {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('bar'::text)"))
+
+  /// Parent automation
+  automationId String
+  automation   BrowserAutomation @relation(fields: [automationId], references: [id], onDelete: Cascade)
+
+  /// Connection this run signed in through, if any.
+  profileId String?
+  profile   BrowserAuthProfile? @relation(fields: [profileId], references: [id], onDelete: SetNull)
+
+  /// Execution status
+  status BrowserAutomationRunStatus @default(pending)
+
+  /// Timestamps
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  /// Duration in milliseconds
+  durationMs Int?
+
+  /// Screenshot URL in S3 (if successful)
+  screenshotUrl String?
+
+  /// Evaluation result - whether the automation fulfilled the task requirements
+  evaluationStatus BrowserAutomationEvaluationStatus?
+
+  /// AI explanation of why it passed or failed
+  evaluationReason String?
+
+  /// Error message (if failed)
+  error String?
+
+  /// Stable failure metadata. `error` is a human string that changes with
+  /// wording; these drive retry policy, UI copy and repair prompts, so they
+  /// must stay machine-readable.
+  failureCode   BrowserAutomationFailureCode?
+  failureStage  BrowserAutomationFailureStage?
+  attemptCount  Int                            @default(1)
+  blockedReason String?
+
+  /// Where the browser ended up — the single most useful field when diagnosing
+  /// "it captured the wrong page" (usually a redirect to a login screen).
+  finalUrl String?
+
+  createdAt DateTime @default(now())
+
+  @@index([automationId])
+  @@index([profileId])
+  @@index([status])
+  @@index([failureCode])
+  @@index([createdAt])
+}
+
+enum BrowserAutomationEvaluationStatus {
+  pass
+  fail
+}
+
+enum BrowserAutomationRunStatus {
+  pending
+  running
+  completed
+  failed
+  /// Ran, but could not proceed without a human (expired session, captcha,
+  /// vendor challenge). Distinct from `failed`, which means we tried and the
+  /// evidence genuinely was not there.
+  blocked
+}
+
+enum BrowserAuthProfileStatus {
+  unverified
+  verified
+  needs_reauth
+  blocked
+}
+
+enum BrowserAutomationFailureCode {
+  needs_reauth
+  needs_user_action
+  rate_limited
+  captcha_blocked
+  timeout
+  browser_session_lost
+  evaluation_failed
+  unknown
+}
+
+enum BrowserAutomationFailureStage {
+  auth
+  navigation
+  action
+  screenshot
+  evaluation
+  upload
+  session
+  unknown
+}
+
+/// A Browserbase context created for a connect attempt that has not yet been
+/// bound to a BrowserAuthProfile.
+///
+/// Exists so an abandoned connect can be cleaned up. The context may already
+/// hold a live, signed-in vendor session — the customer can reach the sign-in
+/// step and then close the tab — and the cookie jar IS the credential, since
+/// Phase 1 stores no password. Left alone it is an authenticated session nobody
+/// owns and nothing will ever revoke.
+///
+/// Why a table rather than asking Browserbase what is unused: contexts are a
+/// flat, account-wide namespace shared with other projects, and Browserbase
+/// cannot tell us which belong to which organization. Cleanup driven from their
+/// side would need an endpoint that accepts an arbitrary context id, which is a
+/// cross-tenant delete waiting to happen. Recording ownership at creation time
+/// is what makes deletion provably safe.
+///
+/// A row here means "created, not yet bound". Binding deletes the row (see
+/// BrowserAuthProfileService.upsertProfile); the sweep deletes rows — and their
+/// contexts — that stayed unbound past the TTL.
+model PendingBrowserContext {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('pbc'::text)"))
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  /// Browserbase context id. Unique: one row per context, so a retry cannot
+  /// orphan a duplicate record pointing at the same jar.
+  contextId String @unique
+
+  createdAt DateTime @default(now())
+
+  @@index([organizationId])
+  @@index([createdAt])
+}

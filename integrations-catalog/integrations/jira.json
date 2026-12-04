@@ -1,0 +1,22 @@
+{
+  "slug": "jira",
+  "name": "Jira",
+  "description": "Connect Jira to monitor project workflows, issue tracking, and development practices.",
+  "category": "Development",
+  "authType": "api_key",
+  "docsUrl": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 1,
+  "checks": [
+    {
+      "slug": "project_permissions",
+      "name": "Project Permission Review",
+      "description": "Check Jira project permission schemes for overly permissive access configurations",
+      "defaultSeverity": "medium"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+model AiSystem {
+  id           String               @id @default(dbgenerated("generate_prefixed_cuid('ais'::text)"))
+  name         String
+  description  String?
+  provider     String?
+  providerType AiSystemProviderType @default(third_party)
+  purpose      String?
+  version      String?
+
+  // EU AI Act Classification
+  riskCategory     AiRiskCategory      @default(not_classified)
+  annexIiiCategory AiAnnexIiiCategory?
+  status           AiSystemStatus      @default(draft)
+
+  // Conformity & Compliance
+  conformityStatus     AiConformityStatus @default(not_started)
+  technicalDocStatus   AiDocStatus        @default(not_started)
+  euDatabaseRegistered Boolean            @default(false)
+  euDatabaseId         String?
+
+  // Human Oversight & Transparency
+  humanOversightType        AiHumanOversightType?
+  transparencyObligationMet Boolean               @default(false)
+
+  // EU Declaration of Conformity — Annex V fields (Regulation (EU) 2024/1689)
+  systemReference       String? // Annex V(1)/(4): unique traceable reference (serial / deployment id)
+  processesPersonalData Boolean @default(false) // Annex V(5): drives the GDPR-conformity statement
+  providerAddress       String? // Annex V(2): provider legal address
+  authorisedRepName     String? // Annex V(2): authorised representative (providers outside the EU)
+  authorisedRepAddress  String? // Annex V(2): authorised representative address
+
+  // GPAI Model Classification (Art. 51-55)
+  //
+  // NULLABLE on purpose. These were `Boolean @default(false)`, so a system
+  // built on a model our catalog does not know was recorded as "not a GPAI
+  // model" — as a fact — and the entire Art. 51-55 obligation set silently
+  // vanished from that customer's compliance picture. There was no way to
+  // express "we do not know", which is the honest answer for an unmatched
+  // model. NULL now means exactly that, and the UI surfaces it for review.
+  isGpaiModel             Boolean?
+  gpaiHasSystemicRisk     Boolean?
+  gpaiEstimatedFlops      String? // e.g., ">10^25"
+  gpaiModelCardUrl        String? // Link to model card
+  gpaiTrainingDataSummary String? // Art. 53(1)(d) training data summary
+  gpaiCopyrightPolicy     Boolean @default(false) // Art. 53(1)(c)
+
+  // Post-Market Monitoring (Art. 72)
+  postMarketMonitoringEnabled Boolean   @default(false)
+  postMarketMonitoringPlan    Json? // PMM plan document
+  nextMonitoringReviewAt      DateTime? // Next scheduled review
+  lastMonitoringReviewAt      DateTime? // Last completed review
+
+  // AI-powered classification suggestion
+  classificationSuggestion Json?
+  classificationConfidence Float?
+
+  // Auto-discovery (Phase 3 of EU AI Act plan)
+  // Populated when an AiSystem row is created by an integration handler
+  // (OpenAI, Anthropic, HuggingFace, W&B, etc.) instead of by a human.
+  // The (organizationId, externalSource, externalId) unique key makes
+  // discovery upserts idempotent across re-syncs.
+  externalSource AiSystemExternalSource?
+  externalId     String? // Provider's model/deployment ID
+  discoveredAt   DateTime? // First seen by integration
+  lastSyncedAt   DateTime? // Last successful integration sync
+
+  // Dates
+  deployedAt     DateTime?
+  lastAssessedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relationships
+  organizationId        String
+  organization          Organization             @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  conformityAssessments AiConformityAssessment[]
+  annexIvDocument       AnnexIvDocument?
+  frias                 Fria[]
+  risks                 Risk[]
+  incidents             ICTIncident[]
+  // Shadow-AI signals sanctioned into this registry entry
+  shadowAiSignals       ShadowAiSignal[] @relation("AiSystemShadowSignals")
+  // Append-only change ledger + substantial-modification verdicts (Art. 111 / 43(4))
+  changeLogs            AiSystemChangeLog[]
+  // Persisted connector configs driving unattended Annex IV syncing
+  annexIvConnectorConfigs AnnexIvConnectorConfig[]
+
+  @@unique([organizationId, externalSource, externalId])
+  @@index([organizationId])
+  @@index([riskCategory])
+  @@index([status])
+  @@index([externalSource, externalId])
+}
+
+model AiConformityAssessment {
+  id             String                       @id @default(dbgenerated("generate_prefixed_cuid('aca'::text)"))
+  assessmentType AiConformityAssessmentType   @default(internal)
+  status         AiConformityAssessmentStatus @default(not_started)
+
+  // Checklist steps stored as JSON array of { id, title, description, completed, completedAt }
+  steps Json @default("[]")
+
+  // Declaration & CE
+  declarationGenerated   Boolean   @default(false)
+  declarationGeneratedAt DateTime?
+  ceMarkingApplied       Boolean   @default(false)
+  ceMarkingAppliedAt     DateTime?
+
+  // Document generation
+  evidenceS3Keys    String[]
+  declarationS3Key  String?
+  technicalDocS3Key String?
+  signatory         String?
+  signatoryRole     String?
+  standardsApplied  String[]
+
+  // Notified body (for third-party assessments)
+  notifiedBodyName  String?
+  notifiedBodyId    String?
+  certificateNumber String?
+
+  // EU Declaration of Conformity — Annex V(8): place of issue
+  placeOfIssue String?
+
+  notes String?
+
+  // Live conformity-checklist generation tracking. Set by
+  // ai-systems.service.classify() after tasks.trigger() returns the
+  // runId; cleared by conformity-checklist-task on both success and
+  // failure paths. UI polls
+  // GET /v1/ai-systems/:id/conformity-checklist/run-status while
+  // triggerRunId is non-null. Same pattern as Fria.triggerRunId.
+  triggerRunId        String?
+  generationStartedAt DateTime?
+
+  // Dates
+  startedAt   DateTime?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relationships
+  aiSystemId     String
+  aiSystem       AiSystem     @relation(fields: [aiSystemId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([aiSystemId])
+  @@index([organizationId])
+}
+
+// --- Enums ---
+
+enum AiSystemProviderType {
+  in_house
+  third_party
+  open_source
+  modified_third_party
+}
+
+enum AiRiskCategory {
+  not_classified
+  prohibited
+  high_risk
+  limited_risk
+  minimal_risk
+}
+
+enum AiAnnexIiiCategory {
+  biometric
+  critical_infrastructure
+  education_vocational
+  employment_workers
+  essential_services
+  law_enforcement
+  migration_asylum
+  justice_democracy
+}
+
+enum AiSystemStatus {
+  draft
+  in_review
+  active
+  retired
+  suspended
+}
+
+enum AiConformityStatus {
+  not_started
+  in_progress
+  compliant
+  non_compliant
+  exempt
+}
+
+enum AiDocStatus {
+  not_started
+  in_progress
+  complete
+  needs_update
+}
+
+enum AiHumanOversightType {
+  human_in_the_loop
+  human_on_the_loop
+  human_in_command
+  none
+}
+
+enum AiConformityAssessmentType {
+  internal
+  third_party
+  notified_body
+}
+
+enum AiConformityAssessmentStatus {
+  not_started
+  in_progress
+  passed
+  failed
+  expired
+}
+
+enum AiSystemExternalSource {
+  openai
+  anthropic
+  huggingface
+  wandb
+  bedrock
+  vertex_ai
+  azure_openai
+  databricks
+  sagemaker
+  mistral
+  // Shadow-AI discovery: a tool sanctioned from endpoint / OAuth signal.
+  shadow_device
+  shadow_oauth
+}

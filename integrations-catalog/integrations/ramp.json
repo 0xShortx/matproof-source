@@ -1,0 +1,15 @@
+{
+  "slug": "ramp",
+  "name": "Ramp",
+  "description": "Sync employees from Ramp to your organization members",
+  "category": "HR & People",
+  "authType": "oauth2",
+  "docsUrl": "https://docs.ramp.com/developer-api/v1/authorization",
+  "capabilities": [
+    "sync"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

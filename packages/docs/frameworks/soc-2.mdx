@@ -1,0 +1,142 @@
+---
+title: "SOC 2"
+description: "SOC 2 Type I and Type II compliance and audit readiness in Matproof"
+---
+
+# SOC 2
+
+## Overview
+
+SOC 2 (System and Organization Controls 2) is a widely recognized auditing standard developed by the AICPA (American Institute of Certified Public Accountants). It evaluates an organization's controls related to security, availability, processing integrity, confidentiality, and privacy of customer data.
+
+SOC 2 reports are particularly important for SaaS companies, cloud service providers, and any organization that stores or processes customer data. Many enterprise buyers require SOC 2 reports before signing contracts.
+
+### Type I vs Type II
+
+| Aspect | Type I | Type II |
+|--------|--------|---------|
+| Scope | Control design at a point in time | Control design and operating effectiveness over a period |
+| Duration | Snapshot (single date) | Typically 6-12 months |
+| Value | Confirms controls exist | Confirms controls work consistently |
+| Common use | First-time SOC 2, quick proof | Ongoing assurance, enterprise sales |
+
+### Who Needs It
+
+- SaaS companies selling to enterprise customers
+- Cloud service providers and managed service providers
+- Data centers and hosting providers
+- Any organization handling sensitive customer data
+- Companies entering the US market that need to demonstrate security maturity
+
+## Trust Services Criteria
+
+SOC 2 is organized around five Trust Services Criteria (TSC). Security is always required; the others are optional based on your services.
+
+### Security (Common Criteria - Required)
+
+The foundation of every SOC 2 report. Covers protection of information and systems against unauthorized access, disclosure, damage, and disruption:
+
+- **CC1:** Control environment - governance, organizational structure, accountability
+- **CC2:** Communication and information - internal and external communication of policies
+- **CC3:** Risk assessment - identifying and assessing risks to objectives
+- **CC4:** Monitoring activities - ongoing and periodic evaluation of controls
+- **CC5:** Control activities - policies and procedures to mitigate risks
+- **CC6:** Logical and physical access - authentication, authorization, physical security
+- **CC7:** System operations - monitoring, incident detection, response
+- **CC8:** Change management - infrastructure, software, and process changes
+- **CC9:** Risk mitigation - vendor management, business disruption response
+
+### Availability (Optional)
+
+Systems are available for operation and use as committed:
+- System capacity planning and monitoring
+- Disaster recovery and business continuity
+- Incident response for availability events
+- Performance monitoring and SLA management
+
+### Processing Integrity (Optional)
+
+System processing is complete, valid, accurate, timely, and authorized:
+- Input validation and error handling
+- Processing completeness checks
+- Output reconciliation
+- Data quality monitoring
+
+### Confidentiality (Optional)
+
+Information designated as confidential is protected:
+- Data classification policies
+- Encryption at rest and in transit
+- Access restrictions for confidential data
+- Secure disposal procedures
+
+### Privacy (Optional)
+
+Personal information is collected, used, retained, disclosed, and disposed of in accordance with commitments:
+- Privacy notice and consent
+- Data collection limitations
+- Use, retention, and disposal policies
+- Access and disclosure controls
+
+## How Matproof Helps
+
+### Control Mapping
+- All Trust Services Criteria pre-mapped to actionable controls
+- Select which TSC categories apply to your organization
+- Cross-mapping to ISO 27001 and other frameworks for organizations managing multiple standards
+- Gap analysis showing readiness for each criterion
+
+### Evidence Collection
+- Automated evidence gathering from connected integrations:
+  - Cloud providers (AWS, Azure, GCP) for infrastructure controls
+  - Identity providers for access management evidence
+  - CI/CD tools for change management records
+  - Monitoring tools for system operations evidence
+- Evidence is continuously refreshed - not just collected once
+- Each piece of evidence is linked to specific TSC controls
+
+### Policy Templates
+- SOC 2-aligned policy templates for all common criteria areas
+- Information security policy, access control policy, change management policy, incident response plan, and more
+- AI-assisted customization to match your organization's specific practices
+- Version control and approval workflows
+
+### Audit Preparation
+- Readiness assessment showing your current posture per criterion
+- Control matrix export formatted for your auditor
+- Evidence packages organized by TSC category
+- Missing evidence alerts with remediation guidance
+- Auditor access portal for secure evidence sharing
+
+### Continuous Monitoring
+- Real-time monitoring of control effectiveness
+- Alerts when controls drift out of compliance
+- Automated evidence refresh on configurable schedules
+- Dashboard showing compliance posture over time (critical for Type II)
+
+## SOC 2 Audit Timeline
+
+| Phase | Duration | What Happens |
+|-------|----------|-------------|
+| Readiness assessment | 2-4 weeks | Identify gaps, remediate issues |
+| Type I (if applicable) | 4-6 weeks | Auditor reviews control design |
+| Observation period | 6-12 months | Controls operate and evidence accumulates (Type II) |
+| Type II audit | 4-8 weeks | Auditor tests operating effectiveness |
+| Report issuance | 2-4 weeks | Auditor prepares and issues the report |
+
+## Getting Started
+
+1. Select **SOC 2** as a framework during onboarding
+2. Choose which Trust Services Criteria apply to your services
+3. Review the gap analysis and address any findings
+4. Connect integrations to begin automated evidence collection
+5. Share access with your auditor when ready
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" href="/quickstart">
+    Set up SOC 2 compliance in Matproof
+  </Card>
+  <Card title="Integrations" href="/integrations">
+    Connect your tools for automated evidence
+  </Card>
+</CardGroup>

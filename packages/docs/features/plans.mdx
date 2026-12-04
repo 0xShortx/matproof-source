@@ -1,0 +1,124 @@
+---
+title: "Plans & Pricing"
+description: "Compare Matproof Free, Starter, Professional, and Enterprise plans."
+---
+
+# Plans & Pricing
+
+Matproof offers four plans. New organisations start a 14-day trial with no credit card up front; during the trial the organisation runs with Starter limits. Pick a plan before the trial ends to keep working without interruption.
+
+| Plan | Price (monthly) | Price (yearly) | Frameworks | Team members | Integrations |
+|---|---|---|---|---|---|
+| **Free** | €0 | €0 | 1 | 3 | 0 |
+| **Starter** | €480 / mo | €384 / mo (€4,608 / yr) | 1 | 10 | 10 |
+| **Professional** | €1,200 / mo | €960 / mo (€11,520 / yr) | 3 | 50 | 100 |
+| **Enterprise** | Custom | Custom | Unlimited | Unlimited | Unlimited + API |
+
+> The **Free** plan is intentionally minimal — most organisations go straight into the 14-day trial. Free is the safe default for accounts where billing has lapsed or no plan has been chosen.
+
+## What's Included
+
+### Free
+
+- 1 compliance framework
+- Up to 3 team members
+- Compliance dashboard and gap analysis
+- View-only access to controls and tasks
+- Community support
+
+### Starter — €480/mo or €384/mo billed yearly
+
+Everything in Free, plus:
+
+- Up to 10 team members
+- 10 integrations
+- Basic evidence automation
+- Policy templates library
+- Email support
+
+### Professional — €1,200/mo or €960/mo billed yearly
+
+Everything in Starter, plus:
+
+- Up to 3 frameworks
+- Up to 50 team members
+- 100 integrations
+- Advanced evidence automation
+- AI policy generator
+- Vendor risk management
+- Trust center
+- Priority support
+
+### Enterprise — Custom
+
+Everything in Professional, plus:
+
+- Unlimited frameworks (including custom frameworks)
+- Unlimited team members
+- Unlimited integrations and API access
+- Enterprise evidence automation
+- Advanced vendor risk and TPRM
+- Custom trust center
+- Dedicated success manager
+- SSO / SAML
+- Optional self-hosting
+
+## Trial
+
+Every new organisation starts on a **14-day trial** with no credit card required. A banner counts down the remaining days. The trial window is managed in Stripe: extending it or ending it early happens there, and the app mirrors the date. When the trial ends without a plan, the organisation falls back to the Free plan.
+
+## Included in every plan
+
+- **AI provider choice** — Under Settings → AI provider an admin picks where the platform's AI runs: **Standard** (OpenAI and Anthropic) or **Mistral AI** (Paris, EU). The choice applies to all AI features of the organisation. It is included in every plan.
+- **EU data residency for search** — Vector search embeddings run on an EU provider for every plan. Organisations with Confidential AI Mode get embeddings inside the attested enclave as well.
+
+## Penetration testing
+
+Penetration testing is a separate subscription, independent of the compliance plan. Manage it under Settings → Billing.
+
+| Tier | Price | Included |
+|---|---|---|
+| **Pentest Starter** | €299 / month | 3 full pentest runs per month, GitHub App with auto-created issues, up to 50 target URLs per scan, PDF / Markdown / SARIF / JSON export, SOC 2 / ISO 27001 / DORA / NIS2 mapping |
+| **Pentest Growth** | €799 / month | 10 runs per month (additional runs €149 each), Cloud (AWS) and Mobile agents, continuous schedules, authenticated scanning, webhook delivery, priority support |
+| **Pentest Enterprise** | From €2,499 / month | Custom scope, dedicated environments, custom evidence mapping |
+
+Organisations that received penetration testing through an invite, a trial or a manual activation by Matproof see it as active under Billing without a Stripe subscription.
+
+## Add-on modules
+
+These modules are activated per organisation by Matproof after a conversation. Billing shows which ones are active and offers a contact link for the rest.
+
+| Module | What it does |
+|---|---|
+| **Cloud Security Posture** | CSPM across AWS, Azure and GCP; misconfigurations become framework evidence |
+| **Shadow AI Discovery** | Finds AI tools in use across the organisation and brings them under governance |
+| **Threat-Led Scenario Testing** | Runs ATT&CK kill chains for DORA Art. 25 scenario testing |
+| **Confidential AI Mode** | Inference and embeddings run in an EU attested enclave (AMD SEV-SNP). When active it takes precedence over the AI provider choice |
+
+## Metered limits
+
+- **Security questionnaires** — 5 per month (Starter), 50 per month (Professional), unlimited (Enterprise)
+- **Device agent endpoints** — included; volume pricing on Enterprise
+
+## Self-Hosting
+
+Enterprise customers can self-host Matproof on their own infrastructure. See [Self-Hosting](/self-hosting/docker) for the Docker deployment guide and the EU sovereignty story.
+
+## Frequently Asked Questions
+
+**Can I switch plans?** Yes — upgrade or downgrade any time from Settings > Billing. Upgrades are pro-rated; downgrades take effect at the end of the current billing period.
+
+**Do you offer non-profit or startup pricing?** Yes, contact sales@matproof.com.
+
+**What payment methods do you accept?** Credit card via Stripe (all major cards). Enterprise customers can pay by SEPA bank transfer or invoice.
+
+**Are prices in USD or EUR?** Prices are in EUR. USD-denominated billing is available on request for Enterprise customers.
+
+<CardGroup cols={2}>
+  <Card title="Start your trial" href="https://app.matproof.com">
+    Spin up an organization in under 5 minutes
+  </Card>
+  <Card title="Contact sales" href="mailto:sales@matproof.com">
+    Talk to us about Enterprise pricing
+  </Card>
+</CardGroup>

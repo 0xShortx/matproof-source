@@ -1,0 +1,40 @@
+{
+  "slug": "github",
+  "name": "GitHub",
+  "description": "Connect GitHub to monitor repository security, branch protection, and organization settings.",
+  "category": "Development",
+  "authType": "oauth2",
+  "docsUrl": "https://docs.matproof.com/integrations/github",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 4,
+  "checks": [
+    {
+      "slug": "branch_protection",
+      "name": "Branch Protection Enabled",
+      "description": "Verify that default branches have protection rules configured",
+      "defaultSeverity": "high"
+    },
+    {
+      "slug": "dependabot_enabled",
+      "name": "Dependabot Security Updates Enabled",
+      "description": "Verify that Dependabot security updates are enabled on repositories",
+      "defaultSeverity": "medium"
+    },
+    {
+      "slug": "sanitized_inputs",
+      "name": "Sanitized Inputs & Code Scanning",
+      "description": "Verifies repositories use Zod/Pydantic for input validation and have GitHub CodeQL scanning enabled. Scans entire repository including monorepo subdirectories.",
+      "defaultSeverity": "medium"
+    },
+    {
+      "slug": "two_factor_auth",
+      "name": "2FA Enforcement",
+      "description": "Verify that all GitHub organization members have two-factor authentication enabled",
+      "defaultSeverity": "high"
+    }
+  ]
+}

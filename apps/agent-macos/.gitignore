@@ -1,0 +1,5 @@
+*.dmg
+matproof-agent-unsigned
+
+# Signing secrets
+*.key

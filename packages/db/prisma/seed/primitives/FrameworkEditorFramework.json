@@ -1,0 +1,168 @@
+[
+  {
+    "id": "frk_6820c8b318a6d88bf2c4586d",
+    "name": "NIS 2",
+    "description": "Network and Information Security Directive 2 (EU 2022/2555) - EU directive establishing a high common level of cybersecurity across the Union. Requires essential and important entities to implement cybersecurity risk-management measures and incident reporting. Transposition deadline: October 17, 2024.",
+    "version": "2022/2555",
+    "createdAt": "2025-05-14 19:20:44.920",
+    "updatedAt": "2026-02-06 10:00:00.000",
+    "visible": true
+  },
+  {
+    "id": "frk_6820090a1653380dd386c5eb",
+    "name": "NIST CSF",
+    "description": "National Institute of Standards and Technology Cybersecurity Framework",
+    "version": "2.0",
+    "createdAt": "2025-05-14 19:20:44.920",
+    "updatedAt": "2025-05-14 19:20:44.920",
+    "visible": true
+  },
+  {
+    "id": "frk_683f377429b8408d1c85f9bd",
+    "name": "SOC 2",
+    "description": "SOC 2 Type I & II",
+    "version": "1",
+    "createdAt": "2025-06-03 17:57:07.496",
+    "updatedAt": "2025-06-04 21:53:53.548",
+    "visible": true
+  },
+  {
+    "id": "frk_681ecc34e85064efdbb76993",
+    "name": "ISO 27001",
+    "description": "ISO/IEC 27001:2022 - Information security management systems. Covers Clauses 4 to 10 and all 93 Annex A controls of the 2022 edition.",
+    "version": "2022",
+    "createdAt": "2025-05-14 19:20:44.920",
+    "updatedAt": "2025-07-07 06:10:51.312",
+    "visible": true
+  },
+  {
+    "id": "frk_681fdd150f59a1560a66c89a",
+    "name": "HIPAA",
+    "description": "Health Insurance Portability and Accountability Act\r\n\r\n",
+    "version": "2025",
+    "createdAt": "2025-05-14 19:20:44.920",
+    "updatedAt": "2025-07-29 01:20:39.551",
+    "visible": true
+  },
+  {
+    "id": "frk_681ef1952907deb7cb85896d",
+    "name": "GDPR",
+    "description": "General Data Protection Regulation (EU 2016/679) - EU regulation on data protection and privacy. Establishes rules for processing personal data, data subject rights, controller/processor obligations, international transfers, and supervisory authority enforcement. In effect since May 25, 2018.",
+    "version": "2016/679",
+    "createdAt": "2025-05-14 19:20:44.920",
+    "updatedAt": "2026-02-06 10:00:00.000",
+    "visible": true
+  },
+  {
+    "id": "frk_681ef4bb8eeb2b60d2d9d187",
+    "name": "PCI DSS",
+    "description": "Payment Card Industry Data Security Standard",
+    "version": "4.0.1",
+    "createdAt": "2025-05-14 19:20:44.920",
+    "updatedAt": "2025-09-18 20:17:28.309",
+    "visible": true
+  },
+  {
+    "id": "frk_68cc0e2a21184ed168ab2eea",
+    "name": "ISO 42001",
+    "description": "Global standard for AI management, guiding organizations to use AI safely, ethically, and effectively.",
+    "version": "1.0.0",
+    "createdAt": "2025-09-18 13:50:34.016",
+    "updatedAt": "2025-09-18 21:09:24.202",
+    "visible": true
+  },
+  {
+    "id": "frk_68e135d0212b3b6cd39ceb94",
+    "name": "NEN 7510",
+    "description": "Dutch information security standard for the healthcare",
+    "version": "1.0.0",
+    "createdAt": "2025-10-04 14:57:19.666",
+    "updatedAt": "2025-10-07 20:22:47.176",
+    "visible": true
+  },
+  {
+    "id": "frk_6924c5bf34ae90945076508e",
+    "name": "NIST 800-53",
+    "description": "Security and Privacy Controls for Information Systems and Organizations",
+    "version": "1.0.0",
+    "createdAt": "2025-11-24 20:53:18.487",
+    "updatedAt": "2025-11-24 20:53:18.487",
+    "visible": false
+  },
+  {
+    "id": "frk_691e28f5474c5319f1cc70d7",
+    "name": "ISO 9001",
+    "description": "Quality Management Systems",
+    "version": "1.0.0",
+    "createdAt": "2025-11-19 20:30:44.681",
+    "updatedAt": "2025-11-24 21:22:25.364",
+    "visible": true
+  },
+  {
+    "id": "frk_dora_2022_2554",
+    "name": "DORA",
+    "description": "Digital Operational Resilience Act (EU 2022/2554) - EU regulation for ICT risk management, incident reporting, resilience testing, and third-party risk management for financial entities. Effective January 17, 2025.",
+    "version": "2022/2554",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000",
+    "visible": true
+  },
+  {
+    "id": "frk_marisk_bafin_2023",
+    "name": "BaFin MaRisk",
+    "description": "Mindestanforderungen an das Risikomanagement (MaRisk) - BaFin minimum requirements for risk management at financial institutions. 7th amendment (2023), incorporating EBA ICT and security risk management guidelines.",
+    "version": "7th Amendment (2023)",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000",
+    "visible": true
+  },
+  {
+    "id": "frk_csrd_2022_2464",
+    "name": "CSRD Supply Chain",
+    "description": "Corporate Sustainability Reporting Directive (EU 2022/2464) — Supply Chain Due Diligence module covering ESRS E1 (Climate Change), ESRS S2 (Workers in Value Chain), and ESRS G1 (Business Conduct). Applies to companies with >1,000 employees + >€450M turnover (Omnibus I, FY2025+). Value chain cap protects suppliers with <1,000 employees (VSME). Current standard: ~1,073 mandatory data points (amended to ~320 by Delegated Act expected Q2-Q3 2026 for FY2027+). Assurance: ISSA 5000 effective December 15, 2026.",
+    "version": "ESRS 2022 (Delegated Act Oct 2023)",
+    "createdAt": "2026-02-20 10:00:00.000",
+    "updatedAt": "2026-02-20 10:00:00.000",
+    "visible": true
+  },
+  {
+    "id": "frk_euaia_2024_1689",
+    "name": "EU AI Act",
+    "description": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence. Establishes risk-based classification of AI systems, obligations for providers and deployers of high-risk AI, transparency requirements, rules for general-purpose AI models, and governance through the European AI Office. Prohibitions effective February 2, 2025. High-risk AI and GPAI obligations from August 2, 2026.",
+    "version": "2024/1689",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000",
+    "visible": true
+  },
+  {
+    "id": "frk_cra_2024_2847",
+    "name": "Cyber Resilience Act",
+    "description": "Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements. Establishes essential cybersecurity requirements for hardware and software products, vulnerability handling obligations, conformity assessment procedures, and reporting to ENISA. Vulnerability reporting obligations effective September 11, 2026. Full application from December 11, 2027.",
+    "version": "2024/2847",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000",
+    "visible": true
+  },
+  {
+    "id": "frk_nis2de_bsig_2025",
+    "name": "NIS2 (Germany / BSIG)",
+    "description": "German transposition of the NIS2 Directive (EU 2022/2555) via the NIS2-Umsetzungs- und Cybersicherheitsstaerkungsgesetz (NIS2UmsuCG), amending the BSI-Gesetz (BSIG). National overlay on top of the EU NIS2 framework: entity classification (§ 28), the § 30 ten-measure minimum catalogue, 24h/72h/1-month BSI reporting (§ 32), BSI registration (§ 33) and management approval/liability incl. training (§ 38). In force since 6 December 2025; supervised by the Bundesamt fuer Sicherheit in der Informationstechnik (BSI).",
+    "version": "NIS2UmsuCG / BSIG 2025",
+    "regulatoryBody": "BSI",
+    "jurisdiction": "DE",
+    "visible": true,
+    "createdAt": "2026-07-15 10:00:00.000",
+    "updatedAt": "2026-07-15 10:00:00.000"
+  },
+  {
+    "id": "frk_gspp_bsi_2026",
+    "name": "BSI Grundschutz++",
+    "description": "Grundschutz++ is the BSI's successor to the IT-Grundschutz-Kompendium, published as machine-readable OSCAL in the Stand-der-Technik-Bibliothek. 999 requirements across 20 Themen and 139 Praktiken. The BSI describes it as replacing (\"loest ab\") the Kompendium, but has published no date on which the Kompendium stops being valid and no date on which Grundschutz++ becomes binding; Edition 2023 remains applicable through a transition period of undeclared length. It is mandatory only for the Bundesverwaltung and public-law federal IT service providers (§ 44 in conjunction with § 29 Abs. 1 BSIG); § 30 BSIG prescribes no framework, so it is not a NIS2 obligation for companies. Certification per Grundschutz++ is available from 1 January 2027. Content status: BSI labels the repository a Beta and is still piloting; the 95 methodology controls (Themen GC, PERF, STM, UMS, VRB) have been renumbered wholesale three times in 2026 and should be treated as draft.",
+    "version": "2026-07-16",
+    "regulatoryBody": "BSI",
+    "jurisdiction": "DE",
+    "visible": true,
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  }
+]

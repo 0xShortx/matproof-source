@@ -1,0 +1,112 @@
+/// GDPR Art. 30 — Record of Processing Activities (RoPA /
+/// Verzeichnis von Verarbeitungstätigkeiten). Controllers and processors
+/// must maintain this register and make it available to the supervisory
+/// authority on request (Art. 30(4)). One row = one processing activity.
+///
+/// Field set follows Art. 30(1) (controller records) and Art. 30(2)
+/// (processor records) exactly:
+///   30(1)(a) controller / joint controller / representative / DPO contact
+///   30(1)(b) purposes of the processing
+///   30(1)(c) categories of data subjects + categories of personal data
+///   30(1)(d) categories of recipients (incl. third countries / int'l orgs)
+///   30(1)(e) transfers to a third country + documented safeguards (Art. 49)
+///   30(1)(f) envisaged erasure time limits (where possible)
+///   30(1)(g) general description of the Art. 32(1) technical & org. measures
+///   30(2)(b) categories of processing carried out on behalf of a controller
+/// Legal basis (Art. 6) and the Art. 9 special-category flag are NOT required
+/// by Art. 30 but are captured as good practice (they appear in the German
+/// DSK Verarbeitungsverzeichnis template and in our AI DPIA output, which can
+/// seed this register).
+model RopaRecord {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('ropa'::text)"))
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Whether this is a controller record (Art. 30(1)) or a processor
+  // record maintained on behalf of a controller (Art. 30(2)).
+  role   RopaRole   @default(CONTROLLER)
+  status RopaStatus @default(DRAFT)
+
+  // Name of the processing activity (internal identifier)
+  activityName String @map("activity_name")
+
+  // 30(1)(a) / 30(2)(a) — responsible parties. Usually defaulted from the
+  // organisation; captured per record so joint-controller / processor
+  // constellations can differ per activity.
+  controllerName      String? @map("controller_name")       // for processor records: the controller on whose behalf
+  jointControllerName String? @map("joint_controller_name")
+  representativeName   String? @map("representative_name")
+  dpoContact           String? @map("dpo_contact")
+
+  // 30(1)(b) — purpose(s) of the processing
+  purpose String? @map("purpose")
+
+  // Good practice (not Art. 30): Art. 6 legal basis + justification
+  legalBasis     RopaLegalBasis? @map("legal_basis")
+  legalBasisNote String?         @map("legal_basis_note")
+
+  // 30(1)(c) — categories of data subjects and of personal data
+  dataSubjectCategories String[] @map("data_subject_categories")
+  dataCategories        String[] @map("data_categories")
+
+  // Art. 9 special-category flag + the condition relied on
+  specialCategories     Boolean @default(false) @map("special_categories")
+  specialCategoryBasis  String? @map("special_category_basis")
+
+  // 30(1)(d) — categories of recipients (incl. third countries / int'l orgs)
+  recipientCategories String[] @map("recipient_categories")
+
+  // 30(2)(b) — categories of processing (processor records)
+  processingCategories String[] @map("processing_categories")
+
+  // 30(1)(e) — transfers to third countries / international organisations
+  transfersOutsideEea  Boolean  @default(false) @map("transfers_outside_eea")
+  transferDestinations String[] @map("transfer_destinations")   // country / int'l org
+  transferMechanism    String?  @map("transfer_mechanism")       // adequacy decision / SCCs / BCRs / Art. 49 derogation
+  transferSafeguards   String?  @map("transfer_safeguards")      // documented safeguards per Art. 30(1)(e)/49
+
+  // 30(1)(f) — envisaged erasure time limits (where possible)
+  retentionPeriod String? @map("retention_period")
+
+  // 30(1)(g) — general description of Art. 32(1) technical & organisational measures
+  technicalMeasures      String[] @map("technical_measures")
+  organizationalMeasures String[] @map("organizational_measures")
+
+  // Provenance: true when the row was seeded from the AI DPIA suggestion
+  seededFromDpia Boolean @default(false) @map("seeded_from_dpia")
+
+  // Free-text notes for the DPO / auditors
+  notes String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([organizationId])
+  @@index([organizationId, status])
+  @@index([role])
+  @@map("ropa_records")
+}
+
+enum RopaRole {
+  CONTROLLER
+  PROCESSOR
+}
+
+enum RopaStatus {
+  DRAFT
+  IN_REVIEW
+  APPROVED
+  NEEDS_UPDATE
+  ARCHIVED
+}
+
+/// Art. 6(1) lawful bases (mirrors the AI DPIA generator enum so a RoPA
+/// record can be seeded directly from Organization.dpiaSuggestion).
+enum RopaLegalBasis {
+  CONSENT
+  CONTRACT
+  LEGAL_OBLIGATION
+  VITAL_INTERESTS
+  PUBLIC_INTEREST
+  LEGITIMATE_INTERESTS
+}

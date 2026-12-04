@@ -1,0 +1,88 @@
+model SecurityPenetrationTestRun {
+  id             String   @id @default(dbgenerated("generate_prefixed_cuid('ptr'::text)"))
+  organizationId String   @map("organization_id")
+  providerRunId  String   @map("provider_run_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  // DORA Art. 26 + TIBER-EU — TLPT (Threat-Led Penetration Testing)
+  // metadata. When `isTlpt = true`, this run is framed as a DORA TLPT
+  // exercise rather than basic Art. 25 testing. Significant financial
+  // entities (banks/insurers/CSPs over the DORA materiality threshold)
+  // must perform TLPT every 3 years per the DORA RTS on TLPT.
+  isTlpt        Boolean @default(false) @map("is_tlpt")
+  // Threat intelligence scenario the red team is exercising
+  // (e.g. "FIN7-style ransomware on trading desk", "APT29-style supply
+  // chain compromise of payment gateway", "insider data exfiltration").
+  tlptScenario  String? @map("tlpt_scenario")
+  // Tier label per TIBER-EU stages — "threat_intelligence" |
+  // "red_team" | "full_tiber_eu". Free string so customers can use
+  // their own TIBER scheme labels without schema churn.
+  tlptTier      String? @map("tlpt_tier")
+  // Threat actor reference the engagement is emulating, links to a
+  // recognised TTP framework (MITRE ATT&CK group ID, FIN-N, APT-N).
+  threatActorRef String? @map("threat_actor_ref")
+
+  // Run kind: a normal pentest vs a threat-led ATT&CK scenario emulation
+  // (DORA Art. 25 scenario-based testing). Free string (not a Prisma enum)
+  // to avoid exhaustive-switch churn across the app. Default "pentest".
+  runKind            String  @default("pentest") @map("run_kind")
+  // When runKind = "scenario", the catalog template this run emulated.
+  scenarioTemplateId String? @map("scenario_template_id")
+
+  // Remediation verification (retest) — set when this run is a focused
+  // re-test of specific findings from a previous run. The engine runs only
+  // the agents that produced those findings and auto-marks parent findings
+  // REMEDIATED when they no longer reproduce; the webhook handler then
+  // reconciles compliance Findings + CorrectiveActions on the parent run.
+  parentRunId              String? @map("parent_run_id")
+  // Engine finding external ids (e.g. "API-BOLA-01") this retest verifies.
+  retestFindingExternalIds Json?   @map("retest_finding_external_ids")
+
+  organization     Organization               @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  parentRun        SecurityPenetrationTestRun?  @relation("PentestRetestRuns", fields: [parentRunId], references: [id], onDelete: SetNull)
+  retestRuns       SecurityPenetrationTestRun[] @relation("PentestRetestRuns")
+  controlEvidence  PentestControlEvidence[]
+  // Findings auto-raised into the compliance register from this run
+  // (scope = security). Only populated for orgs with the compliance product.
+  findings         Finding[]
+  // Per-technique outcomes when runKind = "scenario" (kill-chain + coverage).
+  techniqueResults ScenarioTechniqueResult[]
+
+  @@unique([providerRunId])
+  @@index([organizationId])
+  @@index([isTlpt])
+  @@index([parentRunId])
+  @@map("security_penetration_test_runs")
+}
+
+/// One row per (pentest run, framework requirement, sentinel agent) tuple.
+/// Auto-populated when Sentinel signals scan completion via the webhook;
+/// the writer fetches findings, groups them by agent, looks up matching
+/// framework requirements via control-mapping.ts, and upserts one row
+/// per (requirement, agent). Lets the framework page answer
+/// "show me NIS2 Art.21 evidence from the last pentest" without
+/// rejoining Sentinel finding data at read time. Mirrors
+/// DeviceControlEvidence.
+model PentestControlEvidence {
+  id              String                     @id @default(dbgenerated("generate_prefixed_cuid('pce'::text)"))
+  testRunId       String                     @map("test_run_id")
+  testRun         SecurityPenetrationTestRun @relation(fields: [testRunId], references: [id], onDelete: Cascade)
+  requirementId   String                     @map("requirement_id")
+  requirement     FrameworkEditorRequirement @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+  agentName       String                     @map("agent_name") // sentinel agent: "webapp" | "api" | "infra" | "cloud" | "supply_chain" | "source_code" | "mobile" | "browser" | "recon"
+  passed          Boolean
+  criticalCount   Int                        @default(0) @map("critical_count")
+  highCount       Int                        @default(0) @map("high_count")
+  mediumCount     Int                        @default(0) @map("medium_count")
+  lowCount        Int                        @default(0) @map("low_count")
+  details         Json?
+  scanCompletedAt DateTime                   @map("scan_completed_at")
+  createdAt       DateTime                   @default(now()) @map("created_at")
+  updatedAt       DateTime                   @updatedAt @map("updated_at")
+
+  @@unique([testRunId, requirementId, agentName])
+  @@index([requirementId, passed])
+  @@index([testRunId])
+  @@map("pentest_control_evidence")
+}

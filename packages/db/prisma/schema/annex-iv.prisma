@@ -1,0 +1,160 @@
+// Annex IV technical documentation (EU AI Act Art. 11).
+//
+// Required for every high-risk AI system placed on the market or put into
+// service. Annex IV enumerates 9 sections of technical detail that the
+// provider must maintain — covering system architecture, training data
+// provenance, risk-management approach, change history, applied standards,
+// declarations of conformity, and post-market monitoring.
+//
+// One AnnexIvDocument per AiSystem (1:1). Sections are stored as flexible
+// JSON columns so the shape can iterate without schema changes; the
+// service / wizard / Trigger.dev sync task own the shape. Promote to typed
+// columns once the wizard stabilises (mirrors the FRIA model pattern).
+
+model AnnexIvDocument {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('axiv'::text)"))
+
+  // 1:1 with AiSystem. Enforced via @unique on aiSystemId; history-tracking
+  // (multiple versions per AiSystem) is deferred — if the spec requires it
+  // later, add an AnnexIvDocumentVersion model that points back here.
+  aiSystemId     String       @unique
+  aiSystem       AiSystem     @relation(fields: [aiSystemId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Lifecycle
+  version Int           @default(1)
+  status  AnnexIvStatus @default(draft)
+
+  // Annex IV sections 1-9. Each is a JSON blob whose shape is owned by the
+  // service layer (see apps/api/src/annex-iv/section-types.ts). Numbering
+  // matches the Annex IV bullet structure in Regulation (EU) 2024/1689.
+  generalDescription     Json? // §1: general system description, provider, purpose
+  detailedDescription    Json? // §2: architecture, training pipeline, dependencies
+  monitoringControlling  Json? // §3: monitoring, functioning, control measures
+  performanceLimitations Json? // §4: performance metrics + known limitations
+  riskManagement         Json? // §5: Art. 9 risk management system
+  changesMade            Json? // §6: substantive changes through lifecycle
+  standardsApplied       Json? // §7: harmonised standards applied
+  euDeclaration          Json? // §8: copy of EU declaration of conformity
+  postMarketMonitoring   Json? // §9: post-market monitoring plan per Art. 72
+
+  // Machine-readable AI BOM (Bill of Materials) — JSON-LD per matproof's
+  // ai-bom/v1 context. Generated from the AiSystem + sections above.
+  aiBomJson        Json?
+  aiBomGeneratedAt DateTime?
+
+  // Source-of-truth links for future automated ingest. Populated by the
+  // sync task (Phase B). Manual entries are also valid.
+  gitRepoUrl   String?
+  gitCommitSha String?
+
+  // LLM-drafted scaffold (preserved separately from edited section columns
+  // so users can diff their edits vs. the original AI draft). Same pattern
+  // as Fria.
+  llmDraft      Json?
+  llmDraftedAt  DateTime?
+  llmConfidence Float?
+
+  // Live generation tracking — set by POST /generate-draft when
+  // tasks.trigger() returns the runId, cleared by annex-iv-generator-task
+  // on completion (both success and failure paths). UI polls /run-status
+  // while triggerRunId is non-null. Mirrors the FRIA pattern.
+  triggerRunId        String?
+  generationStartedAt DateTime?
+
+  // Per-section evidence freshness. Shape:
+  //   { "<sectionKey>": { "verifiedAt": ISO8601, "source": "connector:github" | "manual" | "llm_draft" } }
+  //
+  // Art. 11 requires the file to be kept up to date across the lifecycle, which
+  // is a claim about each section's evidence, not about the document as a
+  // whole. Tracking it per section is what lets us say "§4 performance was last
+  // verified 5 months ago" instead of the useless "the document was edited
+  // yesterday".
+  sectionFreshness Json?
+
+  // Days after which a section's evidence is treated as stale. Org-tunable
+  // because the right cadence depends on how often the system is retrained.
+  freshnessPolicyDays Int @default(90)
+
+  // Audit trail
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  archivedAt DateTime?
+
+  // Immutable sealed snapshots. The row above is the WORKING DRAFT; a version
+  // is what you hand to an auditor.
+  versions AnnexIvDocumentVersion[]
+
+  @@index([organizationId, status])
+}
+
+/// An immutable, dated, hash-verified snapshot of an Annex IV technical file.
+///
+/// Art. 11 requires the technical documentation to be kept up to date
+/// throughout the system's lifecycle, and market surveillance authorities may
+/// request the file at any time (Art. 74). Both mean the provider has to be
+/// able to show what the documentation said *at a given date* — not just what
+/// it says now. A version counter that increments in place cannot do that: the
+/// previous content is gone.
+///
+/// So AnnexIvDocument is the working draft and this is the sealed record.
+/// Content is hashed over a canonical (key-sorted) serialisation so any later
+/// mutation is detectable.
+///
+/// `sections`, `aiBomJson` and `contentHash` are NEVER updated after insert.
+/// `exportS3Key` is the single exception: the PDF is rendered on demand rather
+/// than at seal time, so a rendering failure can never block the capture of the
+/// legal artifact. It sits OUTSIDE the hashed content, so writing it cannot
+/// affect tamper-evidence — the same reasoning that lets a reviewer sign off an
+/// AiSystemChangeLog row without breaking its append-only contract.
+///
+/// This supersedes the PR #172 decision to version in place, which anticipated
+/// exactly this model ("if history-tracking becomes a real need, add a separate
+/// AnnexIvDocumentVersion model that points back here").
+model AnnexIvDocumentVersion {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('axivv'::text)"))
+
+  documentId String
+  document   AnnexIvDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  /// Monotonic per document, starting at 1. Unique with documentId.
+  versionNumber Int
+  /// Optional human label, e.g. "pre-notified-body submission".
+  versionLabel String?
+  /// Why this version was sealed — "substantial modification 2026-09-01",
+  /// "annual review", "initial seal on migration".
+  reason String?
+
+  /// Full snapshot of Annex IV §1-§9 at seal time, keyed by section name.
+  sections Json
+  /// The machine-readable AI BOM as it stood at seal time.
+  aiBomJson Json?
+
+  /// sha256 over the canonical serialisation of `sections` + `aiBomJson`.
+  /// Tamper-evident: re-hashing the stored JSON must reproduce this value.
+  contentHash String
+
+  /// Rendered PDF of this exact version in S3. Null only if rendering failed;
+  /// the sealed JSON is the source of truth either way.
+  exportS3Key String?
+
+  sealedAt   DateTime @default(now())
+  sealedById String?
+  sealedBy   Member?  @relation("AnnexIvVersionSealedBy", fields: [sealedById], references: [id])
+
+  @@unique([documentId, versionNumber])
+  @@index([organizationId, sealedAt(sort: Desc)])
+  @@index([contentHash])
+}
+
+enum AnnexIvStatus {
+  draft
+  in_review
+  complete
+  needs_update
+  archived
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "okta",
+  "name": "Okta",
+  "description": "Connect Okta to monitor identity and access management, user lifecycle, and security policies.",
+  "category": "Identity & Access",
+  "authType": "api_key",
+  "docsUrl": "https://developer.okta.com/docs/reference/",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 2,
+  "checks": [
+    {
+      "slug": "mfa_enforcement",
+      "name": "MFA Enforcement",
+      "description": "Verify that all active Okta users have at least one MFA factor enrolled (DORA Art. 9)",
+      "defaultSeverity": "high"
+    },
+    {
+      "slug": "inactive_users",
+      "name": "Inactive User Accounts",
+      "description": "Identify suspended or deprovisioned user accounts that may represent stale access risks",
+      "defaultSeverity": "medium"
+    }
+  ]
+}

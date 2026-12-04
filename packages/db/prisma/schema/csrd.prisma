@@ -1,0 +1,516 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// CSRD Supply Chain ESG Monitor
+// Based on: CSRD (EU 2022/2464), ESRS E1 / S2 / G1, CSDDD (EU 2024/1760)
+// Omnibus I agreed Dec 2025 — NOT yet in force (OJ expected ~March 2026)
+// Amended ESRS Delegated Act expected Q2-Q3 2026 (~320 mandatory data points)
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ─── ESG Profile (1-to-1 with Vendor) ───────────────────────────────────────
+
+model VendorEsgProfile {
+  id       String @id @default(dbgenerated("generate_prefixed_cuid('esg'::text)"))
+  vendorId String @unique
+
+  // ── Sanctions Screening (CSDDD Art. 7 / EU Reg 2580/2001) ─────────────────
+  // Daily sync via OpenSanctions API
+  sanctionsStatus      SanctionsStatus @default(not_screened)
+  sanctionsLastChecked DateTime?
+  sanctionsMatchCount  Int             @default(0)
+  // Stored matches: [{ list: "EU_FSF", matchType: "exact", matchedName: "..." }]
+  sanctionsMatchData   Json?
+
+  // ── GLEIF LEI Entity Verification ─────────────────────────────────────────
+  // Auto-populated when vendor LEI code exists (from vendor.leiCode)
+  leiVerifiedAt         DateTime?
+  leiVerificationStatus LeiVerificationStatus @default(not_verified)
+  // Raw GLEIF response (legal name, registration authority, parent entity info)
+  leiData               Json?
+
+  // ── ESG Rating & Data Quality ──────────────────────────────────────────────
+  esgRating          EsgRating?
+  esgRatingSource    String? // e.g. "wikirate", "clarity_ai", "manual"
+  esgRatingUpdatedAt DateTime?
+  esgDataQuality     EsgDataQuality @default(no_data)
+  // Wikirate raw enrichment data
+  wikidataId         String?
+  wikirateData       Json?
+  wikirateUpdatedAt  DateTime?
+
+  // ── Due Diligence Status (CSDDD Art. 8) ───────────────────────────────────
+  dueDiligenceStatus    DueDiligenceStatus @default(not_started)
+  dueDiligenceStarted   DateTime?
+  dueDiligenceCompleted DateTime?
+  // Next annual review date
+  nextReviewDue         DateTime?
+
+  // ── GHG Emissions Aggregate (ESRS E1-6) ───────────────────────────────────
+  // Aggregate from CsrdScope3Inventory for most recent reporting year
+  scope3TotalTco2e     Float?
+  scope3ReportingYear  Int?
+  scope3LastCalculated DateTime?
+  scope3DataQuality    EsgDataQuality @default(no_data)
+
+  // ── ESRS S2 — Workers in Value Chain ──────────────────────────────────────
+  // Country inherent risk score (from ILOSTAT/ACLED/TI-CPI)
+  countryRiskScore     Float? // 0-100 composite
+  countryRiskUpdatedAt DateTime?
+  // Self-reported working conditions flag
+  hasLaborConcerns     Boolean?
+  laborConcernsNotes   String?
+
+  // ── ESRS G1 — Business Conduct ────────────────────────────────────────────
+  // Anti-corruption & bribery assessment
+  hasAntiCorruptionPolicy   Boolean?
+  antiCorruptionPolicyUrl   String?
+  hasPoliticalContributions Boolean?
+  hasWhistleblowerChannel   Boolean?
+  corruptionRiskScore       Float? // From TI CPI country index
+
+  // ── Value Chain Cap (ESRS VSME / Omnibus Art. 29a) ─────────────────────────
+  // True if supplier has <1,000 employees — limits what we can request from them
+  isValueChainCapped Boolean @default(false)
+  employeeCount      Int? // self-reported
+  // Basic Module questions only if capped (VSME B1-B11)
+  useVsmeBasicModule Boolean @default(false)
+
+  // ── Notes ──────────────────────────────────────────────────────────────────
+  internalNotes String?
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  vendor          Vendor                    @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  scope3Inventory CsrdScope3Inventory[]
+  questionnaires  CsrdVendorQuestionnaire[]
+
+  @@index([vendorId])
+  @@index([sanctionsStatus])
+  @@index([dueDiligenceStatus])
+  @@index([esgRating])
+}
+
+// ─── ESG Monitoring Log (Immutable Audit Trail) ───────────────────────────────
+// Required by CSRD Art. 8 / ESRS 1 — auditor must be able to review data changes
+
+model EsgMonitoringLog {
+  id        String       @id @default(dbgenerated("generate_prefixed_cuid('esg_log'::text)"))
+  vendorId  String
+  eventType EsgEventType
+
+  // What changed / was detected
+  summary String
+  // Full structured payload (before/after state, raw API response, etc.)
+  data    Json
+
+  // Which external source triggered this event
+  source String? // e.g. "opensanctions_api", "gleif_api", "wikirate_api", "manual"
+
+  // Who performed manual actions (null for automated events)
+  triggeredBy String? // memberId
+
+  // Immutable — no updatedAt
+  createdAt DateTime @default(now())
+
+  vendor Vendor @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([vendorId])
+  @@index([eventType])
+  @@index([createdAt])
+}
+
+// ─── Double Materiality Assessment (Org-Level, ESRS 1 §§ 43-99) ──────────────
+// One per organization per reporting year.
+// Determines which ESRS topics are material → which disclosures are required.
+
+model CsrdDmaAssessment {
+  id             String @id @default(dbgenerated("generate_prefixed_cuid('dma'::text)"))
+  organizationId String
+  reportingYear  Int
+
+  // Overall assessment status
+  status DmaStatus @default(not_started)
+
+  // Which ESRS topics are material, stored as structured JSON
+  // Schema: { "E1": "material" | "not_material" | "not_assessed",
+  //           "E2": ..., "E3": ..., "E4": ..., "E5": ...,
+  //           "S1": ..., "S2": ..., "S3": ..., "S4": ...,
+  //           "G1": ... }
+  topics Json @default("{}")
+
+  // Methodology description (required by ESRS 1 § 53)
+  methodologyNotes String?
+
+  // Stakeholder engagement documented (ESRS 1 § 74)
+  stakeholderEngaged Boolean @default(false)
+  stakeholderNotes   String?
+
+  // Which ESRS version applies (determines mandatory data point count)
+  // "2022" = current ~1,073 data points | "2027_amended" = ~320 data points
+  esrsVersion EsrsVersion @default(esrs_2022)
+
+  // CSRD in-scope determination for the reporting company itself
+  // Based on Omnibus I thresholds (>1,000 employees + >€450M turnover or >€25M assets)
+  isInScopeForCsrd  Boolean?
+  employeeCount     Int?
+  annualTurnoverEur Float?
+  totalAssetsEur    Float?
+
+  // AI-generated materiality suggestion from DMA suggestion task
+  // Schema: { materialTopics: [...], overallRiskLevel, summary }
+  aiSuggestion Json?
+
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, reportingYear])
+  @@index([organizationId])
+  @@index([status])
+}
+
+// ─── Scope 3 Emissions Inventory (ESRS E1-6) ──────────────────────────────────
+// Per-vendor, per-category, per-year GHG emission records
+// GHG Protocol Scope 3: only "significant" categories must be disclosed
+
+model CsrdScope3Inventory {
+  id                 String @id @default(dbgenerated("generate_prefixed_cuid('s3i'::text)"))
+  vendorEsgProfileId String
+  reportingYear      Int
+
+  // GHG Protocol Scope 3 category (1-15)
+  category Scope3Category
+
+  // Activity data
+  activityAmount Float // Amount of activity (tonnes, km, kWh, €, etc.)
+  activityUnit   String // Unit of measurement, e.g. "tonne_km", "kwh", "eur_spend"
+
+  // Emission factor used (from Climatiq / DEFRA / ecoinvent)
+  emissionFactorKgCo2e Float // kg CO2e per unit
+  emissionFactorSource String // e.g. "climatiq:DEFRA/2025", "ecoinvent:3.11"
+
+  // Calculated total (activity × factor / 1000)
+  totalEmissionsTco2e Float // tonnes CO2e
+
+  // Data quality hierarchy (GHG Protocol Scope 3 Standard § 7.5)
+  calculationMethod GhgCalculationMethod @default(spend_based)
+  dataQuality       EsgDataQuality       @default(no_data)
+
+  // Notes / auditor-facing explanation
+  notes String?
+
+  // Is this category material (significant)?
+  isMaterialCategory Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  vendorEsgProfile VendorEsgProfile @relation(fields: [vendorEsgProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([vendorEsgProfileId, reportingYear, category])
+  @@index([vendorEsgProfileId])
+  @@index([reportingYear])
+}
+
+// ─── CSRD Vendor Questionnaire ─────────────────────────────────────────────────
+// Structured ESG questionnaires sent to suppliers.
+// Three types matching ESRS complexity + VSME:
+//   tier1_screening    — quick 10-question pre-screening
+//   full_due_diligence — comprehensive ESRS E1/S2/G1 questionnaire (~40 questions)
+//   vsme_basic         — VSME Basic Module B1-B11 for value chain capped suppliers
+//   climate_specific   — E1-only deep-dive for high-emitting suppliers
+
+model CsrdVendorQuestionnaire {
+  id                 String @id @default(dbgenerated("generate_prefixed_cuid('cvq'::text)"))
+  vendorEsgProfileId String
+  organizationId     String
+
+  questionnaireType CsrdQuestionnaireType
+  reportingYear     Int
+  status            CsrdQuestionnaireStatus @default(draft)
+
+  // Who the questionnaire was sent to (vendor contact email)
+  sentToEmail    String?
+  sentAt         DateTime?
+  reminderSentAt DateTime?
+  dueDate        DateTime?
+  submittedAt    DateTime?
+
+  // Completion
+  totalQuestions    Int @default(0)
+  answeredQuestions Int @default(0)
+
+  // Internal reviewer
+  reviewedBy  String? // memberId
+  reviewedAt  DateTime?
+  reviewNotes String?
+
+  // Secure token for supplier portal access (no login required)
+  // Generated as a random UUID when the questionnaire is sent
+  supplierAccessToken String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  vendorEsgProfile VendorEsgProfile            @relation(fields: [vendorEsgProfileId], references: [id], onDelete: Cascade)
+  organization     Organization                @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  responses        CsrdQuestionnaireResponse[]
+
+  @@index([vendorEsgProfileId])
+  @@index([organizationId])
+  @@index([status])
+  @@index([questionnaireType])
+  @@index([supplierAccessToken])
+}
+
+// ─── CSRD Questionnaire Response (individual answers) ──────────────────────────
+
+model CsrdQuestionnaireResponse {
+  id              String @id @default(dbgenerated("generate_prefixed_cuid('cqr'::text)"))
+  questionnaireId String
+
+  // Question reference (maps to template key, e.g. "E1-6_ghg_scope1_tco2e")
+  questionKey  String
+  questionText String // Stored at capture time (template may change)
+  questionType String @default("text") // boolean | numeric | text | select | multiselect | date | upload
+
+  // ESRS standard reference, e.g. "ESRS E1-6", "ESRS S2-1", "VSME B6"
+  esrsRef String?
+
+  // Answer
+  answerText    String?
+  answerNumeric Float?
+  answerBoolean Boolean?
+  answerUnit    String? // for numeric answers (e.g. "tCO2e", "%", "employees")
+  answerOptions String[] @default([]) // for select / multiselect answers
+
+  // Evidence attachment references (S3 keys)
+  evidenceS3Keys String[] @default([])
+  evidenceNotes  String?
+
+  // Answer status
+  status CsrdAnswerStatus @default(not_answered)
+
+  // Flagged for follow-up or clarification
+  isFlagged Boolean @default(false)
+  flagNotes String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  questionnaire CsrdVendorQuestionnaire @relation(fields: [questionnaireId], references: [id], onDelete: Cascade)
+
+  @@index([questionnaireId])
+  @@index([questionKey])
+  @@index([esrsRef])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ENUMS
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ESRS version determines which data points are mandatory
+// Current standard: ~1,073 data points (ESRS Delegated Act Oct 2023)
+// Amended standard: ~320 data points (expected Delegated Act Q2-Q3 2026, applies FY2027+)
+enum EsrsVersion {
+  esrs_2022 // Current: Delegated Act Oct 2023, ~1,073 data points
+  esrs_2027_amended // Amended: Simplified ESRS Delegated Act, ~320 data points
+}
+
+// Overall ESG score bucket
+enum EsgRating {
+  a_prime // Outstanding (>80)
+  a // Strong (70-80)
+  b_prime // Above average (60-70)
+  b // Average (50-60)
+  c // Below average (30-50)
+  d // Insufficient (<30)
+  not_rated
+}
+
+// Data quality for GHG and ESG data (based on GHG Protocol data quality hierarchy)
+enum EsgDataQuality {
+  no_data // No data available
+  estimated // Platform-estimated from country/sector averages
+  spend_based // Calculated from spend data (lowest quality)
+  average_data // Activity data with average emission factors
+  hybrid // Mix of primary and secondary data
+  supplier_specific // Primary data directly from supplier (highest quality)
+}
+
+// GHG Scope 3 calculation method hierarchy
+// GHG Protocol: supplier_specific > hybrid > average_data > spend_based
+enum GhgCalculationMethod {
+  spend_based // Spend × spend-based emission factor (EEIO)
+  average_data // Activity × average emission factor (DEFRA, Climatiq)
+  hybrid // Combination of methods
+  supplier_specific // Supplier-reported primary data
+}
+
+// GHG Protocol Scope 3 categories 1-15
+enum Scope3Category {
+  cat_1_purchased_goods // Category 1: Purchased goods and services
+  cat_2_capital_goods // Category 2: Capital goods
+  cat_3_fuel_energy // Category 3: Fuel and energy-related activities
+  cat_4_upstream_transport // Category 4: Upstream transportation and distribution
+  cat_5_waste // Category 5: Waste generated in operations
+  cat_6_business_travel // Category 6: Business travel
+  cat_7_employee_commute // Category 7: Employee commuting
+  cat_8_upstream_leased // Category 8: Upstream leased assets
+  cat_9_downstream_transport // Category 9: Downstream transportation and distribution
+  cat_10_processing // Category 10: Processing of sold products
+  cat_11_use_of_sold // Category 11: Use of sold products
+  cat_12_end_of_life // Category 12: End-of-life treatment of sold products
+  cat_13_downstream_leased // Category 13: Downstream leased assets
+  cat_14_franchises // Category 14: Franchises
+  cat_15_investments // Category 15: Investments
+}
+
+// CSDDD Art. 7 compliance status — sanctions screening result
+enum SanctionsStatus {
+  not_screened // Never screened
+  clear // No match found
+  potential_match // Requires manual review
+  confirmed_match // Confirmed sanctioned entity — must terminate relationship
+  screened_manual // Manually reviewed and cleared
+}
+
+// GLEIF LEI entity verification status
+enum LeiVerificationStatus {
+  not_verified // No LEI code on vendor
+  pending // Verification in progress
+  verified // Verified against GLEIF registry
+  invalid // LEI code not found in registry
+  lapsed // LEI registration lapsed (entity not renewed)
+}
+
+// CSDDD Art. 8 due diligence process stages
+enum DueDiligenceStatus {
+  not_started // Not yet initiated
+  screened // Tier 1 screening completed
+  in_progress // Full due diligence ongoing
+  completed // Due diligence completed and documented
+  remediation // Adverse impact found, remediation plan in place
+  terminated // Relationship terminated due to non-compliance
+  excepted // Value chain cap exception applies (VSME)
+}
+
+// DMA assessment lifecycle
+enum DmaStatus {
+  not_started
+  in_progress
+  stakeholder_review // Submitted for stakeholder input (ESRS 1 § 74)
+  completed
+}
+
+// Events logged to EsgMonitoringLog
+enum EsgEventType {
+  sanctions_check_clear // Daily screening returned no match
+  sanctions_match_found // Potential sanctions match detected
+  sanctions_confirmed // Match confirmed by human reviewer
+  sanctions_cleared // Match manually cleared by human reviewer
+  lei_verified // LEI code verified against GLEIF
+  lei_invalid // LEI code invalid or not found
+  esg_data_enriched // Wikirate / Clarity AI data updated
+  scope3_calculated // Scope 3 GHG calculation run
+  due_diligence_started // Due diligence process initiated
+  due_diligence_completed // Due diligence process completed
+  questionnaire_sent // Supplier questionnaire dispatched
+  questionnaire_submitted // Supplier submitted questionnaire
+  questionnaire_reviewed // Internal review completed
+  country_risk_updated // ILOSTAT/ACLED/TI-CPI country risk refreshed
+  regulatory_flag_raised // Regulatory alert flagged (EUR-Lex / EFRAG)
+  manual_note // Manual note added by user
+}
+
+// Questionnaire types
+enum CsrdQuestionnaireType {
+  tier1_screening // Quick 10-question pre-screening (all suppliers)
+  full_due_diligence // Comprehensive ESRS E1/S2/G1 (~40 questions)
+  vsme_basic // VSME Basic Module B1-B11 (value chain capped suppliers)
+  climate_specific // E1 climate deep-dive (high-emitting suppliers)
+  communities_consumers // ESRS S3+S4 communities and consumers (~25 questions)
+  general_disclosures // ESRS 2 cross-cutting general disclosures (~20 questions)
+  own_operations_environment // ESRS E1-E5 own operations environmental (~35 questions)
+}
+
+// Questionnaire lifecycle
+enum CsrdQuestionnaireStatus {
+  draft // Created but not sent
+  sent // Sent to supplier
+  in_progress // Supplier has started answering
+  submitted // Supplier submitted
+  under_review // Internal review in progress
+  completed // Review completed and accepted
+  overdue // Past due date, not submitted
+  cancelled // Cancelled
+}
+
+// Individual question answer status
+enum CsrdAnswerStatus {
+  not_answered
+  answered
+  needs_clarification
+  accepted
+  rejected
+}
+
+// ─── CSRD Regulatory Deadline Tracker (Org-Level) ───────────────────────────
+// One per organization. Auto-determines which CSRD reporting wave applies
+// based on company size (employees, turnover, assets) and calculates key dates.
+
+model CsrdRegulatoryDeadline {
+  id             String @id @default(dbgenerated("generate_prefixed_cuid('crd'::text)"))
+  organizationId String
+
+  // Company characteristics that determine reporting timeline
+  wave CsrdWave // Which CSRD reporting wave applies
+
+  // Key dates
+  firstReportingYear  Int // FY for which first report is due
+  reportDueDate       DateTime // When report must be filed
+  dmaDeadline         DateTime // When DMA must be completed (before reporting)
+  dataCollectionStart DateTime // When to start collecting supplier data
+
+  // Assurance
+  assuranceLevel    CsrdAssuranceLevel @default(limited)
+  assuranceDeadline DateTime?
+
+  // Status
+  status CsrdDeadlineStatus @default(not_started)
+  notes  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId])
+  @@index([organizationId])
+  @@index([wave])
+}
+
+enum CsrdWave {
+  wave_1 // FY2024, report 2025: >500 employees, already NFRD (large PIEs)
+  wave_2 // FY2025, report 2026: large companies (2/3 of: >250 employees, >50M turnover, >25M assets)
+  wave_3 // FY2026, report 2027: listed SMEs (can opt-out until FY2028)
+  wave_4 // FY2028, report 2029: non-EU companies >150M EU turnover
+  omnibus_amended // Omnibus I: >1,000 employees + >450M turnover (expected late 2026)
+}
+
+enum CsrdAssuranceLevel {
+  limited // Default for first years
+  reasonable // Required later (expected ~2028+)
+}
+
+enum CsrdDeadlineStatus {
+  not_started
+  planning
+  data_collection
+  reporting
+  under_assurance
+  filed
+}

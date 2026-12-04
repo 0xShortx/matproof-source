@@ -1,0 +1,167 @@
+service: matproof-api
+image: 0xshortx/matproof-api
+
+servers:
+  web:
+    - <SERVER_IP>
+
+proxy:
+  hosts:
+    - api.matproof.com
+  ssl: true
+  app_port: 8000
+  healthcheck:
+    path: /up
+    interval: 3
+    timeout: 5
+
+registry:
+  server: ghcr.io
+  username: 0xShortx
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch:
+    - arm64
+  remote: ssh://root@<SERVER_IP>
+  cache:
+    type: registry
+    options: mode=max
+    image: 0xshortx/matproof-api-build-cache
+  dockerfile: Dockerfile.kamal.api
+  context: .
+
+env:
+  clear:
+    NODE_ENV: production
+    PORT: "8000"
+    BASE_URL: https://api.matproof.com
+    BETTER_AUTH_URL: https://app.matproof.com
+    APP_URL: https://app.matproof.com
+    NEXT_PUBLIC_LOGO_DEV_TOKEN: pk_AZatYxV5QDSfWpRDaBxzRQ
+    # Cloud Security Posture (Prowler) engine — matproof-cloud-scanner-prod
+    PROWLER_API_BASE_URL: http://49.12.69.199:8080
+    CLOUD_POSTURE_WEBHOOK_URL: https://api.matproof.com
+    # Confidential-inference enclave (Privatemode). Containers reach the proxy
+    # accessory by its container name on the shared `kamal` Docker network.
+    # CONFIDENTIAL_AVAILABLE flips true once PRIVATEMODE_API_KEY is a real key
+    # (pass-through auth — clients send it as Bearer). Trigger.dev cloud workers
+    # can't reach the internal name; they use the public route synced in deploy.yml.
+    PRIVATEMODE_URL: http://matproof-api-privatemode-proxy:8080/v1
+  secret:
+    - DATABASE_URL
+    - UNSTRUCTURED_API_KEY
+    - DIRECT_DATABASE_URL
+    - BETTER_AUTH_SECRET
+    - SECRET_KEY
+    - ENCRYPTION_KEY
+    - APP_AWS_REGION
+    - APP_AWS_ACCESS_KEY_ID
+    - APP_AWS_SECRET_ACCESS_KEY
+    - APP_AWS_BUCKET_NAME
+    - APP_AWS_QUESTIONNAIRE_UPLOAD_BUCKET
+    - APP_AWS_KNOWLEDGE_BASE_BUCKET
+    - APP_AWS_ORG_ASSETS_BUCKET
+    - OPENAI_API_KEY
+    - ANTHROPIC_API_KEY
+    - PRIVATEMODE_API_KEY
+    - MISTRAL_API_KEY
+    - RESEND_API_KEY
+    - RESEND_FROM_DEFAULT
+    - RESEND_FROM_SYSTEM
+    - TRIGGER_SECRET_KEY
+    - TRIGGER_SECRET_KEY_API
+    - INTERNAL_API_TOKEN
+    - SIGNING_PRIVATE_KEY
+    - SIGNING_PUBLIC_KEY
+    - FIRECRAWL_API_KEY
+    - UPSTASH_REDIS_REST_URL
+    - UPSTASH_REDIS_REST_TOKEN
+    - UPSTASH_VECTOR_REST_URL
+    - UPSTASH_VECTOR_CONFIDENTIAL_REST_URL
+    - UPSTASH_VECTOR_REST_TOKEN
+    - UPSTASH_VECTOR_CONFIDENTIAL_REST_TOKEN
+    - STRIPE_SECRET_KEY
+    - STRIPE_WEBHOOK_SECRET
+    - STRIPE_PENTEST_WEBHOOK_SECRET
+    - STRIPE_PENTEST_SUBSCRIPTION_PRICE_ID
+    - STRIPE_PENTEST_GROWTH_PRICE_ID
+    - STRIPE_PENTEST_OVERAGE_PRICE_ID
+    - STRIPE_TAX_ENABLED
+    - STRIPE_PRICE_STARTER_SS_MONTHLY
+    - STRIPE_PRICE_STARTER_SS_YEARLY
+    - STRIPE_PRICE_PROFESSIONAL_SS_MONTHLY
+    - STRIPE_PRICE_PROFESSIONAL_SS_YEARLY
+    - STRIPE_COUPON_TRIAL_SAVE
+    - SENTINEL_API_BASE_URL
+    - SENTINEL_SHARED_SECRET
+    - PROWLER_SHARED_SECRET
+    - CLOUD_POSTURE_INTERNAL_SECRET
+    - NVD_API_KEY
+    - SENTRY_DSN
+    - GIT_SHA
+    # Sealed Evidence Bundle signing (PROD key mp-2026-08, 1Password item
+    # matproof-evidence-signing-key-prod). Kamal treats every name here as
+    # required, so these MUST stay in step with the .kamal/secrets heredoc in
+    # .github/workflows/deploy.yml — the same trap as GITHUB_APP_PRIVATE_KEY
+    # below. Never drop a key id from EVIDENCE_SIGNING_KEYS_JSON: that would
+    # make every bundle it ever signed unverifiable.
+    - EVIDENCE_SIGNING_KEY_ED25519_B64
+    - EVIDENCE_SIGNING_KEY_ID
+    - EVIDENCE_SIGNING_KEYS_JSON
+    - GITHUB_APP_ID
+    - GITHUB_APP_CLIENT_ID
+    - GITHUB_APP_CLIENT_SECRET
+    # Private key is shipped base64-encoded only — multi-line through GHA
+    # heredoc breaks env file parsing. Code in github-app-auth.ts decodes
+    # at runtime via loadPrivateKeyPem(). Don't add GITHUB_APP_PRIVATE_KEY
+    # back here or Kamal will fail validation when CI doesn't write it.
+    - GITHUB_APP_PRIVATE_KEY_B64
+    - GITHUB_APP_WEBHOOK_SECRET
+    - GITHUB_APP_SLUG
+
+retain_containers: 2
+
+# Privatemode (Edgeless Systems) confidential-inference proxy — PROD.
+# Mirror of the staging accessory (config/deploy.staging.api.yml). Same shared
+# `kamal` Docker network on the same host (<SERVER_IP>), so the App + API
+# containers reach it as `matproof-api-privatemode-proxy:8080`.
+# - PASS-THROUGH auth (no --apiKey): every client sends the real Privatemode
+#   API key as Bearer. Required because Trigger.dev tasks run on Trigger.dev
+#   cloud and reach this proxy via the public TLS route (prod-ai.matproof.com).
+# - `kamal deploy` does NOT manage accessory lifecycle — boot once with:
+#     kamal accessory boot privatemode-proxy -c config/deploy.api.yml
+# - The promptCacheSalt only scopes prompt-cache sharing among users of THIS
+#   proxy (distinct from staging's salt on purpose).
+#
+# Public route (booted manually on-host, mirror of staging-ai, NOT managed here):
+#   1. matproof-ai-edge — caddy:2-alpine health shim on the kamal network
+#      (/opt/privatemode-prod/Caddyfile): serves /up -> 200 and reverse-proxies
+#      to this accessory. kamal-proxy requires an unauthenticated 200 health
+#      check and privatemode-proxy has none (every path is 401/404).
+#   2. docker exec kamal-proxy kamal-proxy deploy privatemode-prod \
+#        --target matproof-ai-edge:8080 --host prod-ai.matproof.com \
+#        --tls --health-check-path /up
+#   DNS: covered by the existing wildcard *.matproof.com -> <SERVER_IP>.
+#   3. DIRECT PORT 8443 (2026-09-14, origin lockdown): Trigger.dev cloud uses
+#      https://prod-ai.matproof.com:8443/v1, NOT port 443. Port 443 on this host only
+#      accepts Cloudflare, and AI traffic must never go through Cloudflare (confidential
+#      inference). matproof-ai-edge serves TLS on :8443 for this host name only, with
+#      kamal-proxy's LE cert copied by /usr/local/sbin/ai-edge-cert-sync (systemd timer
+#      every 6 h). Keep the kamal-proxy route above: it renews that cert via HTTP-01.
+accessories:
+  privatemode-proxy:
+    # Pinned on purpose. With `:latest` the container ran a stale build for five
+    # weeks (2026-08-02 → 2026-09-09): Privatemode retired clients < v1.46 and every
+    # confidential call failed closed while /v1/models still answered 200.
+    # `kamal accessory reboot` does NOT pull, so bump this tag AND run
+    #   kamal server exec -c <this file> "docker pull <image>"
+    #   kamal server exec -c <this file> "docker rm -f <name>-privatemode-proxy"
+    #   kamal accessory boot privatemode-proxy -c <this file>
+    # then verify with a real POST /v1/embeddings through the proxy.
+    image: ghcr.io/edgelesssys/privatemode/privatemode-proxy:v1.55.0
+    host: <SERVER_IP>
+    cmd: "--workspace /workspace --sharedPromptCache --promptCacheSalt 17028f5a35ccb4837ae2ab6cc8dd4fb08ff9515d163bf56b"
+    volumes:
+      - /opt/privatemode-prod/workspace:/workspace

@@ -1,0 +1,15 @@
+{
+  "slug": "aws",
+  "name": "Amazon Web Services",
+  "description": "Monitor security configurations and compliance across your AWS infrastructure",
+  "category": "Cloud",
+  "authType": "custom",
+  "docsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

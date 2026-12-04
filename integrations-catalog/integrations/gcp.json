@@ -1,0 +1,15 @@
+{
+  "slug": "gcp",
+  "name": "Google Cloud Platform",
+  "description": "Read-only monitoring of IAM access, alerting and cloud tests in Google Cloud Platform",
+  "category": "Cloud",
+  "authType": "oauth2",
+  "docsUrl": "https://cloud.google.com/security-command-center/docs",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

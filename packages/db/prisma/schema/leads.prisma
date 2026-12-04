@@ -1,0 +1,15 @@
+// Landing page leads - email capture from matproof.com
+
+model Lead {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email     String
+  source    String   @default("landing_page") // landing_page, demo_request, contact_form
+  status    String   @default("new") // new, contacted, converted, unsubscribed
+  metadata  Json? // Additional data like UTM params, page, etc.
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}

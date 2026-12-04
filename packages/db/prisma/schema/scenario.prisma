@@ -1,0 +1,49 @@
+/// Catalog of threat-led ATT&CK scenarios (DORA Art. 25 scenario-based
+/// testing). Platform-seeded (organizationId = null) + org-custom. A scenario
+/// = a threat actor + objective + ordered ATT&CK technique chain that the
+/// Sentinel scenario agent emulates non-destructively. See
+/// docs/enterprise-dora-pentest-2026-06/scenarios-engine-spec.md.
+model ScenarioTemplate {
+  id               String   @id @default(dbgenerated("generate_prefixed_cuid('scn'::text)"))
+  // null = platform catalog (visible to all orgs); set = org-custom scenario.
+  // Plain column (no relation) to keep this model self-contained.
+  organizationId   String?  @map("organization_id")
+  name             String
+  threatActor      String   @map("threat_actor")
+  objective        String
+  // ATT&CK tactic ids in kill-chain order (e.g. "TA0001" Initial Access).
+  attackTactics    String[] @map("attack_tactics")
+  // ATT&CK technique ids (e.g. "T1078" Valid Accounts).
+  attackTechniques String[] @map("attack_techniques")
+  // TIBER-EU-style tier label (free string, mirrors tlptTier).
+  tier             String?
+  description      String?
+  estDurationMin   Int?     @map("est_duration_min")
+  isActive         Boolean  @default(true) @map("is_active")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@index([organizationId])
+  @@map("scenario_templates")
+}
+
+/// Per-technique outcome of a scenario run — a COMPACT summary mirrored to the
+/// app for the live kill-chain view and the cross-run ATT&CK coverage matrix.
+/// Full evidence (tool output) stays Sentinel-side and is fetched on drill-in.
+model ScenarioTechniqueResult {
+  id            String                     @id @default(dbgenerated("generate_prefixed_cuid('str'::text)"))
+  testRunId     String                     @map("test_run_id")
+  testRun       SecurityPenetrationTestRun @relation(fields: [testRunId], references: [id], onDelete: Cascade)
+  tacticId      String                     @map("tactic_id")
+  techniqueId   String                     @map("technique_id")
+  techniqueName String                     @map("technique_name")
+  // attempted | succeeded | blocked | detected | not_run
+  status        String
+  // { tool, outputExcerpt, findingIds } — pointer/summary, not full output.
+  evidence      Json?
+  at            DateTime                   @default(now())
+
+  @@unique([testRunId, techniqueId])
+  @@index([testRunId])
+  @@map("scenario_technique_results")
+}

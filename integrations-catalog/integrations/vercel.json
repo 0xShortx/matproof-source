@@ -1,0 +1,28 @@
+{
+  "slug": "vercel",
+  "name": "Vercel",
+  "description": "Monitor deployments and alerting configuration in Vercel",
+  "category": "Cloud",
+  "authType": "oauth2",
+  "docsUrl": "https://vercel.com/docs/rest-api",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 2,
+  "checks": [
+    {
+      "slug": "monitoring-alerting",
+      "name": "Monitoring & Alerting Review",
+      "description": "Verify webhooks and notifications are configured for deployment monitoring",
+      "defaultSeverity": "medium"
+    },
+    {
+      "slug": "app-availability",
+      "name": "App Availability",
+      "description": "Verify Vercel projects have active, healthy deployments",
+      "defaultSeverity": "medium"
+    }
+  ]
+}

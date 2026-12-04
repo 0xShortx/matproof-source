@@ -1,0 +1,67 @@
+---
+title: "Cloud Security Tests"
+description: "Scan your AWS, Azure, and GCP environments for security misconfigurations mapped to compliance frameworks"
+---
+
+# Cloud Security Tests
+
+Cloud Security Tests automatically scan your cloud environments for security misconfigurations and map results to your active compliance frameworks. Connect your AWS, Azure, or GCP accounts and get actionable findings.
+
+## Key Features
+
+- **Multi-Cloud Support** - Scan AWS, Azure, and GCP environments
+- **Automated Security Checks** - Run pre-built checks against cloud security best practices
+- **Framework Mapping** - Results are automatically mapped to relevant compliance controls (SOC 2, ISO 27001, DORA, etc.)
+- **Actionable Findings** - Each finding includes severity, affected resource, and remediation guidance
+
+## How It Works
+
+<Steps>
+  <Step title="Connect Your Cloud Account">
+    Navigate to **Security** > **Cloud Tests** and connect your AWS, Azure, or GCP account using read-only credentials.
+  </Step>
+  <Step title="Run a Scan">
+    Start a cloud security scan. The system runs automated checks against your cloud configuration.
+  </Step>
+  <Step title="Review Results">
+    Review findings organized by severity and category. Each finding shows the affected resource, what was detected, and how to fix it.
+  </Step>
+  <Step title="Map to Frameworks">
+    Findings are automatically mapped to controls in your active compliance frameworks, helping you understand the compliance impact of each issue.
+  </Step>
+</Steps>
+
+## Supported Cloud Providers
+
+| Provider | Checks | Credentials Required |
+| :------- | :----- | :------------------- |
+| **AWS** | IAM, S3, EC2, RDS, CloudTrail, and more | Read-only IAM role or access key |
+| **Azure** | Active Directory, Storage, VMs, Networking | Service principal with Reader role |
+| **GCP** | IAM, Storage, Compute, Networking | Service account with Viewer role |
+
+## Finding Severity Levels
+
+| Severity | Description |
+| :------- | :---------- |
+| **Critical** | Immediate action required - active security risk |
+| **High** | Should be addressed promptly |
+| **Medium** | Recommended to fix within your normal workflow |
+| **Low** | Informational or minor improvement |
+
+## Getting Started
+
+1. Navigate to **Security** > **Cloud Tests** in your organization dashboard
+2. Click **Connect Account** and follow the setup guide for your cloud provider
+3. Run your first scan
+4. Review findings and prioritize remediation
+
+<Note>
+  Cloud Tests use read-only credentials and never modify your cloud environment. Only the minimum permissions needed for scanning are required.
+</Note>
+
+## Support
+
+For additional assistance with Cloud Security Tests:
+
+1. Contact support at [support@matproof.com](mailto:support@matproof.com)
+2. Join our [Discord community](https://discord.gg/matproof) for peer support

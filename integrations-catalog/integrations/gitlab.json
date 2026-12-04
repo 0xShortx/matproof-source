@@ -1,0 +1,28 @@
+{
+  "slug": "gitlab",
+  "name": "GitLab",
+  "description": "Connect GitLab to monitor repository security, merge request policies, and CI/CD configuration.",
+  "category": "Development",
+  "authType": "api_key",
+  "docsUrl": "https://docs.gitlab.com/ee/api/rest/",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 2,
+  "checks": [
+    {
+      "slug": "branch_protection",
+      "name": "Branch Protection Enabled",
+      "description": "Verify that default branches have protection rules configured on GitLab projects",
+      "defaultSeverity": "high"
+    },
+    {
+      "slug": "dependency_scanning",
+      "name": "Dependency Scanning Enabled",
+      "description": "Verify that dependency scanning is enabled in GitLab CI/CD pipelines for secure code practices",
+      "defaultSeverity": "medium"
+    }
+  ]
+}

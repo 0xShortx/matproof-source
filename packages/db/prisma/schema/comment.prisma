@@ -1,0 +1,43 @@
+model Comment {
+  id         String            @id @default(dbgenerated("generate_prefixed_cuid('cmt'::text)"))
+  content    String
+  entityId   String
+  entityType CommentEntityType
+
+  // Set true on audit comments that should NOT be visible to the
+  // customer (auditor-internal notes during a formal audit). Has no
+  // effect on non-audit entity types — they're always visible to all
+  // org members. Defaults to false to keep all existing comments
+  // visible.
+  isInternal Boolean @default(false)
+
+  // Dates
+  createdAt DateTime @default(now())
+
+  // Relationships
+  authorId       String
+  author         Member       @relation(fields: [authorId], references: [id])
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Relation to Attachments
+  attachments Attachment[]
+
+  @@index([entityId])
+  @@index([entityType, entityId])
+}
+
+enum CommentEntityType {
+  task
+  vendor
+  risk
+  policy
+  corrective_action
+  ict_incident
+  // Audit entity types — added to support two-way auditor↔customer
+  // comment threads on findings, workpapers, and plans during a
+  // formal audit.
+  audit_finding
+  audit_workpaper
+  audit_plan
+}

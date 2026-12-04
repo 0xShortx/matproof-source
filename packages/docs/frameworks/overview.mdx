@@ -1,0 +1,54 @@
+---
+title: "Compliance Frameworks"
+description: "Overview of all compliance frameworks supported by Matproof"
+---
+
+# Compliance Frameworks
+
+Matproof supports 16 compliance frameworks out of the box. Each framework comes with pre-mapped controls, policy templates, evidence automation, and audit-ready reporting. If you need a framework that isn't on this list — or a national transposition layer (e.g. country-specific NIS2 implementation) — you can build it yourself with [Custom Frameworks](/features/custom-frameworks).
+
+During onboarding, you select which frameworks apply to your organization. Matproof then builds a unified compliance program that maps overlapping controls across frameworks — so you never duplicate work.
+
+## Supported Frameworks
+
+| Framework | Domain | Who Needs It | Key Deadline |
+|-----------|--------|-------------|--------------|
+| [DORA](/frameworks/dora) | Financial resilience | EU financial entities, ICT providers | January 17, 2025 (in force) |
+| [NIS2](/frameworks/nis2) | Cybersecurity | Essential and important entities in the EU | October 17, 2024 (transposition) |
+| [GDPR](/frameworks/gdpr) | Data protection | Any org processing EU personal data | In force since 2018 |
+| [BaFin MaRisk](/frameworks/bafin-marisk) | Banking risk management | German financial institutions | In force |
+| [ISO 27001](/frameworks/iso-27001) | Information security | Organizations seeking ISMS certification | Ongoing (2022 revision) |
+| [ISO 42001](/frameworks/iso-42001) | AI management systems | Organizations developing or using AI | Published 2023 |
+| [ISO 9001](/frameworks/iso-9001) | Quality management | Any organization seeking QMS certification | Ongoing |
+| [SOC 2](/frameworks/soc-2) | Trust services | SaaS companies, service providers | Ongoing (audit cycles) |
+| [HIPAA](/frameworks/hipaa) | Health data protection | US healthcare entities and business associates | In force |
+| [PCI DSS](/frameworks/pci-dss) | Payment card security | Organizations handling cardholder data | v4.0.1 in force |
+| [NEN 7510](/frameworks/nen-7510) | Healthcare information security | Dutch healthcare organizations | In force |
+| [NIST CSF](/frameworks/nist) | Cybersecurity framework | US federal agencies and contractors | v2.0 (2024) |
+| [NIST 800-53](/frameworks/nist-800-53) | Federal security controls | US federal systems and FedRAMP | Rev. 5 |
+| [EU AI Act](/frameworks/eu-ai-act) | AI governance | AI system providers and deployers in the EU | August 2, 2026 (high-risk) |
+| [Cyber Resilience Act](/frameworks/cyber-resilience-act) | Product security | Manufacturers of products with digital elements | 2027 (full application) |
+| [CSRD Supply Chain](/frameworks/csrd) | Sustainability reporting | EU large undertakings + listed SMEs | Phased 2024–2028 |
+
+Need something else (TISAX, CIS Controls, a national transposition, an industry standard)? Build it in the [Custom Frameworks](/features/custom-frameworks) editor.
+
+## Cross-Framework Mapping
+
+One of Matproof's core strengths is control mapping across frameworks. For example:
+
+- An access control policy can satisfy requirements in ISO 27001 (A.5.15), SOC 2 (CC6.1), NIS2 (Art. 21), and DORA (Art. 9) simultaneously
+- A single incident response procedure maps to GDPR (Art. 33), NIS2 (Art. 23), DORA (Art. 19), and ISO 27001 (A.5.24)
+- Vendor due diligence covers DORA third-party risk (Art. 28), ISO 27001 (A.5.19), and SOC 2 (CC9.2)
+
+This means less duplicate work and a single source of truth for your compliance evidence.
+
+## Getting Started
+
+1. **Select your frameworks** during onboarding or in Settings > Frameworks
+2. **Review the control mapping** that Matproof generates for your selection
+3. **Assign control owners** across your team
+4. **Start collecting evidence** using integrations and policy templates
+
+<Card title="Quickstart Guide" href="/quickstart">
+  Set up your first compliance program in under 30 minutes
+</Card>

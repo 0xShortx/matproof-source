@@ -1,0 +1,98 @@
+model Vendor {
+  id                  String         @id @default(dbgenerated("generate_prefixed_cuid('vnd'::text)"))
+  name                String
+  description         String
+  category            VendorCategory @default(other)
+  status              VendorStatus   @default(not_assessed)
+  inherentProbability Likelihood     @default(very_unlikely)
+  inherentImpact      Impact         @default(insignificant)
+  residualProbability Likelihood     @default(very_unlikely)
+  residualImpact      Impact         @default(insignificant)
+  website             String?
+
+  // DORA Art. 28 Register fields
+  criticality           VendorCriticality  @default(standard)
+  contractStartDate     DateTime?
+  contractEndDate       DateTime?
+  servicesProvided      String?
+  dataProcessingCountry String?
+  hasSubOutsourcing     Boolean            @default(false)
+  subOutsourcingDetails String?
+  exitStrategyStatus    ExitStrategyStatus @default(not_started)
+  hasAuditRights        Boolean            @default(false)
+  providerCountry       String?
+  leiCode               String?
+  isSubProcessor        Boolean            @default(false)
+
+  // AI classification suggestions
+  doraCriticalitySuggestion    Json? // AI suggestion for DORA criticality classification
+  doraClassificationConfidence Float? // Confidence score 0-1
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organizationId String
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  assigneeId     String?
+  assignee       Member?         @relation(fields: [assigneeId], references: [id], onDelete: Cascade)
+  contacts       VendorContact[]
+  tasks          Task[]
+  ictIncidents   ICTIncident[]
+  // Controls that cover this vendor. Direct relation, matching Task <-> Control.
+  // DORA Art. 28 arranges controls around the contract rather than the provider;
+  // the arrangement stays available via ictThirdPartyArrangements for that view.
+  controls       Control[]
+  auditPlanScopes AuditPlanScope[]
+  ictThirdPartyArrangements IctThirdPartyArrangement[]
+
+  // CSRD Supply Chain ESG
+  esgProfile        VendorEsgProfile?
+  esgMonitoringLogs EsgMonitoringLog[]
+
+  @@index([organizationId])
+  @@index([assigneeId])
+  @@index([category])
+}
+
+model VendorContact {
+  id        String   @id @default(dbgenerated("generate_prefixed_cuid('vct'::text)"))
+  vendorId  String
+  name      String
+  email     String
+  phone     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  Vendor    Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([vendorId])
+}
+
+enum VendorCategory {
+  cloud
+  infrastructure
+  software_as_a_service
+  finance
+  marketing
+  sales
+  hr
+  other
+}
+
+enum VendorStatus {
+  not_assessed
+  in_progress
+  assessed
+}
+
+enum VendorCriticality {
+  critical
+  important
+  standard
+}
+
+enum ExitStrategyStatus {
+  not_started
+  in_progress
+  documented
+  tested
+}

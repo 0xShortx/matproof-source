@@ -1,0 +1,63 @@
+// Shadow AI Discovery — surfaces AI tools an organization's people actually
+// use that aren't in the AI System registry, from two signal sources:
+//   - device  → installed apps classified against the AI-tools catalog
+//   - oauth   → third-party AI apps granted in Google Workspace / Microsoft Entra
+//
+// A signal is deduped per (org, toolKey, source). Triaging a signal can promote
+// it into the AiSystem registry (status=sanctioned), where the existing AI Act
+// risk-classification + FRIA machinery takes over. Gated by the billable
+// `shadow-ai-discovery` module entitlement.
+
+model ShadowAiSignal {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('sas'::text)"))
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Catalog tool key (see ai-tools-catalog.ts) + denormalised label for display
+  // without a catalog lookup at read time.
+  toolKey   String
+  toolLabel String
+  source    ShadowAiSource
+
+  status ShadowAiSignalStatus @default(discovered)
+
+  // How widespread: device count (endpoint) or user count (oauth). Both kept so
+  // a tool seen from both sources shows both.
+  deviceCount Int @default(0)
+  userCount   Int @default(0)
+
+  // Evidence sample (non-PII by default): device ids / app versions for endpoint,
+  // granted scopes / app domain for oauth.
+  evidence Json?
+
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+
+  // Set once a signal is sanctioned into the registry.
+  aiSystemId String?
+  aiSystem   AiSystem? @relation("AiSystemShadowSignals", fields: [aiSystemId], references: [id], onDelete: SetNull)
+
+  triagedAt   DateTime?
+  triagedById String?
+  triagedBy   Member?   @relation("ShadowAiSignalTriagedBy", fields: [triagedById], references: [id], onDelete: SetNull)
+  triageNote  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, toolKey, source])
+  @@index([organizationId, status])
+}
+
+enum ShadowAiSource {
+  device
+  oauth
+}
+
+enum ShadowAiSignalStatus {
+  discovered
+  under_review
+  sanctioned
+  prohibited
+  ignored
+}

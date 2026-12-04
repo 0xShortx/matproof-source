@@ -1,0 +1,19 @@
+{
+  "id": "fe6d1f98-5a1f-4a59-91f8-38a29d00bdc4",
+  "status": "completed",
+  "profile": "balanced",
+  "markdown": "# Matproof Unstructured probe: access control policy test.",
+  "format_version": "2.0",
+  "metadata": {
+    "page_count": 1
+  },
+  "extracted_data": [],
+  "warnings": [],
+  "elements": [],
+  "source": {
+    "file_id": "unst-probe-93aaf8be.pdf",
+    "filename": "unst-probe.pdf",
+    "mimetype": "application/pdf",
+    "expires_at": "2026-12-05T08:50:37.891835Z"
+  }
+}

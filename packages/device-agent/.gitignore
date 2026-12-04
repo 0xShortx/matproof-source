@@ -1,0 +1,10 @@
+# Electron-builder output
+release/
+release-win/
+
+# Electron-vite build output
+dist/
+out/
+
+# Node modules (also in root .gitignore)
+node_modules/

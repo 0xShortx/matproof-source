@@ -1,0 +1,152 @@
+---
+title: "Trust Portal"
+description: "Share your security posture with external stakeholders through a secure Trust Access portal"
+---
+
+# Trust Portal
+
+The Trust Portal enables external users with active Trust Access grants to view your organization's compliance documentation and automatically complete security questionnaires - without requiring direct access to your internal systems.
+
+<Note>
+  For internal organization users with full editing capabilities, see the [Security Questionnaire](/features/security-questionnaire) documentation.
+</Note>
+
+## Key Features
+
+- **Secure External Access** - Share compliance posture with customers, auditors, and partners via time-limited tokens
+- **Automated Questionnaire Completion** - External users can upload questionnaires and receive AI-generated answers based on your published policies
+- **Multiple Export Formats** - Export completed questionnaires as XLSX, PDF, or CSV
+- **Audit Trail** - All API usage is logged for security and compliance purposes
+
+## How It Works
+
+### For Organizations
+
+1. Create a Trust Access grant for the external party
+2. Configure the access duration (7-365 days, default 30 days)
+3. The external user receives an access link via email with their Trust Access token
+
+### For External Users
+
+<Steps>
+  <Step title="Obtain Your Access Token">
+    Check your email for the "Access Granted" notification. The access link contains your Trust Access token.
+  </Step>
+  <Step title="Prepare Your Questionnaire">
+    Ensure your security questionnaire file is in a supported format (PDF, Excel, or CSV).
+  </Step>
+  <Step title="Submit via API or Portal">
+    Upload your questionnaire file. The system extracts questions and generates answers based on the organization's published policies.
+  </Step>
+  <Step title="Review and Submit">
+    Download the completed questionnaire, review the generated answers, and make any needed edits before submitting.
+  </Step>
+</Steps>
+
+## Supported File Formats
+
+| Format    | Extensions          | Notes                              |
+| :-------- | :------------------ | :--------------------------------- |
+| **PDF**   | `.pdf`              | Scanned documents and digital PDFs |
+| **Excel** | `.xlsx`, `.xls`     | Spreadsheet-based questionnaires   |
+| **CSV**   | `.csv`              | Comma-separated value files        |
+
+## Output Formats
+
+| Format   | Use Case                |
+| :------- | :---------------------- |
+| **XLSX** | Default, editable in Excel |
+| **PDF**  | Final submission format |
+| **CSV**  | Simple data exchange    |
+
+## API Usage
+
+### Endpoint
+
+**URL:** `POST /v1/questionnaire/parse/upload/token`
+
+**Authentication:** Query parameter `token` (Trust Access token)
+
+**Content-Type:** `multipart/form-data`
+
+### Example (cURL)
+
+```bash
+curl -X POST \
+  "https://api.matproof.com/v1/questionnaire/parse/upload/token?token=YOUR_TOKEN" \
+  -F "file=@/path/to/questionnaire.pdf" \
+  -F "format=xlsx" \
+  --output completed-questionnaire.xlsx
+```
+
+### Example (Python)
+
+```python
+import requests
+
+url = "https://api.matproof.com/v1/questionnaire/parse/upload/token"
+params = {"token": "YOUR_TRUST_ACCESS_TOKEN"}
+files = {"file": open("questionnaire.pdf", "rb")}
+data = {"format": "xlsx"}
+
+response = requests.post(url, params=params, files=files, data=data)
+
+with open("completed-questionnaire.xlsx", "wb") as f:
+    f.write(response.content)
+
+question_count = response.headers.get("X-Question-Count")
+print(f"Processed {question_count} questions")
+```
+
+### Response Headers
+
+- `Content-Type` - MIME type of the returned file
+- `Content-Disposition` - `attachment; filename="questionnaire.{format}"`
+- `X-Question-Count` - Number of questions extracted and answered
+
+## Processing Times
+
+| File Type | Average Time | Notes                |
+| :-------- | :----------- | :------------------- |
+| **Excel** | 5-15 seconds | Fast parsing         |
+| **CSV**   | 5-10 seconds | Fast parsing         |
+| **PDF**   | 15-30 seconds| Vision AI processing |
+
+## Error Handling
+
+| Error | Status | Solution |
+| :---- | :----- | :------- |
+| Invalid or expired token | 401 | Verify your Trust Access grant is still active |
+| Missing file | 400 | Include the `file` parameter in your form data |
+| Unsupported file format | 400 | Use PDF, Excel, or CSV format |
+| File too large | 413 | Reduce file size or split into multiple submissions |
+
+## Best Practices
+
+### For External Users
+
+1. **Use Structured Formats** - Prefer Excel or CSV for faster processing
+2. **Verify Token Validity** - Check that your Trust Access grant is still active before submitting
+3. **Review Generated Answers** - Always review AI-generated answers before final submission
+4. **Handle Errors Gracefully** - Implement proper error handling in your integration
+
+### For Organizations
+
+1. **Keep Policies Updated** - Ensure published policies are current and comprehensive
+2. **Maintain Knowledge Base** - Keep additional documentation up to date
+3. **Monitor Usage** - Track API usage through Trust Access audit logs
+4. **Set Appropriate Grant Durations** - Configure access grant durations based on your needs
+
+## Security Considerations
+
+- **Never share tokens** - Keep Trust Access tokens confidential
+- **Use HTTPS** - Always use HTTPS when making API requests
+- **Token expiration** - Tokens expire with your access grant; request new access when needed
+- **Revocation** - Organizations can revoke access at any time, invalidating tokens
+
+## Support
+
+For additional assistance with the Trust Portal:
+
+1. Contact support at [support@matproof.com](mailto:support@matproof.com)
+2. Join our [Discord community](https://discord.gg/matproof) for peer support

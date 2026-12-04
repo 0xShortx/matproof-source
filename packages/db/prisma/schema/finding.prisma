@@ -1,0 +1,123 @@
+enum FindingType {
+  soc2
+  iso27001
+  dora
+  gdpr
+  hipaa
+  pci_dss
+  nis2
+}
+
+enum FindingSeverity {
+  critical
+  high
+  medium
+  low
+  informational
+}
+
+enum FindingStatus {
+  open
+  ready_for_review
+  needs_revision
+  closed
+}
+
+// Surfaces in the People area where a finding can be raised. Drives the
+// People-page Findings tabs (overview / tasks / devices / org chart) and
+// scope-aware notifications.
+//
+// `security` marks findings auto-raised from a Matproof Sentinel
+// penetration test (no parent task / people scope) — it lets a pentest
+// vulnerability live in the Findings register on its own.
+enum FindingScope {
+  people
+  people_tasks
+  people_devices
+  people_chart
+  security
+}
+
+// ISO 27001 / SOC 2 / ISAE 3000 audit-finding classification, distinct
+// from the technical FindingSeverity. Auditors use this taxonomy in
+// reports — major non-conformity blocks certification, minor needs a
+// corrective action plan, observation is informational, opportunity
+// for improvement is non-binding feedback.
+enum FindingClass {
+  major_nonconformity
+  minor_nonconformity
+  observation
+  opportunity_for_improvement
+  not_applicable
+}
+
+model FindingTemplate {
+  id        String   @id @default(dbgenerated("generate_prefixed_cuid('fnd_t'::text)"))
+  category  String // e.g., "evidence_issue", "further_evidence", "task_specific", "na_incorrect"
+  title     String // Short title
+  content   String // Full message template
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  findings Finding[]
+}
+
+model Finding {
+  id           String          @id @default(dbgenerated("generate_prefixed_cuid('fnd'::text)"))
+  type         FindingType     @default(soc2)
+  status       FindingStatus   @default(open)
+  severity     FindingSeverity @default(medium)
+  // ISO 27001 / SOC 2 / ISAE 3000 audit classification — distinct from
+  // technical severity. Optional; only auditors set this during a
+  // formal audit. When unset, reports fall back to severity.
+  findingClass FindingClass?
+  content      String // Custom message or copied from template
+  revisionNote String? // Auditor's note when requesting revision
+  scope        FindingScope?
+  dueDate      DateTime?
+  closedAt     DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  taskId               String?
+  task                 Task?               @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  evidenceSubmissionId String?
+  evidenceSubmission   EvidenceSubmission? @relation(fields: [evidenceSubmissionId], references: [id])
+  templateId           String?
+  template             FindingTemplate?    @relation(fields: [templateId], references: [id])
+  // Provenance when this finding was auto-raised from a Sentinel pentest
+  // (scope = security). `pentestFindingExternalId` is the Sentinel finding
+  // id, used together with testRunId for idempotent upserts across webhook
+  // retries.
+  testRunId                String?
+  testRun                  SecurityPenetrationTestRun? @relation(fields: [testRunId], references: [id], onDelete: SetNull)
+  pentestFindingExternalId String?
+  // Provenance when auto-raised from a Cloud Security Posture (Prowler) scan
+  // (scope = security). Mirrors the pentest link: idempotent upserts keyed on
+  // (cloudPostureScanId, cloudPostureFindingExternalId) across webhook retries.
+  cloudPostureScanId            String?
+  cloudPostureScan              CloudPostureScan? @relation(fields: [cloudPostureScanId], references: [id], onDelete: SetNull)
+  cloudPostureFindingExternalId String?
+  createdById          String
+  createdBy            Member              @relation("FindingCreatedBy", fields: [createdById], references: [id])
+  closedById           String?
+  closedBy             Member?             @relation("FindingClosedBy", fields: [closedById], references: [id])
+  organizationId       String
+  organization         Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Corrective Actions
+  correctiveActions CorrectiveAction[]
+
+  // Audit Plan & Report associations
+  auditPlanFindings AuditPlanFinding[]
+  reportFindings    ReportFinding[]
+
+  @@unique([testRunId, pentestFindingExternalId])
+  @@unique([cloudPostureScanId, cloudPostureFindingExternalId])
+  @@index([taskId])
+  @@index([organizationId, status])
+  @@index([organizationId, severity])
+}

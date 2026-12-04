@@ -1,0 +1,15 @@
+{
+  "slug": "scaleway",
+  "name": "Scaleway",
+  "description": "Monitor security configurations and compliance across your Scaleway infrastructure",
+  "category": "Cloud",
+  "authType": "custom",
+  "docsUrl": "https://www.scaleway.com/en/docs/identity-and-access-management/iam/",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

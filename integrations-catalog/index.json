@@ -1,0 +1,437 @@
+{
+  "liveCount": 25,
+  "unverifiedCount": 5,
+  "byCategory": {
+    "Security": 1,
+    "Cloud": 5,
+    "HR & People": 9,
+    "Monitoring": 1,
+    "Identity & Access": 4,
+    "Development": 4,
+    "Communication": 1
+  },
+  "integrations": [
+    {
+      "slug": "aikido",
+      "name": "Aikido Security",
+      "description": "Connect Aikido Security to monitor vulnerabilities, code security, and compliance status across your repositories and infrastructure.",
+      "category": "Security",
+      "authType": "oauth2",
+      "docsUrl": "https://docs.matproof.com/integrations/aikido",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 3
+    },
+    {
+      "slug": "aws",
+      "name": "Amazon Web Services",
+      "description": "Monitor security configurations and compliance across your AWS infrastructure",
+      "category": "Cloud",
+      "authType": "custom",
+      "docsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "azure",
+      "name": "Microsoft Azure",
+      "description": "Monitor alerting configurations in Microsoft Azure",
+      "category": "Cloud",
+      "authType": "custom",
+      "docsUrl": "https://docs.microsoft.com/en-us/azure/defender-for-cloud/",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "bamboohr",
+      "name": "BambooHR",
+      "description": "Sync employees and track onboarding/offboarding from BambooHR",
+      "category": "HR & People",
+      "authType": "api_key",
+      "docsUrl": "https://documentation.bamboohr.com/reference/get-employee",
+      "capabilities": [
+        "sync"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "cloudflare",
+      "name": "Cloudflare",
+      "description": "Proves that public zones enforce HTTPS, use a modern TLS floor, and that account access requires two-factor authentication.",
+      "category": "Infrastructure",
+      "authType": "api_key",
+      "docsUrl": "https://developers.cloudflare.com/api/",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "dynamic",
+      "status": "unverified",
+      "checkCount": 4
+    },
+    {
+      "slug": "datadog",
+      "name": "Datadog",
+      "description": "Connect Datadog to monitor infrastructure, application performance, and security compliance metrics.",
+      "category": "Monitoring",
+      "authType": "custom",
+      "docsUrl": "https://docs.datadoghq.com/api/",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 1
+    },
+    {
+      "slug": "deel",
+      "name": "Deel",
+      "description": "Sync employees and contractors from Deel - global HR for remote teams",
+      "category": "HR & People",
+      "authType": "oauth2",
+      "docsUrl": "https://developer.deel.com/docs/getting-started",
+      "capabilities": [
+        "sync"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "entra-id",
+      "name": "Microsoft Entra ID",
+      "description": "Connect Microsoft Entra ID to monitor identity governance, conditional access policies, and directory security.",
+      "category": "Identity & Access",
+      "authType": "oauth2",
+      "docsUrl": "https://learn.microsoft.com/en-us/graph/api/overview",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 2
+    },
+    {
+      "slug": "factorial",
+      "name": "Factorial",
+      "description": "Sync employees from Factorial - all-in-one HR software for SMBs",
+      "category": "HR & People",
+      "authType": "api_key",
+      "docsUrl": "https://apidoc.factorialhr.com/docs",
+      "capabilities": [
+        "sync"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "gcp",
+      "name": "Google Cloud Platform",
+      "description": "Read-only monitoring of IAM access, alerting and cloud tests in Google Cloud Platform",
+      "category": "Cloud",
+      "authType": "oauth2",
+      "docsUrl": "https://cloud.google.com/security-command-center/docs",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "description": "Connect GitHub to monitor repository security, branch protection, and organization settings.",
+      "category": "Development",
+      "authType": "oauth2",
+      "docsUrl": "https://docs.matproof.com/integrations/github",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 4
+    },
+    {
+      "slug": "gitlab",
+      "name": "GitLab",
+      "description": "Connect GitLab to monitor repository security, merge request policies, and CI/CD configuration.",
+      "category": "Development",
+      "authType": "api_key",
+      "docsUrl": "https://docs.gitlab.com/ee/api/rest/",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 2
+    },
+    {
+      "slug": "google-workspace",
+      "name": "Google Workspace",
+      "description": "Monitor security settings and user compliance in Google Workspace",
+      "category": "Identity & Access",
+      "authType": "oauth2",
+      "docsUrl": "https://developers.google.com/admin-sdk",
+      "capabilities": [
+        "checks",
+        "sync"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 2
+    },
+    {
+      "slug": "gusto",
+      "name": "Gusto",
+      "description": "Sync employees from Gusto - payroll, benefits, and HR for US companies",
+      "category": "HR & People",
+      "authType": "oauth2",
+      "docsUrl": "https://docs.gusto.com/embedded-payroll/docs/introduction",
+      "capabilities": [
+        "sync"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "hetzner",
+      "name": "Hetzner Cloud",
+      "description": "Proves that servers hosted in the EU are backed up, sit behind a firewall, and cannot be deleted by accident.",
+      "category": "Cloud",
+      "authType": "api_key",
+      "docsUrl": "https://docs.hetzner.cloud/",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "dynamic",
+      "status": "unverified",
+      "checkCount": 4
+    },
+    {
+      "slug": "hibob",
+      "name": "HiBob",
+      "description": "Sync employees from HiBob (Bob) - the modern HR platform for dynamic companies",
+      "category": "HR & People",
+      "authType": "api_key",
+      "docsUrl": "https://apidocs.hibob.com/reference/getting-started",
+      "capabilities": [
+        "sync"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "jira",
+      "name": "Jira",
+      "description": "Connect Jira to monitor project workflows, issue tracking, and development practices.",
+      "category": "Development",
+      "authType": "api_key",
+      "docsUrl": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 1
+    },
+    {
+      "slug": "jira-dsl",
+      "name": "Jira",
+      "description": "Declarative port of the hand-written Jira manifest. Reports projects with no issue security levels configured.",
+      "category": "Development",
+      "authType": "basic",
+      "docsUrl": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "dynamic",
+      "status": "unverified",
+      "checkCount": 1
+    },
+    {
+      "slug": "jumpcloud",
+      "name": "JumpCloud",
+      "description": "Sync users from JumpCloud as employees for access review and compliance.",
+      "category": "Identity & Access",
+      "authType": "api_key",
+      "docsUrl": "https://docs.matproof.com/integrations/jumpcloud",
+      "capabilities": [
+        "checks",
+        "sync"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 1
+    },
+    {
+      "slug": "microsoft-365",
+      "name": "Microsoft 365",
+      "description": "Connect Microsoft 365 to monitor device compliance, information protection, and security events.",
+      "category": "Communication",
+      "authType": "oauth2",
+      "docsUrl": "https://learn.microsoft.com/en-us/graph/api/overview",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 1
+    },
+    {
+      "slug": "okta",
+      "name": "Okta",
+      "description": "Connect Okta to monitor identity and access management, user lifecycle, and security policies.",
+      "category": "Identity & Access",
+      "authType": "api_key",
+      "docsUrl": "https://developer.okta.com/docs/reference/",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 2
+    },
+    {
+      "slug": "opa-rego",
+      "name": "OPA / Rego (Conftest)",
+      "description": "Compliance-as-Code. Run Open Policy Agent / Conftest checks in your CI and stream failures into Matproof as compliance findings linked to your controls.",
+      "category": "Development",
+      "authType": "custom",
+      "docsUrl": "https://docs.matproof.com/integrations/opa-rego",
+      "capabilities": [
+        "webhook"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "personio",
+      "name": "Personio",
+      "description": "Sync employees from Personio - the leading HR platform in Germany and EU",
+      "category": "HR & People",
+      "authType": "api_key",
+      "docsUrl": "https://developer.personio.de/reference/introduction",
+      "capabilities": [
+        "sync"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "ramp",
+      "name": "Ramp",
+      "description": "Sync employees from Ramp to your organization members",
+      "category": "HR & People",
+      "authType": "oauth2",
+      "docsUrl": "https://docs.ramp.com/developer-api/v1/authorization",
+      "capabilities": [
+        "sync"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "remote",
+      "name": "Remote",
+      "description": "Sync employees from Remote.com - global employment platform",
+      "category": "HR & People",
+      "authType": "oauth2",
+      "docsUrl": "https://remote.com/resources/api/introduction",
+      "capabilities": [
+        "sync"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "rippling",
+      "name": "Rippling",
+      "description": "Sync employees from Rippling to your organization members",
+      "category": "HR & People",
+      "authType": "oauth2",
+      "docsUrl": "https://developer.rippling.com",
+      "capabilities": [
+        "sync"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "scaleway",
+      "name": "Scaleway",
+      "description": "Monitor security configurations and compliance across your Scaleway infrastructure",
+      "category": "Cloud",
+      "authType": "custom",
+      "docsUrl": "https://www.scaleway.com/en/docs/identity-and-access-management/iam/",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 0
+    },
+    {
+      "slug": "sentry",
+      "name": "Sentry",
+      "description": "Proves that the error-tracking organisation requires two-factor authentication and that its members have it enabled.",
+      "category": "Monitoring",
+      "authType": "api_key",
+      "docsUrl": "https://docs.sentry.io/api/",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "dynamic",
+      "status": "unverified",
+      "checkCount": 2
+    },
+    {
+      "slug": "tailscale",
+      "name": "Tailscale",
+      "description": "Proves that devices on the private network hold expiring keys and run current client software.",
+      "category": "Infrastructure",
+      "authType": "api_key",
+      "docsUrl": "https://tailscale.com/api",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "dynamic",
+      "status": "unverified",
+      "checkCount": 2
+    },
+    {
+      "slug": "vercel",
+      "name": "Vercel",
+      "description": "Monitor deployments and alerting configuration in Vercel",
+      "category": "Cloud",
+      "authType": "oauth2",
+      "docsUrl": "https://vercel.com/docs/rest-api",
+      "capabilities": [
+        "checks"
+      ],
+      "source": "code",
+      "status": "live",
+      "checkCount": 2
+    }
+  ]
+}

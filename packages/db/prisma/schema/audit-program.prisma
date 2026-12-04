@@ -1,0 +1,225 @@
+enum AuditProgramStatus {
+  planned
+  active
+  completed
+  archived
+}
+
+enum AuditProgramFrequency {
+  annual
+  semi_annual
+  quarterly
+  one_time
+}
+
+enum AuditPlanStatus {
+  draft
+  planning
+  fieldwork
+  reporting
+  review
+  completed
+  cancelled
+}
+
+// Where the AuditPlan sits in the real-world audit cycle. Distinct
+// from AuditPlanStatus (lifecycle) — this is what kind of audit it is.
+// ISO 27001 splits Stage 1 (doc review) from Stage 2 (cert fieldwork).
+// SOC 2 distinguishes Type I (point-in-time) from Type II (period).
+// Surveillance and recertification audits happen in years 1-2 and 3
+// after initial certification.
+enum AuditType {
+  stage_1_documentation
+  stage_2_certification
+  surveillance_year_1
+  surveillance_year_2
+  recertification
+  internal
+  readiness
+  custom
+}
+
+enum AuditorAssignmentRole {
+  lead_auditor
+  field_auditor
+  reviewer
+}
+
+enum WorkpaperStatus {
+  draft
+  in_progress
+  completed
+  reviewed
+}
+
+model AuditProgram {
+  id          String                @id @default(dbgenerated("generate_prefixed_cuid('apr'::text)"))
+  name        String
+  description String?
+  status      AuditProgramStatus    @default(planned)
+  frequency   AuditProgramFrequency @default(annual)
+  year        Int
+  startDate   DateTime?
+  endDate     DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  organizationId String
+  organization   Organization              @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  frameworkId    String?
+  framework      FrameworkEditorFramework? @relation(fields: [frameworkId], references: [id])
+  leadAuditorId  String?
+  leadAuditor    Member?                   @relation("AuditProgramLead", fields: [leadAuditorId], references: [id])
+  createdById    String
+  createdBy      Member                    @relation("AuditProgramCreatedBy", fields: [createdById], references: [id])
+
+  // Children
+  plans AuditPlan[]
+
+  @@index([organizationId])
+  @@index([organizationId, year])
+}
+
+model AuditPlan {
+  id             String          @id @default(dbgenerated("generate_prefixed_cuid('apl'::text)"))
+  name           String
+  description    String?
+  status         AuditPlanStatus @default(draft)
+  // Real-world audit-cycle position (Stage 1 doc review, Stage 2
+  // certification fieldwork, surveillance, recertification, etc.).
+  // Drives the report template choice; nullable for free-form internal
+  // audits that don't fit ISO/SOC vocabulary.
+  auditType      AuditType?
+  scope          String? // Markdown
+  objectives     String? // Markdown
+  methodology    String?
+  startDate      DateTime?
+  endDate        DateTime?
+  fieldworkStart DateTime?
+  fieldworkEnd   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  auditProgramId String
+  auditProgram   AuditProgram @relation(fields: [auditProgramId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdById    String
+  createdBy      Member       @relation("AuditPlanCreatedBy", fields: [createdById], references: [id])
+
+  // Children
+  assignments  AuditorAssignment[]
+  planFindings AuditPlanFinding[]
+  workpapers   Workpaper[]
+  reports      AuditReport[]
+  scopeItems   AuditPlanScope[]
+
+  @@index([auditProgramId])
+  @@index([organizationId])
+}
+
+model AuditorAssignment {
+  id    String                @id @default(dbgenerated("generate_prefixed_cuid('aas'::text)"))
+  role  AuditorAssignmentRole
+  area  String? // e.g., "Access Controls"
+  notes String?
+
+  createdAt DateTime @default(now())
+
+  // Relationships
+  auditPlanId String
+  auditPlan   AuditPlan @relation(fields: [auditPlanId], references: [id], onDelete: Cascade)
+  memberId    String
+  member      Member    @relation("AuditorAssignments", fields: [memberId], references: [id])
+
+  @@unique([auditPlanId, memberId, role])
+  @@index([auditPlanId])
+}
+
+model AuditPlanFinding {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('apf'::text)"))
+
+  createdAt DateTime @default(now())
+
+  // Relationships
+  auditPlanId String
+  auditPlan   AuditPlan @relation(fields: [auditPlanId], references: [id], onDelete: Cascade)
+  findingId   String
+  finding     Finding   @relation(fields: [findingId], references: [id], onDelete: Cascade)
+
+  @@unique([auditPlanId, findingId])
+  @@index([auditPlanId])
+}
+
+model Workpaper {
+  id          String          @id @default(dbgenerated("generate_prefixed_cuid('wkp'::text)"))
+  title       String
+  description String?
+  area        String
+  status      WorkpaperStatus @default(draft)
+  content     Json? // Rich text content
+  conclusion  String?
+  reference   String? // e.g., "WP-001"
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  auditPlanId  String
+  auditPlan    AuditPlan @relation(fields: [auditPlanId], references: [id], onDelete: Cascade)
+  // Which scope item this workpaper covers. Optional: a workpaper may cover the
+  // plan as a whole. SetNull, not Cascade - removing something from scope must
+  // not delete the evidence of the work already done on it.
+  auditPlanScopeId String?
+  auditPlanScope   AuditPlanScope? @relation(fields: [auditPlanScopeId], references: [id], onDelete: SetNull)
+  preparedById String
+  preparedBy   Member    @relation("WorkpaperPreparedBy", fields: [preparedById], references: [id])
+  reviewedById String?
+  reviewedBy   Member?   @relation("WorkpaperReviewedBy", fields: [reviewedById], references: [id])
+
+  @@index([auditPlanId])
+}
+
+/// One thing an audit plan covers: a vendor, a control, or a whole framework.
+///
+/// Before this existed, `AuditPlan.scope` was a nullable markdown string and
+/// nothing else. A supplier audit plan could not name its suppliers, so the
+/// beta user gave up: their ISO27001 plan shipped with an empty scope and four
+/// vendors that could not be referenced (F-007).
+///
+/// Exactly one of the three targets is set. Prisma cannot express that, so the
+/// migration adds a CHECK on num_nonnulls(). `scope` stays on AuditPlan as free
+/// text for notes; this table is the structured half, not a replacement.
+model AuditPlanScope {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('aps'::text)"))
+
+  auditPlanId String
+  auditPlan   AuditPlan @relation(fields: [auditPlanId], references: [id], onDelete: Cascade)
+
+  vendorId String?
+  vendor   Vendor? @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  controlId String?
+  control   Control? @relation(fields: [controlId], references: [id], onDelete: Cascade)
+
+  frameworkInstanceId String?
+  frameworkInstance   FrameworkInstance? @relation(fields: [frameworkInstanceId], references: [id], onDelete: Cascade)
+
+  note String?
+
+  createdAt DateTime @default(now())
+
+  workpapers Workpaper[]
+
+  // Postgres treats NULLs as distinct, which is what we want here: it blocks the
+  // same vendor twice on one plan, while still allowing many control rows (whose
+  // vendorId is NULL) on that same plan.
+  @@unique([auditPlanId, vendorId])
+  @@unique([auditPlanId, controlId])
+  @@unique([auditPlanId, frameworkInstanceId])
+  @@index([auditPlanId])
+}

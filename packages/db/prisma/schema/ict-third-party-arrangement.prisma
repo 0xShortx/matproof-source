@@ -1,0 +1,91 @@
+/// DORA Art. 28(3) + Commission Implementing Regulation (EU) 2024/2956
+/// — the "Register of Information on contractual arrangements with ICT
+/// third-party service providers". DORA-supervised entities must
+/// maintain this register and submit it to NCAs (BaFin in DE) in the
+/// prescribed format. Without it, banks/insurers cannot fulfill DORA —
+/// this is the #1 deal-killer for selling matproof to financial firms.
+///
+/// One row = one contractual arrangement with a third-party provider.
+/// The Vendor model stays as the canonical "provider" record; this
+/// model captures the *contract* + DORA-specific metadata required by
+/// the RoI templates B_02.01, B_02.02, B_03.x, B_05.01.
+///
+/// v1 covers the must-have columns for templates B_02.01 (arrangements)
+/// + B_03.03 (services) + B_05.01 (CIF coverage). v2 will add full
+/// XBRL/XML export per Implementing Regulation 2024/2956 — for now
+/// we ship XLSX with RTS-aligned column headers, which BaFin currently
+/// accepts as an alternative submission format.
+model IctThirdPartyArrangement {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('ictp'::text)"))
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // The third-party ICT service provider (FK to existing Vendor model)
+  vendorId String @map("vendor_id")
+  vendor   Vendor @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  // B_02.01 — Reference number / contract identifier
+  // ITS field "Reference number of the contractual arrangement" — must
+  // be unique per institution per the RTS.
+  referenceNumber String @map("reference_number")
+
+  // B_02.01 — Function identifier (institution-internal ID for the
+  // function being supported by the arrangement)
+  functionIdentifier String? @map("function_identifier")
+
+  // B_02.01 — Type of ICT service (free-text per ITS taxonomy,
+  // e.g. "Cloud services - SaaS", "Cybersecurity services - SOC",
+  // "Data management services")
+  ictServiceType String? @map("ict_service_type")
+
+  // B_02.01 — Description of the function supported
+  functionDescription String? @map("function_description")
+
+  // B_02.01 — Contract start + end dates (and renewal/notice period)
+  contractStartDate    DateTime? @map("contract_start_date")
+  contractEndDate      DateTime? @map("contract_end_date")
+  contractAutoRenewal  Boolean   @default(false) @map("contract_auto_renewal")
+  contractNoticeDays   Int?      @map("contract_notice_days")
+  contractCountry      String?   @map("contract_country") // ISO 3166-1 alpha-2 of the governing law jurisdiction
+
+  // B_05.01 — Critical or Important Function support flag
+  // ITS field "Function supported is critical or important" — drives
+  // DORA Art. 28(2) + 30 tightened-rules cascade.
+  supportsCif Boolean @default(false) @map("supports_cif")
+
+  // B_02.01 — Substitutability assessment per Art. 28(8)
+  // ITS values: "highly_substitutable" | "substitutable" |
+  // "not_substitutable" | "not_assessed"
+  substitutability String? @map("substitutability")
+
+  // B_02.01 — Reason if not substitutable (mandatory when
+  // substitutability = not_substitutable)
+  substitutabilityReason String? @map("substitutability_reason")
+
+  // B_02.01 — Exit strategy in place + last test date
+  hasExitStrategy   Boolean   @default(false) @map("has_exit_strategy")
+  exitStrategyLastTestedAt DateTime? @map("exit_strategy_last_tested_at")
+
+  // B_03.01/03.02 — sub-contractor chain summary (free-text v1; v2
+  // will be a separate IctSubcontractor join table)
+  subcontractorSummary String? @map("subcontractor_summary")
+
+  // B_07.01 — Discontinuation indicators
+  // Was this arrangement terminated/transitioned during the reporting period?
+  isDiscontinued       Boolean   @default(false) @map("is_discontinued")
+  discontinuationReason String?  @map("discontinuation_reason")
+  discontinuationDate   DateTime? @map("discontinuation_date")
+
+  // Free-text notes for auditors
+  notes String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([organizationId, referenceNumber])
+  @@index([organizationId])
+  @@index([vendorId])
+  @@index([supportsCif])
+  @@index([isDiscontinued])
+  @@map("ict_third_party_arrangements")
+}

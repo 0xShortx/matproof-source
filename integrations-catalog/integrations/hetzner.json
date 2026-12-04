@@ -1,0 +1,40 @@
+{
+  "slug": "hetzner",
+  "name": "Hetzner Cloud",
+  "description": "Proves that servers hosted in the EU are backed up, sit behind a firewall, and cannot be deleted by accident.",
+  "category": "Cloud",
+  "authType": "api_key",
+  "docsUrl": "https://docs.hetzner.cloud/",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "dynamic",
+  "status": "unverified",
+  "checkCount": 4,
+  "checks": [
+    {
+      "slug": "server_backups_enabled",
+      "name": "Servers have automatic backups",
+      "description": "A server without a backup window has no automatic recovery point. Recovering it after ransomware, a bad deploy or a disk failure means rebuilding it by hand.",
+      "defaultSeverity": "high"
+    },
+    {
+      "slug": "server_firewall_applied",
+      "name": "Public servers sit behind a firewall",
+      "description": "A Hetzner server with a public IP and no firewall attached is reachable on every port its software happens to open. Defining a firewall is not the same as applying it.",
+      "defaultSeverity": "high"
+    },
+    {
+      "slug": "server_delete_protection",
+      "name": "Servers are protected from deletion",
+      "description": "Delete protection stops a server being destroyed by a mistyped command or a compromised token. Without it, one API call ends the machine.",
+      "defaultSeverity": "medium"
+    },
+    {
+      "slug": "firewalls_are_applied",
+      "name": "Defined firewalls are actually applied",
+      "description": "A firewall attached to nothing is a rule set nobody enforces. It reads as protection on an audit and provides none.",
+      "defaultSeverity": "medium"
+    }
+  ]
+}

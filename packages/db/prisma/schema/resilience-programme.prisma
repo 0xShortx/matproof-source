@@ -1,0 +1,85 @@
+// DORA Digital Operational Resilience Testing Programme (Art. 24–27)
+//
+// A programme-level artifact that rolls an organization's penetration tests
+// (esp. TLPT-flagged runs) up into auditor-ready DORA resilience-testing
+// evidence for a given period. Spans the pentest product (the tests) and the
+// compliance product (the DORA framework) — gated on BOTH entitlements.
+//
+//   Art. 24 — the testing programme itself (governance, scope, risk-based mix)
+//   Art. 25 — testing of ICT tools & systems (the test inventory + cadence)
+//   Art. 26 — advanced testing via TLPT (~every 3 years for significant entities)
+//   Art. 27 — requirements for testers (independence)
+//
+// Mirrors the Fria / AnnexIvDocument generator pattern: per-section JSON +
+// an llmDraft snapshot so human edits can be diffed against the AI scaffold.
+
+model ResilienceTestingProgramme {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('rtp'::text)"))
+
+  // Scope — one programme per (org, DORA framework instance, period).
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // The DORA FrameworkInstance this programme evidences. Cascade-deletes with
+  // the instance (removing the framework removes its programmes).
+  frameworkInstanceId String
+  frameworkInstance   FrameworkInstance @relation(fields: [frameworkInstanceId], references: [id], onDelete: Cascade)
+
+  // Lifecycle
+  status ResilienceProgrammeStatus @default(draft)
+
+  // Reporting period the programme covers (annual by default).
+  periodStart DateTime
+  periodEnd   DateTime
+
+  approvedAt   DateTime?
+  approvedById String?
+  approvedBy   Member?   @relation("ResilienceProgrammeApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  // Art. 24–27 sections — JSON while the wizard schema iterates (same
+  // rationale as Fria: promote to typed columns once stable).
+  programmeGovernance Json? // Art. 24: programme establishment, governance, risk-based mix
+  testInventory       Json? // Art. 25: catalogue of ICT-system tests performed + cadence
+  tlptSummary         Json? // Art. 26: TLPT exercise(s), scenario, tier, threat actor, TIBER-EU alignment
+  testerIndependence  Json? // Art. 27: tester independence + competence
+  executiveSummary    Json? // narrative cover for the auditor / lead overseer
+
+  // The Sentinel runs included in this programme's scope (array of
+  // SecurityPenetrationTestRun.providerRunId strings).
+  scopeRunIds Json?
+
+  // Art. 26 cadence tracking. last = latest completed TLPT-flagged run in
+  // scope; next = last + the TLPT periodicity (default 3 years). Surfaced as a
+  // "TLPT due" banner + driven by the resilience-tlpt-cadence cron.
+  lastTlptCompletedAt DateTime?
+  nextTlptDueAt       DateTime?
+
+  // LLM-drafted scaffold (kept separate from edited section columns so the
+  // wizard can diff human edits vs. the original AI draft).
+  llmDraft      Json?
+  llmDraftedAt  DateTime?
+  llmConfidence Float?
+
+  // Live generation tracking — set when POST /:id/generate triggers the task,
+  // cleared by the generator on completion (success + failure). UI polls while
+  // non-null.
+  triggerRunId        String?
+  generationStartedAt DateTime?
+
+  // Audit trail
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  archivedAt DateTime?
+
+  @@unique([organizationId, frameworkInstanceId, periodStart])
+  @@index([organizationId, status])
+  @@index([frameworkInstanceId])
+}
+
+enum ResilienceProgrammeStatus {
+  draft
+  in_review
+  approved
+  needs_update
+  archived
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "sentry",
+  "name": "Sentry",
+  "description": "Proves that the error-tracking organisation requires two-factor authentication and that its members have it enabled.",
+  "category": "Monitoring",
+  "authType": "api_key",
+  "docsUrl": "https://docs.sentry.io/api/",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "dynamic",
+  "status": "unverified",
+  "checkCount": 2,
+  "checks": [
+    {
+      "slug": "org_requires_two_factor",
+      "name": "Organisation enforces two-factor authentication",
+      "description": "Sentry holds stack traces and request payloads, which often contain personal data. The organisation must require a second factor rather than leaving it to each member.",
+      "defaultSeverity": "high"
+    },
+    {
+      "slug": "members_have_two_factor",
+      "name": "Members have two-factor authentication",
+      "description": "Lists every member and reports the ones signing in with a password alone.",
+      "defaultSeverity": "medium"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "factorial",
+  "name": "Factorial",
+  "description": "Sync employees from Factorial - all-in-one HR software for SMBs",
+  "category": "HR & People",
+  "authType": "api_key",
+  "docsUrl": "https://apidoc.factorialhr.com/docs",
+  "capabilities": [
+    "sync"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

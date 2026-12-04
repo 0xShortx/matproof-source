@@ -1,0 +1,126 @@
+{
+  "slug": "sentry",
+  "name": "Sentry",
+  "description": "Proves that the error-tracking organisation requires two-factor authentication and that its members have it enabled.",
+  "category": "Monitoring",
+  "logoUrl": "https://img.logo.dev/sentry.io",
+  "docsUrl": "https://docs.sentry.io/api/",
+  "baseUrl": "https://sentry.io/api/0",
+  "authConfig": {
+    "type": "api_key",
+    "config": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer ",
+      "setupInstructions": "1. Open Settings, then Developer Settings, then Internal Integrations.\n2. Create an internal integration with read access to Organization and Member.\n3. Copy the generated token."
+    }
+  },
+  "capabilities": ["checks"],
+  "isActive": false,
+  "checks": [
+    {
+      "checkSlug": "org_requires_two_factor",
+      "name": "Organisation enforces two-factor authentication",
+      "description": "Sentry holds stack traces and request payloads, which often contain personal data. The organisation must require a second factor rather than leaving it to each member.",
+      "defaultSeverity": "high",
+      "taskMapping": "frk_tt_68406cd9dde2d8cd4c463fe0",
+      "variables": [
+        {
+          "id": "org_slug",
+          "label": "Organisation slug",
+          "type": "text",
+          "required": true,
+          "helpText": "The name in your Sentry URL: sentry.io/organizations/<slug>/."
+        }
+      ],
+      "definition": {
+        "steps": [
+          {
+            "type": "fetch",
+            "path": "/organizations/{{variables.org_slug}}/",
+            "as": "org"
+          },
+          {
+            "type": "branch",
+            "condition": { "field": "org.require2FA", "operator": "truthy" },
+            "then": [
+              {
+                "type": "emit",
+                "result": "pass",
+                "template": {
+                  "title": "{{org.slug}} enforces two-factor authentication",
+                  "description": "Every member must present a second factor to sign in.",
+                  "resourceType": "organization",
+                  "resourceId": "{{org.slug}}"
+                }
+              }
+            ],
+            "else": [
+              {
+                "type": "emit",
+                "result": "fail",
+                "template": {
+                  "title": "{{org.slug}} does not enforce two-factor authentication",
+                  "description": "Members can sign in with a password alone, and this organisation holds stack traces and request payloads.",
+                  "resourceType": "organization",
+                  "resourceId": "{{org.slug}}",
+                  "severity": "high",
+                  "remediation": "Open Settings, then General Settings, then Security & Privacy, and turn on Require Two-Factor Authentication."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "checkSlug": "members_have_two_factor",
+      "name": "Members have two-factor authentication",
+      "description": "Lists every member and reports the ones signing in with a password alone.",
+      "defaultSeverity": "medium",
+      "taskMapping": "frk_tt_68406ca292d9fffb264991b9",
+      "variables": [
+        {
+          "id": "org_slug",
+          "label": "Organisation slug",
+          "type": "text",
+          "required": true,
+          "helpText": "The name in your Sentry URL: sentry.io/organizations/<slug>/."
+        }
+      ],
+      "definition": {
+        "steps": [
+          {
+            "type": "fetchPages",
+            "path": "/organizations/{{variables.org_slug}}/members/",
+            "as": "members",
+            "pagination": { "strategy": "link", "maxPages": 20 }
+          },
+          {
+            "type": "forEach",
+            "collection": "members",
+            "itemAs": "member",
+            "resourceType": "member",
+            "resourceIdPath": "member.id",
+            "filter": { "field": "member.pending", "operator": "falsy" },
+            "conditions": [{ "field": "member.user.has2fa", "operator": "truthy" }],
+            "onPass": {
+              "title": "{{member.email}} has two-factor authentication",
+              "description": "This member presents a second factor at sign-in.",
+              "resourceType": "member",
+              "resourceId": "{{member.id}}"
+            },
+            "onFail": {
+              "title": "{{member.email}} has no second factor",
+              "description": "This member signs in with a password alone and can read stack traces and request payloads.",
+              "resourceType": "member",
+              "resourceId": "{{member.id}}",
+              "severity": "medium",
+              "remediation": "Ask the member to enable two-factor authentication under Account, then Security. Enforcing it organisation-wide removes the need to chase individuals."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

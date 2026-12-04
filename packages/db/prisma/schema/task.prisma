@@ -1,0 +1,76 @@
+model Task {
+  // Metadata
+  id               String               @id @default(dbgenerated("generate_prefixed_cuid('tsk'::text)"))
+  title            String
+  description      String
+  deletedAt        DateTime?
+  status           TaskStatus           @default(todo)
+  automationStatus TaskAutomationStatus @default(AUTOMATED)
+  requiresEvidence Boolean              @default(false)
+  frequency        TaskFrequency?
+  department       Departments?         @default(none)
+  order            Int                  @default(0)
+
+  // Dates
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  lastCompletedAt DateTime?
+  reviewDate      DateTime?
+  approvedAt      DateTime?
+
+  // Review workflow
+  previousStatus TaskStatus?
+  approverId     String?
+  approver       Member?     @relation("TaskApprover", fields: [approverId], references: [id])
+
+  // Relationships
+  assigneeId          String?
+  assignee            Member?                      @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  organizationId      String
+  organization        Organization                 @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  taskTemplateId      String?
+  taskTemplate        FrameworkEditorTaskTemplate? @relation(fields: [taskTemplateId], references: [id])
+  controls            Control[]
+  vendors             Vendor[]
+  risks               Risk[]
+  evidenceAutomations EvidenceAutomation[]
+  browserAutomations  BrowserAutomation[]
+
+  EvidenceAutomationRun EvidenceAutomationRun[]
+  integrationCheckRuns  IntegrationCheckRun[]
+  findings              Finding[]
+
+  // Sync-driven archive — see Control.archivedAt.
+  archivedAt DateTime?
+
+  /// Cadence for this task's integration checks (the per-task ones run by
+  /// the integration scheduler). Independent of Task.frequency, which
+  /// drives the human-facing cadence on the task itself. Daily here is
+  /// the safe default — checks like "SSO connected" should run often.
+  integrationScheduleFrequency TaskFrequency @default(daily)
+  integrationLastRunAt         DateTime?
+
+  @@index([organizationId, archivedAt])
+}
+
+enum TaskStatus {
+  todo
+  in_progress
+  in_review
+  done
+  not_relevant
+  failed
+}
+
+enum TaskFrequency {
+  daily
+  weekly
+  monthly
+  quarterly
+  yearly
+}
+
+enum TaskAutomationStatus {
+  AUTOMATED
+  MANUAL
+}

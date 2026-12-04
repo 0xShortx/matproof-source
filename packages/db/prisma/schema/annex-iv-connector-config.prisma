@@ -1,0 +1,74 @@
+/// Persisted connector configuration for unattended Annex IV syncing.
+///
+/// Until now connector credentials were passed per-request, so a sync could
+/// only ever happen while a human was watching. A technical file that is only
+/// as current as the last time someone remembered to press a button is exactly
+/// the failure mode Art. 11 ("kept up to date throughout the lifecycle") is
+/// meant to prevent — so the config has to outlive the request.
+///
+/// Credentials are stored as the EncryptedData envelope produced by
+/// CredentialVaultService.encrypt (AES-256-GCM, key from ENCRYPTION_KEY,
+/// per-value salt + iv + auth tag). They are never returned by the API; the
+/// read path reports only whether a credential is present.
+model AnnexIvConnectorConfig {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('axivc'::text)"))
+
+  aiSystemId String
+  aiSystem   AiSystem @relation(fields: [aiSystemId], references: [id], onDelete: Cascade)
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  source AnnexIvConnectorSource
+
+  /// Provider-specific entity: HuggingFace model slug, MLflow "name/version",
+  /// GitHub "owner/repo".
+  entityId String
+
+  /// Non-secret connector settings (e.g. MLflow serverUrl).
+  settings Json?
+
+  /// { encrypted, iv, salt, tag } — the CredentialVaultService envelope.
+  /// Null for connectors that need no credential (public HuggingFace models).
+  encryptedCredential Json?
+
+  enabled Boolean @default(true)
+
+  /// How often to re-verify from this source. Default weekly: frequent enough
+  /// that drift is caught within a sensible window, infrequent enough not to
+  /// hammer third-party registries.
+  syncIntervalHours Int @default(168)
+
+  /// Scheduler cursor. Null means "due now" — a freshly created config syncs on
+  /// the next run rather than waiting a full interval.
+  nextSyncAt DateTime?
+
+  lastSyncedAt    DateTime?
+  lastSyncStatus  AnnexIvSyncStatus?
+  /// Failure detail, truncated. Cleared on the next success.
+  lastSyncError   String?
+  /// Consecutive failures. Drives backoff and the "connector broken" surface.
+  consecutiveFailures Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([aiSystemId, source])
+  @@index([organizationId])
+  @@index([enabled, nextSyncAt])
+}
+
+enum AnnexIvConnectorSource {
+  huggingface
+  mlflow
+  github
+  sagemaker
+  vertex_ai
+}
+
+enum AnnexIvSyncStatus {
+  success
+  /// Reached the source but nothing had changed.
+  no_change
+  failed
+}

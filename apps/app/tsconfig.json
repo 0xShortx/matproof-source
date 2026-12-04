@@ -1,0 +1,139 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@/i18n": [
+        "./i18n"
+      ],
+      "@/i18n/*": [
+        "./i18n/*"
+      ],
+      "@db": [
+        "./prisma"
+      ],
+      "@db/server": [
+        "./prisma/server.ts"
+      ],
+      "@/trigger": [
+        "./src/trigger"
+      ],
+      "@/trigger/*": [
+        "./src/trigger/*"
+      ],
+      "@matproof/email": [
+        "../../packages/email/index.ts"
+      ],
+      "@matproof/email/*": [
+        "../../packages/email/*"
+      ],
+      "@matproof/utils": [
+        "../../packages/utils/src/index.ts"
+      ],
+      "@matproof/utils/*": [
+        "../../packages/utils/src/*"
+      ],
+      "@matproof/integrations": [
+        "../../packages/integrations/src/index.ts"
+      ],
+      "@matproof/integrations/*": [
+        "../../packages/integrations/src/*"
+      ],
+      "@matproof/integration-platform": [
+        "../../packages/integration-platform/src/index.ts"
+      ],
+      "@matproof/integration-platform/*": [
+        "../../packages/integration-platform/src/*"
+      ],
+      "@matproof/analytics": [
+        "../../packages/analytics/src/index.ts"
+      ],
+      "@matproof/analytics/*": [
+        "../../packages/analytics/src/*"
+      ],
+      "@matproof/ui": [
+        "../../packages/ui/src/components/index.ts"
+      ],
+      "@matproof/ui/*": [
+        "../../packages/ui/src/components/*"
+      ],
+      "@matproof/ui/hooks": [
+        "../../packages/ui/src/hooks/index.ts"
+      ],
+      "@matproof/ui/hooks/*": [
+        "../../packages/ui/src/hooks/*"
+      ],
+      "@matproof/ui/utils/*": [
+        "../../packages/ui/src/utils/*"
+      ],
+      "@matproof/ui/cn": [
+        "../../packages/ui/src/utils/cn.ts"
+      ],
+      "@matproof/ui/truncate": [
+        "../../packages/ui/src/utils/truncate.ts"
+      ],
+      "@matproof/ui/globals.css": [
+        "../../packages/ui/src/globals.css"
+      ],
+      "@matproof/ui/editor.css": [
+        "../../packages/ui/src/editor.css"
+      ],
+      "@matproof/ui/tailwind.config": [
+        "../../packages/ui/tailwind.config.ts"
+      ],
+      "@matproof/kv": [
+        "../../packages/kv/src/index.ts"
+      ],
+      "@matproof/kv/*": [
+        "../../packages/kv/src/*"
+      ],
+      "@matproof/tsconfig": [
+        "../../packages/tsconfig/index.ts"
+      ],
+      "@matproof/tsconfig/*": [
+        "../../packages/tsconfig/*"
+      ],
+      "@matproof/email": [
+        "../../packages/email/index.ts"
+      ],
+      "@matproof/email/*": [
+        "../../packages/email/*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "trigger.config.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next"
+  ]
+}

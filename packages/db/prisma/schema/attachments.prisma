@@ -1,0 +1,55 @@
+model Attachment {
+  id         String               @id @default(dbgenerated("generate_prefixed_cuid('att'::text)"))
+  name       String
+  url        String
+  type       AttachmentType
+  entityId   String
+  entityType AttachmentEntityType
+
+  // Integrity: SHA-256 (hex) of the uploaded bytes, computed at upload time.
+  // Lets an auditor verify an exported evidence file is the artefact reviewed
+  // (post-approval substitution is detectable). Null for pre-hashing uploads.
+  sha256Hash String?
+  hashedAt   DateTime?
+
+  // Size of the uploaded bytes. Lets an evidence export predict how large the
+  // bundle will be *before* building it, so it can choose the synchronous
+  // download or the background job. Null for uploads that predate this field;
+  // those are treated as unknown size, not as zero.
+  bytes Int?
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  comment        Comment?     @relation(fields: [commentId], references: [id])
+  commentId      String?
+
+  @@index([entityId, entityType])
+}
+
+enum AttachmentEntityType {
+  task
+  vendor
+  risk
+  comment
+  trust_nda
+  task_item
+  corrective_action
+  // Per-step evidence on AiConformityAssessment. entityId = "{assessmentId}:{stepId}"
+  // since steps live as JSON inside AiConformityAssessment.steps and have
+  // no row id of their own. Verification (cross-org + step exists) happens
+  // in AiSystemsService.verifyStep before delegating to AttachmentsService.
+  conformity_step
+}
+
+enum AttachmentType {
+  image
+  video
+  audio
+  document
+  other
+}

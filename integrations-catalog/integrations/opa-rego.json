@@ -1,0 +1,15 @@
+{
+  "slug": "opa-rego",
+  "name": "OPA / Rego (Conftest)",
+  "description": "Compliance-as-Code. Run Open Policy Agent / Conftest checks in your CI and stream failures into Matproof as compliance findings linked to your controls.",
+  "category": "Development",
+  "authType": "custom",
+  "docsUrl": "https://docs.matproof.com/integrations/opa-rego",
+  "capabilities": [
+    "webhook"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

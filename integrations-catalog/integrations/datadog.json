@@ -1,0 +1,22 @@
+{
+  "slug": "datadog",
+  "name": "Datadog",
+  "description": "Connect Datadog to monitor infrastructure, application performance, and security compliance metrics.",
+  "category": "Monitoring",
+  "authType": "custom",
+  "docsUrl": "https://docs.datadoghq.com/api/",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 1,
+  "checks": [
+    {
+      "slug": "monitor_coverage",
+      "name": "Monitor Coverage",
+      "description": "Verify that Datadog monitors exist and are healthy for operational monitoring compliance",
+      "defaultSeverity": "medium"
+    }
+  ]
+}

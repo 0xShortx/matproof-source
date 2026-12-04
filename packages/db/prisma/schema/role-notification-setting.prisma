@@ -1,0 +1,19 @@
+model RoleNotificationSetting {
+  id               String   @id @default(dbgenerated("generate_prefixed_cuid('rns'::text)"))
+  organizationId   String   @map("organization_id")
+  roleName         String   @map("role_name")
+  policy           Boolean  @default(true)
+  taskReminders    Boolean  @default(true) @map("task_reminders")
+  taskAssignments  Boolean  @default(true) @map("task_assignments")
+  taskMentions     Boolean  @default(true) @map("task_mentions")
+  weeklyTaskDigest Boolean  @default(true) @map("weekly_task_digest")
+  findings         Boolean  @default(true)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, roleName])
+  @@index([organizationId])
+  @@map("role_notification_setting")
+}

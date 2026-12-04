@@ -1,0 +1,14 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+  binaryTargets   = ["rhel-openssl-3.0.x", "native", "debian-openssl-3.0.x", "linux-musl-openssl-3.0.x", "linux-musl-arm64-openssl-3.0.x"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  // Connection URLs (DATABASE_URL, DIRECT_DATABASE_URL, SHADOW_DATABASE_URL)
+  // moved to prisma.config.ts in v7. The runtime client uses the PrismaPg
+  // adapter wired in packages/db/src/client.ts; migrations read URLs from
+  // prisma.config.ts.
+  extensions = [pgcrypto]
+}

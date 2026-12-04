@@ -1,0 +1,888 @@
+{
+  "$comment": "Canonical ISO/IEC 27001:2022 catalogue. Drives the seed primitives and the 20260904120000_fix_iso27001_requirement_titles migration. Annex A carries the 93 official control titles in the standard's sentence case with the control statement as description; clauses carry the Clause 4-10 titles of the 2022 edition. Rows are addressed by primary key so existing control mappings survive.",
+  "frameworkId": "frk_681ecc34e85064efdbb76993",
+  "catalogVersion": "2022",
+  "clauses": [
+    {
+      "id": "frk_rq_681ecca11f8e93d33110f582",
+      "identifier": "4.1",
+      "title": "Understanding the organization and its context",
+      "description": "Understanding the organization and its context",
+      "module": "4 Context of the organization",
+      "sortOrder": 40100
+    },
+    {
+      "id": "frk_rq_681eccda0b0048baacc8384f",
+      "identifier": "4.2",
+      "title": "Understanding the needs and expectations of interested parties",
+      "description": "Understanding the needs and expectations of interested parties",
+      "module": "4 Context of the organization",
+      "sortOrder": 40200
+    },
+    {
+      "id": "frk_rq_681eccf8ea16a6a8c71b2043",
+      "identifier": "4.3",
+      "title": "Determining the scope of the information security management system",
+      "description": "Determining the scope of the information security management system",
+      "module": "4 Context of the organization",
+      "sortOrder": 40300
+    },
+    {
+      "id": "frk_rq_681ecea78867657c2a877498",
+      "identifier": "4.4",
+      "title": "Information security management system",
+      "description": "Establish, implement, maintain and continually improve an ISMS in accordance with the requirements of this document.",
+      "module": "4 Context of the organization",
+      "sortOrder": 40400
+    },
+    {
+      "id": "frk_rq_681ecec3bacaf5ec71310399",
+      "identifier": "5.1",
+      "title": "Leadership and commitment",
+      "description": "Leadership and commitment",
+      "module": "5 Leadership",
+      "sortOrder": 50100
+    },
+    {
+      "id": "frk_rq_681eced25693b9ef01953cda",
+      "identifier": "5.2",
+      "title": "Policy",
+      "description": "Information security policy.",
+      "module": "5 Leadership",
+      "sortOrder": 50200
+    },
+    {
+      "id": "frk_rq_681ecee267499cb4e89dd597",
+      "identifier": "5.3",
+      "title": "Organizational roles, responsibilities and authorities",
+      "description": "Organizational roles, responsibilities and authorities",
+      "module": "5 Leadership",
+      "sortOrder": 50300
+    },
+    {
+      "id": "frk_rq_681ecef18eb5fc1de4b36922",
+      "identifier": "6.1.1",
+      "title": "General",
+      "description": "Actions to address risks and opportunities - general requirements.",
+      "module": "6 Planning",
+      "sortOrder": 60101
+    },
+    {
+      "id": "frk_rq_681ecf02da21ed278b8719a3",
+      "identifier": "6.1.2",
+      "title": "Information security risk assessment",
+      "description": "Information security risk assessment",
+      "module": "6 Planning",
+      "sortOrder": 60102
+    },
+    {
+      "id": "frk_rq_681ecf0edd81451c5d7f942e",
+      "identifier": "6.1.3",
+      "title": "Information security risk treatment",
+      "description": "Information security risk treatment",
+      "module": "6 Planning",
+      "sortOrder": 60103
+    },
+    {
+      "id": "frk_rq_iso27001x2022xclause62",
+      "identifier": "6.2",
+      "title": "Information security objectives and planning to achieve them",
+      "description": "Establish information security objectives at relevant functions and levels, and plan how to achieve them.",
+      "module": "6 Planning",
+      "sortOrder": 60200,
+      "new": true
+    },
+    {
+      "id": "frk_rq_iso27001x2022xclause63",
+      "identifier": "6.3",
+      "title": "Planning of changes",
+      "description": "When the organization determines the need for changes to the ISMS, the changes shall be carried out in a planned manner.",
+      "module": "6 Planning",
+      "sortOrder": 60300,
+      "new": true
+    },
+    {
+      "id": "frk_rq_681ed058cb46f0ca43f4ac04",
+      "identifier": "7.1",
+      "title": "Resources",
+      "description": "Resources",
+      "module": "7 Support",
+      "sortOrder": 70100
+    },
+    {
+      "id": "frk_rq_681ed06702eb40f21d9c3280",
+      "identifier": "7.2",
+      "title": "Competence",
+      "description": "Competence",
+      "module": "7 Support",
+      "sortOrder": 70200
+    },
+    {
+      "id": "frk_rq_681ed079b20c266ed3bcae4e",
+      "identifier": "7.3",
+      "title": "Awareness",
+      "description": "Awareness",
+      "module": "7 Support",
+      "sortOrder": 70300
+    },
+    {
+      "id": "frk_rq_681ed083826218fefed135f7",
+      "identifier": "7.4",
+      "title": "Communication",
+      "description": "Communication",
+      "module": "7 Support",
+      "sortOrder": 70400
+    },
+    {
+      "id": "frk_rq_681ed09f0d780a205029c6f8",
+      "identifier": "7.5.1",
+      "title": "General",
+      "description": "Documented information - general requirements.",
+      "module": "7 Support",
+      "sortOrder": 70501
+    },
+    {
+      "id": "frk_rq_681ed0aa105e90005119af94",
+      "identifier": "7.5.2",
+      "title": "Creating and updating",
+      "description": "Documented information - creating and updating.",
+      "module": "7 Support",
+      "sortOrder": 70502
+    },
+    {
+      "id": "frk_rq_681ed0bfb77656558d34e07c",
+      "identifier": "7.5.3",
+      "title": "Control of documented information",
+      "description": "Control of documented information",
+      "module": "7 Support",
+      "sortOrder": 70503
+    },
+    {
+      "id": "frk_rq_681ed0d7a55af6c0b644188b",
+      "identifier": "8.1",
+      "title": "Operational planning and control",
+      "description": "Operational planning and control",
+      "module": "8 Operation",
+      "sortOrder": 80100
+    },
+    {
+      "id": "frk_rq_681ed0e87f1d7e373d990d48",
+      "identifier": "8.2",
+      "title": "Information security risk assessment",
+      "description": "Perform information security risk assessments at planned intervals and when significant changes occur.",
+      "module": "8 Operation",
+      "sortOrder": 80200
+    },
+    {
+      "id": "frk_rq_681ed0f93b445441d7092481",
+      "identifier": "8.3",
+      "title": "Information security risk treatment",
+      "description": "Implement the information security risk treatment plan.",
+      "module": "8 Operation",
+      "sortOrder": 80300
+    },
+    {
+      "id": "frk_rq_681ed1090eab65d82db8ba3e",
+      "identifier": "9.1",
+      "title": "Monitoring, measurement, analysis and evaluation",
+      "description": "Monitoring, measurement, analysis and evaluation",
+      "module": "9 Performance evaluation",
+      "sortOrder": 90100
+    },
+    {
+      "id": "frk_rq_681ed1295a639db1210e9237",
+      "identifier": "9.2",
+      "title": "Internal audit",
+      "description": "Internal audit",
+      "module": "9 Performance evaluation",
+      "sortOrder": 90200
+    },
+    {
+      "id": "frk_rq_681ed13272f6276ce54c2e23",
+      "identifier": "9.3",
+      "title": "Management review",
+      "description": "Management review",
+      "module": "9 Performance evaluation",
+      "sortOrder": 90300
+    },
+    {
+      "id": "frk_rq_681ed1525f18dab66c1a2203",
+      "identifier": "10.1",
+      "title": "Continual improvement",
+      "description": "Continual improvement",
+      "module": "10 Improvement",
+      "sortOrder": 100100
+    },
+    {
+      "id": "frk_rq_681ed1433a712ae09dc7633b",
+      "identifier": "10.2",
+      "title": "Nonconformity and corrective action",
+      "description": "Nonconformity and corrective action",
+      "module": "10 Improvement",
+      "sortOrder": 100200
+    }
+  ],
+  "legacy": [
+    {
+      "id": "frk_rq_681ed11ec29b25b1192e96f6",
+      "identifier": "",
+      "title": "Evaluation of compliance",
+      "description": "Legacy entry. Not a clause of ISO/IEC 27001:2022; retained because controls are mapped to it.",
+      "module": "9 Performance evaluation",
+      "sortOrder": 99999
+    }
+  ],
+  "annexA": [
+    {
+      "identifier": "A.5.1",
+      "title": "Policies for information security",
+      "description": "Information security policy and topic-specific policies shall be defined, approved by management, published, communicated to and acknowledged by relevant personnel and relevant interested parties, and reviewed at planned intervals and if significant changes occur.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 150100
+    },
+    {
+      "identifier": "A.5.2",
+      "title": "Information security roles and responsibilities",
+      "description": "Information security roles and responsibilities shall be defined and allocated according to the organization needs",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 150200
+    },
+    {
+      "identifier": "A.5.3",
+      "title": "Segregation of duties",
+      "description": "Conflicting duties and conflicting areas of responsibility shall be segregated.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 150300
+    },
+    {
+      "identifier": "A.5.4",
+      "title": "Management responsibilities",
+      "description": "Management shall require all personnel to apply information security in accordance with the established information security policy, topic-specific policies and procedures of the organization.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 150400
+    },
+    {
+      "identifier": "A.5.5",
+      "title": "Contact with authorities",
+      "description": "The organization shall establish and maintain contact with relevant authorities.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 150500
+    },
+    {
+      "identifier": "A.5.6",
+      "title": "Contact with special interest groups",
+      "description": "The organization shall establish and maintain contact with special interest groups or other specialist security forums and professional associations.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 150600
+    },
+    {
+      "identifier": "A.5.7",
+      "title": "Threat intelligence",
+      "description": "Information relating to information security threats shall be collected and analysed to produce threat intelligence.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 150700
+    },
+    {
+      "identifier": "A.5.8",
+      "title": "Information security in project management",
+      "description": "Information security shall be integrated into project management.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 150800
+    },
+    {
+      "identifier": "A.5.9",
+      "title": "Inventory of information and other associated assets",
+      "description": "An inventory of information and other associated assets, including owners, shall be developed and maintained.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 150900
+    },
+    {
+      "identifier": "A.5.10",
+      "title": "Acceptable use of information and other associated assets",
+      "description": "Rules for the acceptable use and procedures for handling information and other associated assets shall be identified, documented and implemented.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 151000
+    },
+    {
+      "identifier": "A.5.11",
+      "title": "Return of assets",
+      "description": "Personnel and other interested parties as appropriate shall return all the organization's assets in their possession upon change or termination of their employment, contract or agreement.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 151100
+    },
+    {
+      "identifier": "A.5.12",
+      "title": "Classification of information",
+      "description": "Information shall be classified according to the information security needs of the organization based on confidentiality, integrity, availability and relevant interested party requirements.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 151200
+    },
+    {
+      "identifier": "A.5.13",
+      "title": "Labelling of information",
+      "description": "An appropriate set of procedures for information labelling shall be developed and implemented in accordance with the information classification scheme adopted by the organization.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 151300
+    },
+    {
+      "identifier": "A.5.14",
+      "title": "Information transfer",
+      "description": "Information transfer rules, procedures, or agreements shall be in place for all types of transfer facilities within the organization and between the organization and other parties.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 151400
+    },
+    {
+      "identifier": "A.5.15",
+      "title": "Access control",
+      "description": "Rules to control physical and logical access to information and other associated assets shall be established and implemented based on business and information security requirements.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 151500
+    },
+    {
+      "identifier": "A.5.16",
+      "title": "Identity management",
+      "description": "The full life cycle of identities shall be managed.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 151600
+    },
+    {
+      "identifier": "A.5.17",
+      "title": "Authentication information",
+      "description": "Allocation and management of authentication information shall be controlled by a management process, including advising personnel on the appropriate handling of authentication information.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 151700
+    },
+    {
+      "identifier": "A.5.18",
+      "title": "Access rights",
+      "description": "Access rights to information and other associated assets shall be provisioned, reviewed, modified and removed in accordance with the organization's topic-specific policy on and rules for access control.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 151800
+    },
+    {
+      "identifier": "A.5.19",
+      "title": "Information security in supplier relationships",
+      "description": "Processes and procedures shall be defined and implemented to manage the information security risks associated with the use of supplier's products or services.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 151900
+    },
+    {
+      "identifier": "A.5.20",
+      "title": "Addressing information security within supplier agreements",
+      "description": "Relevant information security requirements shall be established and agreed with each supplier based on the type of supplier relationship.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 152000
+    },
+    {
+      "identifier": "A.5.21",
+      "title": "Managing information security in the ICT supply chain",
+      "description": "Processes and procedures shall be defined and implemented to manage the information security risks associated with the ICT products and services supply chain.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 152100
+    },
+    {
+      "identifier": "A.5.22",
+      "title": "Monitoring, review and change management of supplier services",
+      "description": "The organization shall regularly monitor, review, evaluate and manage change in supplier information security practices and service delivery.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 152200
+    },
+    {
+      "identifier": "A.5.23",
+      "title": "Information security for use of cloud services",
+      "description": "Processes for acquisition, use, management and exit from cloud services shall be established in accordance with the organization's information security requirements.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 152300
+    },
+    {
+      "identifier": "A.5.24",
+      "title": "Information security incident management planning and preparation",
+      "description": "The organization shall plan and prepare for managing information security incidents by defining, establishing and communicating information security incident management processes, roles and responsibilities",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 152400
+    },
+    {
+      "identifier": "A.5.25",
+      "title": "Assessment and decision on information security events",
+      "description": "The organization shall assess information security events and decide if they are to be categorized as information security incidents.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 152500
+    },
+    {
+      "identifier": "A.5.26",
+      "title": "Response to information security incidents",
+      "description": "Information security incidents shall be responded to in accordance with the documented procedures.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 152600
+    },
+    {
+      "identifier": "A.5.27",
+      "title": "Learning from information security incidents",
+      "description": "Knowledge gained from information security incidents shall be used to strengthen and improve the information security controls.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 152700
+    },
+    {
+      "identifier": "A.5.28",
+      "title": "Collection of evidence",
+      "description": "The organization shall establish and implement procedures for the identification, collection, acquisition and preservation of evidence related to information security events.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 152800
+    },
+    {
+      "identifier": "A.5.29",
+      "title": "Information security during disruption",
+      "description": "The organization shall plan how to maintain information security at an appropriate level during disruption.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 152900
+    },
+    {
+      "identifier": "A.5.30",
+      "title": "ICT readiness for business continuity",
+      "description": "ICT readiness shall be planned, implemented, maintained and tested based on business continuity objectives and ICT continuity requirements.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 153000
+    },
+    {
+      "identifier": "A.5.31",
+      "title": "Legal, statutory, regulatory and contractual requirements",
+      "description": "Legal, statutory, regulatory and contractual requirements relevant to information security and the organization's approach to meet these requirements shall be identified, documented and kept up to date.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 153100
+    },
+    {
+      "identifier": "A.5.32",
+      "title": "Intellectual property rights",
+      "description": "The organization shall implement appropriate procedures to protect intellectual property rights.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 153200
+    },
+    {
+      "identifier": "A.5.33",
+      "title": "Protection of records",
+      "description": "Records shall be protected from loss, destruction, falsification, unauthorized access and unauthorized release.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 153300
+    },
+    {
+      "identifier": "A.5.34",
+      "title": "Privacy and protection of PII",
+      "description": "The organization shall identify and meet the requirements regarding the preservation of privacy and protection of PII according to applicable laws and regulations and contractual requirements.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 153400
+    },
+    {
+      "identifier": "A.5.35",
+      "title": "Independent review of information security",
+      "description": "The organization's approach to managing information security and its implementation including people, processes and technologies shall be reviewed independently at planned intervals, or when significant changes occur.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 153500
+    },
+    {
+      "identifier": "A.5.36",
+      "title": "Compliance with policies, rules and standards for information security",
+      "description": "Compliance with the organization's information security policy, topic-specific policies, rules and standards shall be regularly reviewed.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 153600
+    },
+    {
+      "identifier": "A.5.37",
+      "title": "Documented operating procedures",
+      "description": "Operating procedures for information processing facilities shall be documented and made available to personnel who need them.",
+      "module": "A.5 Organizational controls",
+      "sortOrder": 153700
+    },
+    {
+      "identifier": "A.6.1",
+      "title": "Screening",
+      "description": "Background verification checks on all candidates to become personnel shall be carried out prior to joining the organization and on an ongoing basis taking into consideration applicable laws, regulations and ethics and be proportional to the business requirements, the classification of the information to be accessed and the perceived risks.",
+      "module": "A.6 People controls",
+      "sortOrder": 160100
+    },
+    {
+      "identifier": "A.6.2",
+      "title": "Terms and conditions of employment",
+      "description": "The employment contractual agreements shall state the personnel's and the organization's responsibilities for information security.",
+      "module": "A.6 People controls",
+      "sortOrder": 160200
+    },
+    {
+      "identifier": "A.6.3",
+      "title": "Information security awareness, education and training",
+      "description": "Personnel of the organization and relevant interested parties shall receive appropriate information security awareness, education and training and regular updates of the organization's information security policy, topic-specific policies and procedures, as relevant for their job function.",
+      "module": "A.6 People controls",
+      "sortOrder": 160300
+    },
+    {
+      "identifier": "A.6.4",
+      "title": "Disciplinary process",
+      "description": "A disciplinary process shall be formalized and communicated to take actions against personnel and other relevant interested parties who have committed an information security policy violation.",
+      "module": "A.6 People controls",
+      "sortOrder": 160400
+    },
+    {
+      "identifier": "A.6.5",
+      "title": "Responsibilities after termination or change of employment",
+      "description": "Information security responsibilities and duties that remain valid after termination or change of employment shall be defined, enforced and communicated to relevant personnel and other interested parties.",
+      "module": "A.6 People controls",
+      "sortOrder": 160500
+    },
+    {
+      "identifier": "A.6.6",
+      "title": "Confidentiality or non-disclosure agreements",
+      "description": "Confidentiality or non-disclosure agreements reflecting the organization's needs for the protection of information shall be identified, documented, regularly reviewed and signed by personnel and other relevant interested parties.",
+      "module": "A.6 People controls",
+      "sortOrder": 160600
+    },
+    {
+      "identifier": "A.6.7",
+      "title": "Remote working",
+      "description": "Security measures shall be implemented when personnel are working remotely to protect information accessed, processed or stored outside the organization's premises.",
+      "module": "A.6 People controls",
+      "sortOrder": 160700
+    },
+    {
+      "identifier": "A.6.8",
+      "title": "Information security event reporting",
+      "description": "The organization shall provide a mechanism for personnel to report observed or suspected information security events through appropriate channels in a timely manner.",
+      "module": "A.6 People controls",
+      "sortOrder": 160800
+    },
+    {
+      "identifier": "A.7.1",
+      "title": "Physical security perimeters",
+      "description": "Security perimeters shall be defined and used to protect areas that contain information and other associated assets.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 170100
+    },
+    {
+      "identifier": "A.7.2",
+      "title": "Physical entry",
+      "description": "Secure areas shall be protected by appropriate entry controls and access points.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 170200
+    },
+    {
+      "identifier": "A.7.3",
+      "title": "Securing offices, rooms and facilities",
+      "description": "Physical security for offices, rooms and facilities shall be designed and implemented.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 170300
+    },
+    {
+      "identifier": "A.7.4",
+      "title": "Physical security monitoring",
+      "description": "Premises shall be continuously monitored for unauthorized physical access.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 170400
+    },
+    {
+      "identifier": "A.7.5",
+      "title": "Protecting against physical and environmental threats",
+      "description": "Protection against physical and environmental threats, such as natural disasters and other intentional or unintentional physical threats to infrastructure shall be designed and implemented.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 170500
+    },
+    {
+      "identifier": "A.7.6",
+      "title": "Working in secure areas",
+      "description": "Security measures for working in secure areas shall be designed and implemented.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 170600
+    },
+    {
+      "identifier": "A.7.7",
+      "title": "Clear desk and clear screen",
+      "description": "Clear desk rules for papers and removable storage media and clear screen rules for information processing facilities shall be defined and appropriately enforced.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 170700
+    },
+    {
+      "identifier": "A.7.8",
+      "title": "Equipment siting and protection",
+      "description": "Equipment shall be sited securely and protected.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 170800
+    },
+    {
+      "identifier": "A.7.9",
+      "title": "Security of assets off-premises",
+      "description": "Off-site assets shall be protected.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 170900
+    },
+    {
+      "identifier": "A.7.10",
+      "title": "Storage media",
+      "description": "Storage media shall be managed through their life cycle of acquisition, use, transportation and disposal in accordance with the organization's classification scheme and handling requirements.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 171000
+    },
+    {
+      "identifier": "A.7.11",
+      "title": "Supporting utilities",
+      "description": "Information processing facilities shall be protected from power failures and other disruptions caused by failures in supporting utilities.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 171100
+    },
+    {
+      "identifier": "A.7.12",
+      "title": "Cabling security",
+      "description": "Cables carrying power, data or supporting information services shall be protected from interception, interference or damage.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 171200
+    },
+    {
+      "identifier": "A.7.13",
+      "title": "Equipment maintenance",
+      "description": "Equipment shall be maintained correctly to ensure availability, integrity and confidentiality of information.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 171300
+    },
+    {
+      "identifier": "A.7.14",
+      "title": "Secure disposal or re-use of equipment",
+      "description": "Items of equipment containing storage media shall be verified to ensure that any sensitive data and licensed software has been removed or securely overwritten prior to disposal or re-use.",
+      "module": "A.7 Physical controls",
+      "sortOrder": 171400
+    },
+    {
+      "identifier": "A.8.1",
+      "title": "User endpoint devices",
+      "description": "Information stored on, processed by or accessible via user endpoint devices shall be protected.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 180100
+    },
+    {
+      "identifier": "A.8.2",
+      "title": "Privileged access rights",
+      "description": "The allocation and use of privileged access rights shall be restricted and managed.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 180200
+    },
+    {
+      "identifier": "A.8.3",
+      "title": "Information access restriction",
+      "description": "Access to information and other associated assets shall be restricted in accordance with the established topic-specific policy on access control.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 180300
+    },
+    {
+      "identifier": "A.8.4",
+      "title": "Access to source code",
+      "description": "Read and write access to source code, development tools and software libraries shall be appropriately managed.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 180400
+    },
+    {
+      "identifier": "A.8.5",
+      "title": "Secure authentication",
+      "description": "Secure authentication technologies and procedures shall be implemented based on information access restrictions and the topic-specific policy on access control.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 180500
+    },
+    {
+      "identifier": "A.8.6",
+      "title": "Capacity management",
+      "description": "The use of resources shall be monitored and adjusted in line with current and expected capacity requirements.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 180600
+    },
+    {
+      "identifier": "A.8.7",
+      "title": "Protection against malware",
+      "description": "Protection against malware shall be implemented and supported by appropriate user awareness.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 180700
+    },
+    {
+      "identifier": "A.8.8",
+      "title": "Management of technical vulnerabilities",
+      "description": "Information about technical vulnerabilities of information systems in use shall be obtained, the organization's exposure to such vulnerabilities shall be evaluated and appropriate measures shall be taken.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 180800
+    },
+    {
+      "identifier": "A.8.9",
+      "title": "Configuration management",
+      "description": "Configurations, including security configurations, of hardware, software, services and networks shall be established, documented, implemented, monitored and reviewed.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 180900
+    },
+    {
+      "identifier": "A.8.10",
+      "title": "Information deletion",
+      "description": "Information stored in information systems, devices or in any other storage media shall be deleted when no longer required.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 181000
+    },
+    {
+      "identifier": "A.8.11",
+      "title": "Data masking",
+      "description": "Data masking shall be used in accordance with the organization's topic-specific policy on access control and other related topic-specific policies, and business requirements, taking applicable legislation into consideration.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 181100
+    },
+    {
+      "identifier": "A.8.12",
+      "title": "Data leakage prevention",
+      "description": "Data leakage prevention measures shall be applied to systems, networks and any other devices that process, store or transmit sensitive information.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 181200
+    },
+    {
+      "identifier": "A.8.13",
+      "title": "Information backup",
+      "description": "Backup copies of information, software and systems shall be maintained and regularly tested in accordance with the agreed topic-specific policy on backup.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 181300
+    },
+    {
+      "identifier": "A.8.14",
+      "title": "Redundancy of information processing facilities",
+      "description": "Information processing facilities shall be implemented with redundancy sufficient to meet availability requirements.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 181400
+    },
+    {
+      "identifier": "A.8.15",
+      "title": "Logging",
+      "description": "Logs that record activities, exceptions, faults and other relevant events shall be produced, stored, protected and analysed.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 181500
+    },
+    {
+      "identifier": "A.8.16",
+      "title": "Monitoring activities",
+      "description": "Networks, systems and applications shall be monitored for anomalous behaviour and appropriate actions taken to evaluate potential information security incidents.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 181600
+    },
+    {
+      "identifier": "A.8.17",
+      "title": "Clock synchronization",
+      "description": "The clocks of information processing systems used by the organization shall be synchronized to approved time sources.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 181700
+    },
+    {
+      "identifier": "A.8.18",
+      "title": "Use of privileged utility programs",
+      "description": "The use of utility programs that can be capable of overriding system and application controls shall be restricted and tightly controlled.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 181800
+    },
+    {
+      "identifier": "A.8.19",
+      "title": "Installation of software on operational systems",
+      "description": "Procedures and measures shall be implemented to securely manage software installation on operational systems.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 181900
+    },
+    {
+      "identifier": "A.8.20",
+      "title": "Networks security",
+      "description": "Networks and network devices shall be secured, managed and controlled to protect information in systems and applications.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 182000
+    },
+    {
+      "identifier": "A.8.21",
+      "title": "Security of network services",
+      "description": "Security mechanisms, service levels and service requirements of network services shall be identified, implemented and monitored.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 182100
+    },
+    {
+      "identifier": "A.8.22",
+      "title": "Segregation of networks",
+      "description": "Groups of information services, users and information systems shall be segregated in the organization's networks.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 182200
+    },
+    {
+      "identifier": "A.8.23",
+      "title": "Web filtering",
+      "description": "Access to external websites shall be managed to reduce exposure to malicious content.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 182300
+    },
+    {
+      "identifier": "A.8.24",
+      "title": "Use of cryptography",
+      "description": "Rules for the effective use of cryptography, including cryptographic key management, shall be defined and implemented.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 182400
+    },
+    {
+      "identifier": "A.8.25",
+      "title": "Secure development life cycle",
+      "description": "Rules for the secure development of software and systems shall be established and applied.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 182500
+    },
+    {
+      "identifier": "A.8.26",
+      "title": "Application security requirements",
+      "description": "Information security requirements shall be identified, specified and approved when developing or acquiring applications.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 182600
+    },
+    {
+      "identifier": "A.8.27",
+      "title": "Secure system architecture and engineering principles",
+      "description": "Principles for engineering secure systems shall be established, documented, maintained and applied to any information system development activities.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 182700
+    },
+    {
+      "identifier": "A.8.28",
+      "title": "Secure coding",
+      "description": "Secure coding principles shall be applied to software development.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 182800
+    },
+    {
+      "identifier": "A.8.29",
+      "title": "Security testing in development and acceptance",
+      "description": "Security testing processes shall be defined and implemented in the development life cycle.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 182900
+    },
+    {
+      "identifier": "A.8.30",
+      "title": "Outsourced development",
+      "description": "The organization shall direct, monitor and review the activities related to outsourced system development.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 183000
+    },
+    {
+      "identifier": "A.8.31",
+      "title": "Separation of development, test and production environments",
+      "description": "Development, testing and production environments shall be separated and secured.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 183100
+    },
+    {
+      "identifier": "A.8.32",
+      "title": "Change management",
+      "description": "Changes to information processing facilities and information systems shall be subject to change management procedures.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 183200
+    },
+    {
+      "identifier": "A.8.33",
+      "title": "Test information",
+      "description": "Test information shall be appropriately selected, protected and managed.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 183300
+    },
+    {
+      "identifier": "A.8.34",
+      "title": "Protection of information systems during audit testing",
+      "description": "Audit tests and other assurance activities involving assessment of operational systems shall be planned and agreed between the tester and appropriate management.",
+      "module": "A.8 Technological controls",
+      "sortOrder": 183400
+    }
+  ]
+}

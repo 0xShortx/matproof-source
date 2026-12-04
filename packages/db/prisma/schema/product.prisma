@@ -1,0 +1,203 @@
+model Product {
+  id          String  @id @default(dbgenerated("generate_prefixed_cuid('prd'::text)"))
+  name        String
+  description String?
+  version     String?
+
+  // CRA Classification
+  craClass           CraProductClass @default(default_class)
+  status             ProductStatus   @default(draft)
+  supportPeriodYears Int             @default(5)
+
+  // AI suggestion
+  craSuggestion Json? // AI-suggested CRA class with reasoning
+
+  // Conformity
+  conformityStatus    ProductConformityStatus @default(not_started)
+  ceMarkingApplied    Boolean                 @default(false)
+  complianceChecklist Json                    @default("[]")
+
+  // Contact
+  securityContactEmail String?
+  securityContactUrl   String?
+
+  // Dates
+  releaseDate      DateTime?
+  endOfSupportDate DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  // Relationships
+  organizationId  String
+  organization    Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  sboms           Sbom[]
+  vulnerabilities ProductVulnerability[]
+  securityUpdates SecurityUpdate[]
+  incidents       ICTIncident[]          @relation("IncidentProduct")
+
+  @@index([organizationId])
+  @@index([craClass])
+  @@index([status])
+}
+
+model Sbom {
+  id             String     @id @default(dbgenerated("generate_prefixed_cuid('sbom'::text)"))
+  format         SbomFormat @default(cyclonedx)
+  formatVersion  String?
+  generatedBy    String?
+  componentCount Int        @default(0)
+  s3Key          String?
+  rawData        Json?
+
+  // Dates
+  generatedAt DateTime?
+  uploadedAt  DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relationships
+  productId      String
+  product        Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([organizationId])
+}
+
+model ProductVulnerability {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('pvl'::text)"))
+  cveId          String?
+  osvId          String?
+  packageName    String?
+  packageVersion String?
+  title          String?
+  description    String?
+  severity       VulnSeverity @default(unknown)
+  cvssScore      Float?
+  cvssVector     String?
+
+  // Status tracking
+  status    VulnStatus @default(open)
+  vexStatus VexStatus?
+
+  // ENISA reporting (CRA Art. 14)
+  reportedToEnisa      Boolean                 @default(false)
+  enisaReportedAt      DateTime?
+  enisaReferenceNumber String?
+  enisaStatus          EnisaNotificationStatus @default(not_required)
+  enisaEarlyWarningAt  DateTime?
+  enisaNotificationAt  DateTime?
+  enisaFinalReportAt   DateTime?
+
+  // Fix info
+  fixedInVersion String?
+  patchAvailable Boolean @default(false)
+
+  // Dates
+  publishedAt  DateTime?
+  discoveredAt DateTime?
+  resolvedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  // Relationships
+  productId      String
+  product        Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([organizationId])
+  @@index([severity])
+  @@index([status])
+}
+
+model SecurityUpdate {
+  id          String   @id @default(dbgenerated("generate_prefixed_cuid('sup'::text)"))
+  version     String
+  releaseDate DateTime
+  description String?
+  cveIds      String[]
+  isEmergency Boolean  @default(false)
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  productId      String
+  product        Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([organizationId])
+}
+
+// --- CRA Enums ---
+
+enum CraProductClass {
+  default_class
+  class_i
+  class_ii
+  critical
+}
+
+enum ProductStatus {
+  draft
+  in_development
+  released
+  end_of_life
+  withdrawn
+}
+
+enum ProductConformityStatus {
+  not_started
+  in_progress
+  compliant
+  non_compliant
+  exempt
+}
+
+enum SbomFormat {
+  cyclonedx
+  spdx
+  swid
+}
+
+enum VulnSeverity {
+  critical
+  high
+  medium
+  low
+  none
+  unknown
+}
+
+enum VulnStatus {
+  open
+  investigating
+  patched
+  mitigated
+  accepted
+  false_positive
+}
+
+enum VexStatus {
+  not_affected
+  affected
+  fixed
+  under_investigation
+}
+
+enum EnisaNotificationStatus {
+  not_required
+  early_warning_pending
+  early_warning_sent
+  notification_pending
+  notification_sent
+  final_report_pending
+  final_report_sent
+  completed
+}

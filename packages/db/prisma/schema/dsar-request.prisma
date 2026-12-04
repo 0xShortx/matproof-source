@@ -1,0 +1,69 @@
+/// GDPR Data Subject Access Request (DSAR) — a request by a data subject to
+/// exercise their rights under Art. 15–22. Controllers must respond without
+/// undue delay and at the latest within one month of receipt (Art. 12(3)),
+/// extendable by two further months for complex/numerous requests provided
+/// the data subject is informed of the extension within the first month.
+/// One row = one request through its lifecycle.
+model DsarRequest {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('dsar'::text)"))
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Which right is being exercised (Art. 15–22)
+  requestType DsarRequestType @map("request_type")
+  status      DsarStatus      @default(RECEIVED)
+
+  // Requester (data subject) details
+  requesterName    String? @map("requester_name")
+  requesterEmail   String? @map("requester_email")
+  requesterDetails String? @map("requester_details") // what they are asking for, in their words
+
+  // Identity verification (Art. 12(6) allows requesting info to confirm identity)
+  identityVerified         Boolean @default(false) @map("identity_verified")
+  identityVerificationNote String? @map("identity_verification_note")
+
+  // Art. 12(3) SLA clock
+  receivedAt      DateTime  @default(now()) @map("received_at")
+  dueAt           DateTime  @map("due_at") // receivedAt + 1 month (computed on create)
+  extended        Boolean   @default(false) @map("extended")
+  extendedUntil   DateTime? @map("extended_until") // dueAt + up to 2 months
+  extensionReason String?   @map("extension_reason")
+
+  // Outcome
+  fulfilledAt     DateTime? @map("fulfilled_at")
+  responseSummary String?   @map("response_summary") // what was provided / done
+  refusalReason   String?   @map("refusal_reason")   // Art. 12(5): manifestly unfounded/excessive
+
+  // Free-text notes for the DPO / auditors
+  notes String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([organizationId])
+  @@index([organizationId, status])
+  @@index([dueAt])
+  @@map("dsar_requests")
+}
+
+/// The data-subject rights that can be exercised via a DSAR (GDPR Art. 15–22).
+enum DsarRequestType {
+  ACCESS // Art. 15 — right of access
+  RECTIFICATION // Art. 16 — rectification
+  ERASURE // Art. 17 — erasure / right to be forgotten
+  RESTRICTION // Art. 18 — restriction of processing
+  PORTABILITY // Art. 20 — data portability
+  OBJECTION // Art. 21 — objection to processing
+  AUTOMATED_DECISION // Art. 22 — automated decision-making / profiling
+}
+
+/// DSAR lifecycle state machine.
+enum DsarStatus {
+  RECEIVED
+  IDENTITY_VERIFICATION
+  IN_PROGRESS
+  FULFILLED
+  PARTIALLY_FULFILLED
+  REFUSED
+  WITHDRAWN
+}

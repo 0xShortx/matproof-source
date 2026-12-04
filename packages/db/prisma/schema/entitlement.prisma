@@ -1,0 +1,41 @@
+// Entitlements — system of record for which billable MODULES an org has
+// (compliance, pentest, cloud-posture, future Trivy/…). One row per
+// (org, moduleKey). This is the scalable replacement for the per-module
+// `Organization.hasX` booleans: new modules are table-only (no boolean ever).
+//
+// Resolver + catalog live in packages/db/src/{entitlements,modules}.ts.
+// Feature flags (rollout, in-product capabilities) are a SEPARATE concern —
+// they live in PostHog, not here.
+//
+// During the migration the legacy booleans are kept in sync by setEntitlement()
+// for the not-yet-migrated read sites; they're retired in a later phase.
+
+enum EntitlementSource {
+  manual // admin grant / comp access
+  stripe // backed by a paid subscription
+  trial // time-boxed eval, auto-revoked at expiresAt
+}
+
+model Entitlement {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('ent'::text)"))
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  moduleKey String // catalog key (see modules.ts): 'compliance' | 'pentest' | 'cloud-posture' | …
+  enabled   Boolean           @default(true)
+  source    EntitlementSource @default(manual)
+  note      String? // grant reason, e.g. "design partner"
+  expiresAt DateTime? // trials; null = no expiry
+
+  // Granting platform-admin User id (denormalized pointer for display — the
+  // rich actor/audit trail is in AuditLog). No FK: the grantor is a platform
+  // admin, not necessarily a Member of this org.
+  grantedById String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, moduleKey])
+  @@index([organizationId])
+  @@index([expiresAt])
+}

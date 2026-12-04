@@ -1,0 +1,404 @@
+'use client';
+
+import { createTaskAction } from '@/actions/tasks/create-task-action';
+import { SelectAssignee } from '@/components/SelectAssignee';
+import { useTaskTemplates } from '@/hooks/use-task-template-api';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@matproof/ui/form';
+import { useMediaQuery } from '@matproof/ui/hooks';
+import MultipleSelector, { Option } from '@matproof/ui/multiple-selector';
+import { Departments, Member, TaskFrequency, User } from '@db';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  Button,
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  Input,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  Textarea,
+} from '@matproof/ui';
+import { ArrowRight } from '@matproof/ui/icons';
+import { useAction } from 'next-safe-action/hooks';
+import { useTranslations } from 'next-intl';
+import { useParams } from 'next/navigation';
+import { useCallback, useEffect, useMemo } from 'react';
+import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
+import { z } from 'zod';
+import { taskDepartments, taskFrequencies } from '../[taskId]/components/constants';
+
+const createTaskSchema = z.object({
+  title: z.string().min(1, {
+    message: 'Title is required',
+  }),
+  description: z.string().min(1, {
+    message: 'Description is required',
+  }),
+  assigneeId: z.string().nullable().optional(),
+  frequency: z.nativeEnum(TaskFrequency).nullable().optional(),
+  department: z.nativeEnum(Departments).nullable().optional(),
+  controlIds: z.array(z.string()).optional(),
+  taskTemplateId: z.string().nullable().optional(),
+});
+
+interface CreateTaskSheetProps {
+  members: (Member & { user: User })[];
+  controls: { id: string; name: string }[];
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function CreateTaskSheet({ members, controls, open, onOpenChange }: CreateTaskSheetProps) {
+  const isDesktop = useMediaQuery('(min-width: 768px)');
+  const t = useTranslations('evidence');
+  const tc = useTranslations('common');
+  const params = useParams<{ orgId: string }>();
+  const orgId = params?.orgId;
+
+  const { data: taskTemplates } = useTaskTemplates({ organizationId: orgId });
+
+  const createTask = useAction(createTaskAction, {
+    onSuccess: () => {
+      toast.success('Evidence created successfully');
+      onOpenChange(false);
+      form.reset();
+    },
+    onError: (error) => {
+      toast.error(error.error?.serverError || 'Failed to create evidence');
+    },
+  });
+
+  const form = useForm<z.infer<typeof createTaskSchema>>({
+    resolver: zodResolver(createTaskSchema),
+    defaultValues: {
+      title: '',
+      description: '',
+      assigneeId: null,
+      frequency: null,
+      department: null,
+      controlIds: [],
+      taskTemplateId: null,
+    },
+  });
+
+  const onSubmit = useCallback(
+    (data: z.infer<typeof createTaskSchema>) => {
+      createTask.execute(data);
+    },
+    [createTask],
+  );
+
+  // Memoize control options to prevent re-renders
+  const controlOptions = useMemo(
+    () =>
+      controls.map((control) => ({
+        value: control.id,
+        label: control.name,
+      })),
+    [controls],
+  );
+
+  const frameworkEditorTaskTemplates = useMemo(() => taskTemplates?.data || [], [taskTemplates]);
+
+  // Watch for task template selection
+  const selectedTaskTemplateId = form.watch('taskTemplateId');
+  const selectedTaskTemplate = useMemo(
+    () => frameworkEditorTaskTemplates.find((template) => template.id === selectedTaskTemplateId),
+    [selectedTaskTemplateId, frameworkEditorTaskTemplates],
+  );
+
+  // Auto-fill form when task template is selected
+  useEffect(() => {
+    if (selectedTaskTemplate) {
+      form.setValue('title', selectedTaskTemplate.name);
+      form.setValue('description', selectedTaskTemplate.description);
+      form.setValue('frequency', selectedTaskTemplate.frequency as TaskFrequency);
+      form.setValue('department', selectedTaskTemplate.department as Departments);
+    }
+  }, [selectedTaskTemplate, form]);
+
+  // Memoize filter function to prevent re-renders
+  const filterFunction = useCallback(
+    (value: string, search: string) => {
+      // Find the option with this value (control ID)
+      const option = controlOptions.find((opt) => opt.value === value);
+      if (!option) return 0;
+
+      // Check if the control name (label) contains the search string
+      return option.label.toLowerCase().includes(search.toLowerCase()) ? 1 : 0;
+    },
+    [controlOptions],
+  );
+
+  // Memoize select handlers
+  const handleFrequencyChange = useCallback(
+    (value: string | null, onChange: (value: any) => void) => {
+      onChange(!value || value === 'none' ? null : value);
+    },
+    [],
+  );
+
+  const handleDepartmentChange = useCallback(
+    (value: string | null, onChange: (value: any) => void) => {
+      onChange(!value || value === 'none' ? null : value);
+    },
+    [],
+  );
+
+  const handleControlsChange = useCallback((options: Option[], onChange: (value: any) => void) => {
+    onChange(options.map((option) => option.value));
+  }, []);
+
+  const handleTaskTemplateChange = useCallback(
+    (value: string | null, onChange: (value: any) => void) => {
+      if (!value || value === 'none') {
+        onChange(null);
+        // Clear the fields when "none" is selected
+        form.setValue('title', '');
+        form.setValue('description', '');
+        form.setValue('frequency', null);
+        form.setValue('department', null);
+      } else {
+        onChange(value);
+      }
+    },
+    [form],
+  );
+
+  const taskForm = (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 w-full max-w-none">
+        <FormField
+          control={form.control}
+          name="taskTemplateId"
+          render={({ field }) => {
+            const selectedTemplate = frameworkEditorTaskTemplates.find((t) => t.id === field.value);
+            return (
+              <FormItem className="w-full">
+                <FormLabel>{t('evidenceTemplate')}</FormLabel>
+                <Select
+                  value={field.value || 'none'}
+                  onValueChange={(value) => handleTaskTemplateChange(value, field.onChange)}
+                >
+                  <SelectTrigger>{selectedTemplate?.name || t('selectTemplate')}</SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">{tc('none')}</SelectItem>
+                    {frameworkEditorTaskTemplates.map((template) => (
+                      <SelectItem key={template.id} value={template.id}>
+                        {template.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            );
+          }}
+        />
+
+        <FormField
+          control={form.control}
+          name="title"
+          render={({ field }) => (
+            <FormItem className="w-full">
+              <FormLabel>{t('evidenceTitle')}</FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  placeholder={t('evidenceTitlePlaceholder')}
+                  autoCorrect="off"
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="description"
+          render={({ field }) => (
+            <FormItem className="w-full">
+              <FormLabel>{t('descriptionLabel')}</FormLabel>
+              <FormControl>
+                <Textarea
+                  {...field}
+                  placeholder={t('descriptionPlaceholder')}
+                  rows={4}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="assigneeId"
+          render={({ field }) => (
+            <FormItem className="w-full">
+              <FormLabel>{t('assigneeOptional')}</FormLabel>
+              <FormControl>
+                <div className="w-full">
+                  <SelectAssignee
+                    assignees={members}
+                    assigneeId={field.value ?? null}
+                    onAssigneeChange={field.onChange}
+                    withTitle={false}
+                  />
+                </div>
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="frequency"
+          render={({ field }) => {
+            const displayValue = field.value ? field.value.replace('_', ' ') : t('selectFrequency');
+            return (
+              <FormItem className="w-full">
+                <FormLabel>{t('frequencyOptional')}</FormLabel>
+                <Select
+                  value={field.value || 'none'}
+                  onValueChange={(value) => handleFrequencyChange(value, field.onChange)}
+                >
+                  <SelectTrigger>
+                    <span className="capitalize">{displayValue}</span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">{tc('none')}</SelectItem>
+                    {taskFrequencies.map((frequency) => (
+                      <SelectItem key={frequency} value={frequency}>
+                        <span className="capitalize">{frequency.replace('_', ' ')}</span>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            );
+          }}
+        />
+
+        <FormField
+          control={form.control}
+          name="department"
+          render={({ field }) => {
+            const displayValue = field.value ? field.value.toUpperCase() : t('selectDepartment');
+            return (
+              <FormItem className="w-full">
+                <FormLabel>{t('departmentOptional')}</FormLabel>
+                <Select
+                  value={field.value || 'none'}
+                  onValueChange={(value) => handleDepartmentChange(value, field.onChange)}
+                >
+                  <SelectTrigger>
+                    <span className="capitalize">{displayValue}</span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">{tc('none')}</SelectItem>
+                    {taskDepartments
+                      .filter((dept) => dept !== 'none')
+                      .map((department) => (
+                        <SelectItem key={department} value={department}>
+                          {department.toUpperCase()}
+                        </SelectItem>
+                      ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            );
+          }}
+        />
+
+        <FormField
+          control={form.control}
+          name="controlIds"
+          render={({ field }) => {
+            // Convert current field value to selected options (computed inline since it depends on field.value)
+            const selectedOptions: Option[] = (field.value || [])
+              .map((id) => {
+                const control = controls.find((c) => c.id === id);
+                return control ? { value: control.id, label: control.name } : null;
+              })
+              .filter(Boolean) as Option[];
+
+            return (
+              <FormItem className="w-full">
+                <FormLabel>{t('controlsOptional')}</FormLabel>
+                <FormControl>
+                  <div className="relative overflow-visible">
+                    <MultipleSelector
+                      value={selectedOptions}
+                      onChange={(options) => handleControlsChange(options, field.onChange)}
+                      defaultOptions={controlOptions}
+                      placeholder={t('searchControls')}
+                      emptyIndicator={
+                        <p className="text-center text-lg leading-10 text-muted-foreground">
+                          {t('noControlsFound')}
+                        </p>
+                      }
+                      className="[&_[cmdk-list]]:!z-[9999] [&_[cmdk-list]]:!absolute [&_.relative]:!static"
+                      commandProps={{
+                        filter: filterFunction,
+                      }}
+                    />
+                  </div>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            );
+          }}
+        />
+
+        <div className="flex justify-end pt-4">
+          <Button
+            type="submit"
+            disabled={createTask.status === 'executing'}
+            loading={createTask.status === 'executing'}
+          >
+            {t('createEvidence')}
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        </div>
+      </form>
+    </Form>
+  );
+
+  if (isDesktop) {
+    return (
+      <Sheet open={open} onOpenChange={onOpenChange}>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>{t('createNewEvidence')}</SheetTitle>
+          </SheetHeader>
+          <SheetBody>{taskForm}</SheetBody>
+        </SheetContent>
+      </Sheet>
+    );
+  }
+
+  return (
+    <Drawer open={open} onOpenChange={onOpenChange}>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>{t('createNewEvidence')}</DrawerTitle>
+        </DrawerHeader>
+        <div className="p-4">{taskForm}</div>
+      </DrawerContent>
+    </Drawer>
+  );
+}

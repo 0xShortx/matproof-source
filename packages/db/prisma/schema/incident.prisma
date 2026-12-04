@@ -1,0 +1,113 @@
+model ICTIncident {
+  id          String @id @default(dbgenerated("generate_prefixed_cuid('inc'::text)"))
+  title       String
+  description String
+
+  // Status lifecycle
+  status   ICTIncidentStatus   @default(open)
+  severity ICTIncidentSeverity @default(medium)
+  category ICTIncidentCategory @default(other)
+
+  // Impact assessment
+  affectedServices        String?
+  affectedClientsEstimate Int?
+  geographicSpread        String?
+  economicImpact          Decimal?
+  dataLossOccurred        Boolean  @default(false)
+
+  // DORA Art. 18 + Commission Delegated Regulation (EU) 2024/1772 (RTS
+  // on incident classification). A "major incident" is one that hits
+  // RTS thresholds in >=2 of seven criteria. These fields make the
+  // classification auditable rather than a fuzzy severity guess.
+  affectedTransactionsCount  Int?     @map("affected_transactions_count")
+  affectedMemberStatesCount  Int?     @map("affected_member_states_count")
+  serviceDowntimeMinutes     Int?     @map("service_downtime_minutes")
+  reputationalImpactLevel    String?  @map("reputational_impact_level") // none|low|medium|high
+  dataLossTypes              String[] @default([]) @map("data_loss_types") // confidentiality|integrity|availability|authenticity
+  criticalServicesAffected   Boolean  @default(false) @map("critical_services_affected")
+  economicImpactDirectEur    Decimal? @map("economic_impact_direct_eur")
+  economicImpactIndirectEur  Decimal? @map("economic_impact_indirect_eur")
+  // Computed on each save; drives BaFin 4-hour notification (Art. 19).
+  isMajor                    Boolean  @default(false) @map("is_major")
+  majorClassificationReasons String[] @default([]) @map("major_classification_reasons")
+
+  // Timeline
+  detectedAt   DateTime?
+  classifiedAt DateTime?
+  containedAt  DateTime?
+  resolvedAt   DateTime?
+  closedAt     DateTime?
+
+  // Root cause & resolution
+  rootCause          String?
+  containmentActions String?
+  resolutionNotes    String?
+  lessonsLearned     String?
+
+  // BaFin reporting (DORA Art. 19)
+  bafinReportRequired       Boolean   @default(false)
+  bafinReferenceNumber      String?
+  bafinInitialReportAt      DateTime?
+  bafinIntermediateReportAt DateTime?
+  bafinFinalReportAt        DateTime?
+
+  // ENISA reporting (CRA Art. 14)
+  enisaReportRequired         Boolean   @default(false)
+  enisaEarlyWarningAt         DateTime?
+  enisaIncidentNotificationAt DateTime?
+  enisaFinalReportAt          DateTime?
+  csirtId                     String?
+
+  // RTO/RPO
+  recoveryTimeObjective  Int? // minutes
+  recoveryPointObjective Int? // minutes
+  actualRecoveryTime     Int? // minutes
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  organizationId   String
+  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  reportedById     String
+  reportedBy       Member       @relation("IncidentReportedBy", fields: [reportedById], references: [id])
+  assigneeId       String?
+  assignee         Member?      @relation("IncidentAssignee", fields: [assigneeId], references: [id])
+  relatedVendorId  String?
+  relatedVendor    Vendor?      @relation(fields: [relatedVendorId], references: [id])
+  aiSystemId       String?
+  aiSystem         AiSystem?    @relation(fields: [aiSystemId], references: [id])
+  relatedProductId String?
+  relatedProduct   Product?     @relation("IncidentProduct", fields: [relatedProductId], references: [id])
+
+  @@index([organizationId, status])
+  @@index([severity])
+  @@index([detectedAt])
+}
+
+enum ICTIncidentStatus {
+  open
+  detected
+  investigating
+  contained
+  resolved
+  closed
+}
+
+enum ICTIncidentSeverity {
+  critical
+  high
+  medium
+  low
+}
+
+enum ICTIncidentCategory {
+  cyber_attack
+  system_failure
+  data_breach
+  third_party
+  human_error
+  natural_disaster
+  other
+}

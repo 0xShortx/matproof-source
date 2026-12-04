@@ -1,0 +1,142 @@
+// --- Data for Framework Editor ---
+model FrameworkEditorVideo {
+  id          String @id @default(dbgenerated("generate_prefixed_cuid('frk_vi'::text)"))
+  title       String
+  description String
+  youtubeId   String
+  url         String
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model FrameworkEditorFramework {
+  id          String  @id @default(dbgenerated("generate_prefixed_cuid('frk'::text)"))
+  name        String // e.g., "soc2", "iso27001"
+  version     String
+  description String
+  visible     Boolean @default(false)
+
+  // Metadata
+  regulatoryBody String? // e.g., "European Commission", "BaFin", "NIST"
+  effectiveDate  DateTime? // When the regulation entered into force
+  jurisdiction   String? // e.g., "EU", "DE", "US"
+
+  // Organization-scoped custom framework. NULL = platform framework
+  // visible to all orgs (matching existing 11 frameworks: DORA, NIS2,
+  // GDPR, …). Set = customer-owned custom framework, visible only to
+  // that org. Used for DORA/NIS2 country-specific overlays the customer
+  // builds without forking the platform.
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  requirements       FrameworkEditorRequirement[]
+  frameworkInstances FrameworkInstance[]
+  frameworkVersions  FrameworkVersion[]
+  soaConfigurations  SOAFrameworkConfiguration[] // Multiple SOA config versions per framework
+  soaDocuments       SOADocument[] // SOA documents from organizations
+  auditPrograms      AuditProgram[]
+  timelineTemplates  TimelineTemplate[]
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([organizationId])
+}
+
+model FrameworkEditorRequirement {
+  id          String                   @id @default(dbgenerated("generate_prefixed_cuid('frk_rq'::text)"))
+  frameworkId String
+  framework   FrameworkEditorFramework @relation(fields: [frameworkId], references: [id])
+
+  name        String // Original requirement ID within that framework, e.g., "Privacy"
+  identifier  String @default("") // Unique identifier for the requirement, e.g., "cc1-1"
+  description String
+
+  // Metadata for compliance management
+  module          String? // Chapter/section grouping (= "requirement family"), e.g., "Chapter II - ICT Risk Management"
+  sortOrder       Int? // Display order within a framework; null sorts after numbered rows, falls back to identifier/name
+  enforcementDate DateTime? // When this requirement becomes legally binding
+  severity        String? // "critical", "high", "medium", "low"
+  tags            String[]  @default([]) // Flexible tags, e.g., ["ESG", "GPAI", "Cat 1-2"]
+
+  // Null = platform built-in requirement (shipped with the framework),
+  // set = org-custom requirement the customer added themselves to a
+  // (typically also custom) framework. Org-scoping for both is
+  // enforced at the API layer.
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  controlTemplates FrameworkEditorControlTemplate[]
+  requirementMaps  RequirementMap[]
+
+  crosswalksFrom RequirementCrosswalk[] @relation("CrosswalkSource")
+  crosswalksTo   RequirementCrosswalk[] @relation("CrosswalkTarget")
+
+  deviceControlEvidence  DeviceControlEvidence[]
+  pentestControlEvidence PentestControlEvidence[]
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([organizationId])
+  @@index([frameworkId])
+}
+
+model FrameworkEditorPolicyTemplate {
+  id          String      @id @default(dbgenerated("generate_prefixed_cuid('frk_pt'::text)"))
+  name        String
+  description String
+  frequency   Frequency // Using the enum from shared.prisma
+  department  Departments // Using the enum from shared.prisma
+  content     Json
+
+  controlTemplates FrameworkEditorControlTemplate[]
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  // Instances
+  policies Policy[]
+}
+
+model FrameworkEditorTaskTemplate {
+  id               String               @id @default(dbgenerated("generate_prefixed_cuid('frk_tt'::text)"))
+  name             String
+  description      String
+  frequency        Frequency // Using the enum from shared.prisma
+  department       Departments // Using the enum from shared.prisma
+  automationStatus TaskAutomationStatus @default(AUTOMATED)
+  requiresEvidence Boolean              @default(false)
+
+  controlTemplates FrameworkEditorControlTemplate[]
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  // Instances
+  tasks Task[]
+}
+
+model FrameworkEditorControlTemplate {
+  id          String @id @default(dbgenerated("generate_prefixed_cuid('frk_ct'::text)"))
+  name        String
+  description String
+
+  policyTemplates FrameworkEditorPolicyTemplate[]
+  requirements    FrameworkEditorRequirement[]
+  taskTemplates   FrameworkEditorTaskTemplate[]
+  documentTypes   EvidenceFormType[]
+
+  // Dates
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  // Instances
+  controls Control[]
+}

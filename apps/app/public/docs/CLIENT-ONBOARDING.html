@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Matproof</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+--primary: #1a56db;
+--primary-light: #e8eefb;
+--text: #1f2937;
+--text-muted: #6b7280;
+--border: #e5e7eb;
+--bg: #ffffff;
+--bg-muted: #f9fafb;
+--success: #059669;
+--warning: #d97706;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+color: var(--text);
+background: var(--bg);
+line-height: 1.7;
+max-width: 800px;
+margin: 0 auto;
+padding: 40px 32px;
+font-size: 15px;
+}
+
+h1 {
+font-size: 28px;
+font-weight: 700;
+color: var(--primary);
+margin-bottom: 8px;
+padding-bottom: 16px;
+border-bottom: 3px solid var(--primary);
+}
+h2 {
+font-size: 22px;
+font-weight: 600;
+color: var(--text);
+margin-top: 40px;
+margin-bottom: 16px;
+padding-bottom: 8px;
+border-bottom: 1px solid var(--border);
+}
+h3 {
+font-size: 17px;
+font-weight: 600;
+color: var(--text);
+margin-top: 28px;
+margin-bottom: 12px;
+}
+h4 {
+font-size: 15px;
+font-weight: 600;
+color: var(--text-muted);
+margin-top: 20px;
+margin-bottom: 8px;
+}
+p { margin-bottom: 12px; }
+
+blockquote {
+background: var(--primary-light);
+border-left: 4px solid var(--primary);
+padding: 12px 16px;
+margin: 16px 0;
+border-radius: 0 8px 8px 0;
+font-size: 14px;
+}
+blockquote p { margin-bottom: 4px; }
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 16px 0;
+font-size: 14px;
+}
+thead {
+background: var(--bg-muted);
+}
+th {
+font-weight: 600;
+text-align: left;
+padding: 10px 12px;
+border: 1px solid var(--border);
+font-size: 13px;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+color: var(--text-muted);
+}
+td {
+padding: 10px 12px;
+border: 1px solid var(--border);
+vertical-align: top;
+}
+tr:nth-child(even) { background: var(--bg-muted); }
+
+ul, ol {
+margin: 8px 0 16px 24px;
+}
+li {
+margin-bottom: 4px;
+}
+li > ul, li > ol {
+margin-top: 4px;
+margin-bottom: 4px;
+}
+
+ul li input[type="checkbox"] {
+margin-right: 8px;
+transform: scale(1.2);
+}
+
+code {
+background: var(--bg-muted);
+padding: 2px 6px;
+border-radius: 4px;
+font-size: 13px;
+font-family: 'SF Mono', 'Fira Code', monospace;
+}
+pre {
+background: #1f2937;
+color: #e5e7eb;
+padding: 16px;
+border-radius: 8px;
+overflow-x: auto;
+margin: 16px 0;
+font-size: 13px;
+}
+pre code {
+background: none;
+padding: 0;
+color: inherit;
+}
+
+hr {
+border: none;
+border-top: 2px solid var(--border);
+margin: 32px 0;
+}
+
+strong { font-weight: 600; }
+
+a {
+color: var(--primary);
+text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+body::after {
+content: '';
+display: block;
+margin-top: 48px;
+padding-top: 24px;
+border-top: 2px solid var(--primary);
+}
+
+@media print {
+body {
+max-width: 100%;
+padding: 20px;
+font-size: 12px;
+}
+h1 { font-size: 22px; }
+h2 { font-size: 18px; page-break-after: avoid; }
+h3 { font-size: 14px; page-break-after: avoid; }
+table { font-size: 11px; page-break-inside: avoid; }
+th { font-size: 10px; }
+pre { font-size: 10px; }
+blockquote { page-break-inside: avoid; }
+h2, h3 { page-break-after: avoid; }
+table, pre, blockquote { page-break-inside: avoid; }
+a { color: var(--text); }
+a[href]::after { content: none; }
+@page {
+margin: 2cm;
+@bottom-center {
+content: "Matproof — matproof.com";
+font-size: 10px;
+color: #6b7280;
+}
+}
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Matproof</h1>
+</header>
+<h1 id="matproof-client-onboarding-guide">Matproof Client Onboarding
+Guide</h1>
+<blockquote>
+<p><strong>For:</strong> New Matproof clients and their team members
+<strong>Version:</strong> 1.0 | February 2026</p>
+</blockquote>
+<hr />
+<h2 id="welcome-to-matproof">Welcome to Matproof</h2>
+<p>Matproof is your compliance platform for regulatory frameworks
+including DORA, ISO 27001, SOC 2, NIS 2, GDPR, and more. This guide
+walks you through getting your organization set up and running in under
+an hour.</p>
+<p><strong>What you’ll accomplish:</strong> 1. Complete initial setup
+and select your compliance frameworks 2. Set up your vendor/third-party
+register 3. Review and publish your first policies 4. Configure your
+risk register 5. Assign tasks to your team 6. Invite team members</p>
+<h3 id="supported-frameworks">Supported Frameworks</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 21%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Focus</th>
+<th>Typical Client</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DORA</strong></td>
+<td>ICT resilience for EU financial sector</td>
+<td>Banks, fintechs, insurers, payment providers</td>
+</tr>
+<tr>
+<td><strong>BaFin MaRisk</strong></td>
+<td>German risk management requirements</td>
+<td>BaFin-regulated institutions</td>
+</tr>
+<tr>
+<td><strong>NIS 2</strong></td>
+<td>EU cybersecurity directive</td>
+<td>Essential and important entities</td>
+</tr>
+<tr>
+<td><strong>GDPR</strong></td>
+<td>EU data protection</td>
+<td>Any company processing EU personal data</td>
+</tr>
+<tr>
+<td><strong>ISO 27001</strong></td>
+<td>Information security management</td>
+<td>Companies seeking ISMS certification</td>
+</tr>
+<tr>
+<td><strong>SOC 2</strong></td>
+<td>Service organization controls</td>
+<td>SaaS companies, service providers</td>
+</tr>
+<tr>
+<td><strong>PCI DSS</strong></td>
+<td>Payment card security</td>
+<td>Companies handling card payments</td>
+</tr>
+<tr>
+<td><strong>HIPAA</strong></td>
+<td>US healthcare data protection</td>
+<td>Healthcare and health-tech companies</td>
+</tr>
+<tr>
+<td><strong>ISO 42001</strong></td>
+<td>AI risk management</td>
+<td>Companies deploying AI systems</td>
+</tr>
+<tr>
+<td><strong>ISO 9001</strong></td>
+<td>Quality management systems</td>
+<td>Companies seeking quality certification</td>
+</tr>
+<tr>
+<td><strong>NEN 7510</strong></td>
+<td>Dutch healthcare IT security</td>
+<td>Dutch healthcare organizations</td>
+</tr>
+</tbody>
+</table>
+<p>You can activate multiple frameworks simultaneously — controls and
+evidence are shared where requirements overlap.</p>
+<hr />
+<h2 id="step-1-initial-setup-10-minutes">Step 1: Initial Setup (10
+minutes)</h2>
+<p>After receiving your login credentials, go to
+<strong>https://app.matproof.com</strong> and sign in with your Google
+account.</p>
+<h3 id="organization-setup-wizard">Organization Setup Wizard</h3>
+<p>The setup wizard collects information about your organization to
+personalize your compliance framework:</p>
+<table>
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr>
+<th>Question</th>
+<th>Why We Ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organization name</td>
+<td>Displayed across the platform and in reports</td>
+</tr>
+<tr>
+<td>Industry</td>
+<td>Determines which DORA requirements are most relevant</td>
+</tr>
+<tr>
+<td>Team size</td>
+<td>Scales task assignments and policy scope</td>
+</tr>
+<tr>
+<td>Infrastructure/hosting</td>
+<td>Identifies your ICT landscape for risk assessment</td>
+</tr>
+<tr>
+<td>Data types handled</td>
+<td>Determines data protection requirements</td>
+</tr>
+<tr>
+<td>Geographic regions</td>
+<td>Identifies applicable regulatory jurisdictions</td>
+</tr>
+<tr>
+<td>Framework selection</td>
+<td>Choose your compliance frameworks (DORA, ISO 27001, SOC 2,
+etc.)</td>
+</tr>
+</tbody>
+</table>
+<p>After completing the wizard, Matproof automatically generates for
+each selected framework: - <strong>Controls</strong> mapped to framework
+requirements/articles - <strong>Policy templates</strong> for all
+required policy areas - <strong>Task templates</strong> for evidence
+collection - <strong>Requirement mappings</strong> linking everything
+together</p>
+<p>If you select multiple frameworks (e.g., DORA + ISO 27001), Matproof
+maps overlapping requirements so you don’t duplicate work.</p>
+<p>This takes 1-2 minutes to process in the background. You’ll see a
+progress indicator.</p>
+<h3 id="language-settings">Language Settings</h3>
+<p>Matproof supports <strong>German</strong> and
+<strong>English</strong>. Switch languages anytime using the language
+toggle in the navigation bar. All policies, reports, and UI elements are
+fully translated.</p>
+<hr />
+<h2 id="step-2-dashboard-overview-5-minutes">Step 2: Dashboard Overview
+(5 minutes)</h2>
+<p>After setup, you land on the <strong>Frameworks</strong> page — your
+compliance dashboard.</p>
+<h3 id="compliance-score">Compliance Score</h3>
+<p>The dashboard shows your compliance progress per framework across
+four pillars:</p>
+<table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th>What It Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Policies</strong></td>
+<td>How many policies are published and acknowledged</td>
+</tr>
+<tr>
+<td><strong>Evidence (Tasks)</strong></td>
+<td>How many evidence tasks are completed</td>
+</tr>
+<tr>
+<td><strong>People</strong></td>
+<td>Team member adoption and policy acknowledgment</td>
+</tr>
+<tr>
+<td><strong>Findings</strong></td>
+<td>Open vs. resolved audit findings</td>
+</tr>
+</tbody>
+</table>
+<p>Each pillar shows a percentage score. Your goal is to get all four to
+100%.</p>
+<h3 id="navigation">Navigation</h3>
+<p>The left sidebar gives you access to all platform areas:</p>
+<ul>
+<li><strong>Frameworks</strong> — Compliance overview and scores</li>
+<li><strong>Risks</strong> — ICT risk register</li>
+<li><strong>Vendors</strong> — Third-party provider management</li>
+<li><strong>Policies</strong> — Policy creation and management</li>
+<li><strong>Tasks</strong> — Evidence collection and task tracking</li>
+<li><strong>Controls</strong> — Control mapping to requirements</li>
+<li><strong>People</strong> — Team management and assignments</li>
+<li><strong>Integrations</strong> — Cloud provider connections</li>
+<li><strong>Knowledge Base</strong> — Centralized compliance
+documentation</li>
+<li><strong>Settings</strong> — Organization configuration</li>
+</ul>
+<hr />
+<h2 id="step-3-vendor-third-party-register-15-minutes">Step 3: Vendor
+&amp; Third-Party Register (15 minutes)</h2>
+<p>Most compliance frameworks require you to manage third-party
+providers. DORA Art. 28 mandates a complete ICT third-party register,
+ISO 27001 covers supplier relationships (A.5.19-A.5.23), SOC 2 addresses
+vendor management, and GDPR requires data processor oversight. This is
+often the first thing auditors check.</p>
+<h3 id="adding-vendors">Adding Vendors</h3>
+<p>Go to <strong>Vendors</strong> in the sidebar.</p>
+<ol type="1">
+<li>Click <strong>Add Vendor</strong></li>
+<li>Fill in the vendor details:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 44%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Vendor company name</td>
+<td>Amazon Web Services</td>
+</tr>
+<tr>
+<td><strong>Category</strong></td>
+<td>Type of service</td>
+<td>Cloud Infrastructure</td>
+</tr>
+<tr>
+<td><strong>Criticality</strong></td>
+<td>How critical to your operations</td>
+<td>Critical / Important / Standard</td>
+</tr>
+<tr>
+<td><strong>Contract Start</strong></td>
+<td>When the contract began</td>
+<td>2024-01-15</td>
+</tr>
+<tr>
+<td><strong>Contract End</strong></td>
+<td>When the contract expires</td>
+<td>2026-01-15</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>What services they provide</td>
+<td>Cloud hosting, compute, storage</td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>For each vendor, assess their <strong>criticality
+level</strong>:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 31%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Level</th>
+<th>Definition</th>
+<th>DORA Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Critical</strong></td>
+<td>Business cannot operate without them</td>
+<td>Full due diligence, exit strategy required, annual review</td>
+</tr>
+<tr>
+<td><strong>Important</strong></td>
+<td>Significant impact if unavailable</td>
+<td>Regular monitoring, documented exit strategy</td>
+</tr>
+<tr>
+<td><strong>Standard</strong></td>
+<td>Limited operational impact</td>
+<td>Basic oversight sufficient</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dora-register-view">DORA Register View</h3>
+<p>Click <strong>DORA Register</strong> tab to see your vendors in the
+format required by Art. 28. This includes: - Service provider
+identification - Services provided - Criticality assessment - Data
+processing locations - Subcontractors - Exit strategy status - Audit
+rights</p>
+<p><strong>Priority vendors to add first:</strong> - Cloud providers
+(AWS, Azure, GCP) - Payment processors - Core banking/fintech platforms
+- Communication tools (email, messaging) - Identity/authentication
+providers - Data storage and backup services</p>
+<hr />
+<h2 id="step-4-review-policies-15-minutes">Step 4: Review Policies (15
+minutes)</h2>
+<p>Matproof pre-generates policy templates for each activated framework
+based on your organization profile. Go to <strong>Policies</strong> in
+the sidebar.</p>
+<h3 id="policy-workflow">Policy Workflow</h3>
+<p>Each policy follows this lifecycle:</p>
+<pre><code>Draft → In Review → Published → (Archived when superseded)</code></pre>
+<h3 id="what-to-do">What to Do</h3>
+<ol type="1">
+<li><strong>Review each draft policy</strong> — Click on a policy to
+read the generated content</li>
+<li><strong>Customize</strong> — Edit the policy text to match your
+organization’s specific processes</li>
+<li><strong>Assign an owner</strong> — Each policy needs a responsible
+person</li>
+<li><strong>Submit for review</strong> — Move the policy from Draft to
+In Review</li>
+<li><strong>Publish</strong> — Once approved, publish the policy</li>
+</ol>
+<h3 id="key-policies-by-framework">Key Policies by Framework</h3>
+<p>Policies are auto-generated based on your selected frameworks. Here
+are the most important ones:</p>
+<p><strong>DORA (Financial Sector):</strong></p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 34%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Article</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ICT Risk Management Framework</td>
+<td>Art. 5-6</td>
+<td>Overall ICT risk governance</td>
+</tr>
+<tr>
+<td>ICT Security Policy</td>
+<td>Art. 9</td>
+<td>Technical security controls</td>
+</tr>
+<tr>
+<td>Incident Management Policy</td>
+<td>Art. 17-19</td>
+<td>Incident detection, reporting, response</td>
+</tr>
+<tr>
+<td>ICT Business Continuity</td>
+<td>Art. 11</td>
+<td>Business continuity and disaster recovery</td>
+</tr>
+<tr>
+<td>ICT Third-Party Risk Policy</td>
+<td>Art. 28-44</td>
+<td>Vendor oversight and management</td>
+</tr>
+<tr>
+<td>Digital Operational Resilience Testing</td>
+<td>Art. 24-27</td>
+<td>Testing strategy and TLPT</td>
+</tr>
+<tr>
+<td>ICT Change Management</td>
+<td>Art. 8</td>
+<td>Change control procedures</td>
+</tr>
+<tr>
+<td>Access Control Policy</td>
+<td>Art. 9(4)</td>
+<td>Identity and access management</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ISO 27001 (Information Security):</strong></p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 34%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Control</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Information Security Policy</td>
+<td>A.5.1</td>
+<td>Overarching ISMS policy</td>
+</tr>
+<tr>
+<td>Access Control Policy</td>
+<td>A.5.15-5.18</td>
+<td>Logical access management</td>
+</tr>
+<tr>
+<td>Supplier Security Policy</td>
+<td>A.5.19-5.23</td>
+<td>Third-party security requirements</td>
+</tr>
+<tr>
+<td>Incident Management Policy</td>
+<td>A.5.24-5.28</td>
+<td>Security incident handling</td>
+</tr>
+<tr>
+<td>Business Continuity Policy</td>
+<td>A.5.29-5.30</td>
+<td>Resilience and recovery</td>
+</tr>
+<tr>
+<td>Acceptable Use Policy</td>
+<td>A.5.10</td>
+<td>Asset and information handling</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SOC 2:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Criteria</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Security Policy</td>
+<td>CC6</td>
+<td>Logical and physical access</td>
+</tr>
+<tr>
+<td>Availability Policy</td>
+<td>A1</td>
+<td>System availability commitments</td>
+</tr>
+<tr>
+<td>Change Management Policy</td>
+<td>CC8</td>
+<td>Change control procedures</td>
+</tr>
+<tr>
+<td>Risk Assessment Policy</td>
+<td>CC3</td>
+<td>Risk identification and mitigation</td>
+</tr>
+<tr>
+<td>Incident Response Policy</td>
+<td>CC7</td>
+<td>Monitoring and incident handling</td>
+</tr>
+</tbody>
+</table>
+<p><strong>GDPR:</strong></p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 34%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Article</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data Protection Policy</td>
+<td>Art. 24-25</td>
+<td>Data protection by design and default</td>
+</tr>
+<tr>
+<td>Data Processing Register</td>
+<td>Art. 30</td>
+<td>Records of processing activities</td>
+</tr>
+<tr>
+<td>Data Subject Rights Policy</td>
+<td>Art. 12-23</td>
+<td>Handling data subject requests</td>
+</tr>
+<tr>
+<td>Data Breach Notification Policy</td>
+<td>Art. 33-34</td>
+<td>72-hour breach notification procedure</td>
+</tr>
+<tr>
+<td>Data Transfer Policy</td>
+<td>Art. 44-49</td>
+<td>International data transfers</td>
+</tr>
+</tbody>
+</table>
+<p><strong>NIS 2:</strong></p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 34%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Article</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cybersecurity Risk Management</td>
+<td>Art. 21</td>
+<td>Risk management measures</td>
+</tr>
+<tr>
+<td>Incident Reporting Policy</td>
+<td>Art. 23</td>
+<td>24h/72h incident notification</td>
+</tr>
+<tr>
+<td>Supply Chain Security</td>
+<td>Art. 21(2)(d)</td>
+<td>Supply chain risk management</td>
+</tr>
+<tr>
+<td>Business Continuity</td>
+<td>Art. 21(2)(c)</td>
+<td>Continuity and crisis management</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ai-policy-generation">AI Policy Generation</h3>
+<p>For any policy, you can use the <strong>AI Generate</strong> feature:
+1. Click the AI generation button on a policy 2. Select your preferred
+language (German or English) 3. The AI generates a complete policy draft
+based on your organization context 4. Review and customize the output
+before publishing</p>
+<hr />
+<h2 id="step-5-risk-register-10-minutes">Step 5: Risk Register (10
+minutes)</h2>
+<p>Go to <strong>Risks</strong> in the sidebar. Every compliance
+framework requires risk identification and management — DORA (Art. 5-7),
+ISO 27001 (Clause 6.1), SOC 2 (CC3), NIS 2 (Art. 21), GDPR (Art.
+32).</p>
+<h3 id="adding-risks">Adding Risks</h3>
+<p>Click <strong>Add Risk</strong> and fill in:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Title</strong></td>
+<td>Clear, descriptive name</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Detailed risk scenario</td>
+</tr>
+<tr>
+<td><strong>Category</strong></td>
+<td>e.g., Cyber, Vendor, Operational, Compliance</td>
+</tr>
+<tr>
+<td><strong>Likelihood</strong></td>
+<td>How likely is this risk? (1-5)</td>
+</tr>
+<tr>
+<td><strong>Impact</strong></td>
+<td>How severe would the impact be? (1-5)</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Open / Pending / Closed</td>
+</tr>
+<tr>
+<td><strong>Owner</strong></td>
+<td>Who is responsible for managing this risk?</td>
+</tr>
+<tr>
+<td><strong>Treatment</strong></td>
+<td>Accept / Mitigate / Transfer / Avoid</td>
+</tr>
+<tr>
+<td><strong>Deadline</strong></td>
+<td>When should this be addressed?</td>
+</tr>
+</tbody>
+</table>
+<h3 id="common-risks-to-consider">Common Risks to Consider</h3>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 76%" />
+</colgroup>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Relevant Frameworks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ransomware/cyberattack on core systems</td>
+<td>DORA, ISO 27001, NIS 2, SOC 2</td>
+</tr>
+<tr>
+<td>Cloud provider outage (concentration risk)</td>
+<td>DORA, ISO 27001, SOC 2</td>
+</tr>
+<tr>
+<td>Vendor lock-in for critical services</td>
+<td>DORA, ISO 27001</td>
+</tr>
+<tr>
+<td>Data breach involving personal/financial data</td>
+<td>GDPR, DORA, ISO 27001, PCI DSS, HIPAA</td>
+</tr>
+<tr>
+<td>Delayed incident reporting to regulator</td>
+<td>DORA, NIS 2, GDPR</td>
+</tr>
+<tr>
+<td>Insider threat / unauthorized access</td>
+<td>ISO 27001, SOC 2, PCI DSS, HIPAA</td>
+</tr>
+<tr>
+<td>Third-party data processing in non-EU countries</td>
+<td>GDPR, DORA</td>
+</tr>
+<tr>
+<td>Incomplete asset inventory</td>
+<td>ISO 27001, DORA, NIS 2</td>
+</tr>
+<tr>
+<td>Insufficient disaster recovery</td>
+<td>DORA, ISO 27001, SOC 2, NIS 2</td>
+</tr>
+<tr>
+<td>AI model bias or hallucination</td>
+<td>ISO 42001</td>
+</tr>
+<tr>
+<td>Supply chain compromise</td>
+<td>NIS 2, ISO 27001</td>
+</tr>
+<tr>
+<td>Payment data exposure</td>
+<td>PCI DSS</td>
+</tr>
+<tr>
+<td>Patient data unauthorized access</td>
+<td>HIPAA, NEN 7510</td>
+</tr>
+</tbody>
+</table>
+<h3 id="risk-assessment-matrix">Risk Assessment Matrix</h3>
+<p>Matproof automatically calculates a risk score from your likelihood
+and impact ratings:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Impact 1</th>
+<th>Impact 2</th>
+<th>Impact 3</th>
+<th>Impact 4</th>
+<th>Impact 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Likelihood 5</strong></td>
+<td>Medium</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+<td>Critical</td>
+</tr>
+<tr>
+<td><strong>Likelihood 4</strong></td>
+<td>Low</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Likelihood 3</strong></td>
+<td>Low</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Likelihood 2</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Likelihood 1</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>Low</td>
+<td>Low</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="step-6-tasks-evidence-10-minutes">Step 6: Tasks &amp; Evidence
+(10 minutes)</h2>
+<p>Go to <strong>Tasks</strong> in the sidebar. Tasks represent evidence
+items that demonstrate your DORA compliance.</p>
+<h3 id="how-tasks-work">How Tasks Work</h3>
+<p>Tasks are automatically generated from your DORA framework and linked
+to specific controls and requirements. Each task asks you to provide
+evidence that a specific control is implemented.</p>
+<h3 id="task-statuses">Task Statuses</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Not Started</strong></td>
+<td>Evidence not yet collected</td>
+</tr>
+<tr>
+<td><strong>In Progress</strong></td>
+<td>Work has begun</td>
+</tr>
+<tr>
+<td><strong>Done</strong></td>
+<td>Evidence provided and task complete</td>
+</tr>
+<tr>
+<td><strong>Not Relevant</strong></td>
+<td>Task doesn’t apply to your organization</td>
+</tr>
+</tbody>
+</table>
+<h3 id="working-through-tasks">Working Through Tasks</h3>
+<ol type="1">
+<li>Open the <strong>Tasks</strong> page</li>
+<li>Use <strong>Categories view</strong> to see tasks grouped by control
+area</li>
+<li>Click a task to see what evidence is needed</li>
+<li>Upload evidence or document your implementation</li>
+<li>Mark as <strong>Done</strong> when complete</li>
+</ol>
+<h3 id="task-assignment">Task Assignment</h3>
+<p>Assign tasks to the team member responsible for that area: - ICT
+security tasks → CISO / Security lead - Vendor management tasks →
+Procurement / Vendor management - Policy tasks → Compliance officer -
+Technical tasks → CTO / Engineering lead</p>
+<p>Use <strong>bulk assignment</strong> to assign multiple tasks at
+once.</p>
+<hr />
+<h2 id="step-7-invite-your-team-5-minutes">Step 7: Invite Your Team (5
+minutes)</h2>
+<p>Go to <strong>People</strong> in the sidebar.</p>
+<h3 id="roles">Roles</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 41%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Role</th>
+<th>Best For</th>
+<th>Can Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Owner</strong></td>
+<td>Organization admin (you)</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td><strong>Admin</strong></td>
+<td>Compliance lead, CISO</td>
+<td>Manage all features, invite members</td>
+</tr>
+<tr>
+<td><strong>Manager</strong></td>
+<td>Department heads</td>
+<td>Manage risks, vendors, tasks in their area</td>
+</tr>
+<tr>
+<td><strong>Employee</strong></td>
+<td>General staff</td>
+<td>View policies, complete assigned tasks</td>
+</tr>
+<tr>
+<td><strong>Auditor</strong></td>
+<td>External auditor</td>
+<td>Read-only view of all compliance data</td>
+</tr>
+</tbody>
+</table>
+<h3 id="who-to-invite-first">Who to Invite First</h3>
+<ol type="1">
+<li><strong>Compliance Officer / DPO</strong> — Admin role, manages
+policies and controls</li>
+<li><strong>CISO / IT Security Lead</strong> — Admin role, manages risks
+and security tasks</li>
+<li><strong>CTO / Head of Engineering</strong> — Manager role, handles
+technical evidence</li>
+<li><strong>Procurement / Vendor Manager</strong> — Manager role,
+manages vendor register</li>
+<li><strong>External Auditor</strong> — Auditor role, read-only access
+for audit preparation</li>
+</ol>
+<h3 id="inviting-members">Inviting Members</h3>
+<ol type="1">
+<li>Click <strong>Invite Team Member</strong></li>
+<li>Enter their email address</li>
+<li>Select their role</li>
+<li>They’ll receive an email invitation to join</li>
+</ol>
+<hr />
+<h2 id="step-8-ongoing-compliance">Step 8: Ongoing Compliance</h2>
+<p>After initial setup, here’s your regular compliance workflow:</p>
+<h3 id="weekly">Weekly</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Review open tasks and update
+progress</label></li>
+<li><label><input type="checkbox"></input>Check for new risks or
+incidents</label></li>
+<li><label><input type="checkbox"></input>Update vendor status if contracts
+change</label></li>
+</ul>
+<h3 id="monthly">Monthly</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Review compliance dashboard
+scores</label></li>
+<li><label><input type="checkbox"></input>Hold compliance review meeting with
+team</label></li>
+<li><label><input type="checkbox"></input>Update risk assessments for any
+changed risks</label></li>
+<li><label><input type="checkbox"></input>Review and respond to any
+findings</label></li>
+</ul>
+<h3 id="quarterly">Quarterly</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Review all policies for updates
+needed</label></li>
+<li><label><input type="checkbox"></input>Conduct vendor review for critical
+providers</label></li>
+<li><label><input type="checkbox"></input>Run resilience testing
+activities</label></li>
+<li><label><input type="checkbox"></input>Prepare management report on DORA
+compliance status</label></li>
+</ul>
+<h3 id="annually">Annually</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Full policy review and
+re-publication cycle</label></li>
+<li><label><input type="checkbox"></input>Complete vendor re-assessment for
+all providers</label></li>
+<li><label><input type="checkbox"></input>Update ICT risk management
+framework</label></li>
+<li><label><input type="checkbox"></input>Prepare for regulatory audit /
+examination</label></li>
+</ul>
+<hr />
+<h2 id="incident-reporting-timelines-by-framework">Incident Reporting
+Timelines by Framework</h2>
+<p>Different frameworks have different reporting requirements. Matproof
+provides templates for each.</p>
+<h3 id="dora-financial-sector-reported-to-bafinnational-regulator">DORA
+(Financial Sector — reported to BaFin/national regulator)</h3>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 28%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Report</th>
+<th>Deadline</th>
+<th>What to Include</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Initial Notification</strong></td>
+<td>Within 4 hours of classification</td>
+<td>Incident type, impact, affected services</td>
+</tr>
+<tr>
+<td><strong>Intermediate Report</strong></td>
+<td>Within 72 hours</td>
+<td>Root cause analysis, remediation steps taken</td>
+</tr>
+<tr>
+<td><strong>Final Report</strong></td>
+<td>Within 1 month</td>
+<td>Full analysis, lessons learned, preventive measures</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nis-2-essential-important-entities-reported-to-csirt">NIS 2
+(Essential &amp; Important Entities — reported to CSIRT)</h3>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 28%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Report</th>
+<th>Deadline</th>
+<th>What to Include</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Early Warning</strong></td>
+<td>Within 24 hours</td>
+<td>Initial alert about the incident</td>
+</tr>
+<tr>
+<td><strong>Incident Notification</strong></td>
+<td>Within 72 hours</td>
+<td>Severity, impact, indicators of compromise</td>
+</tr>
+<tr>
+<td><strong>Final Report</strong></td>
+<td>Within 1 month</td>
+<td>Root cause, mitigation, cross-border impact</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gdpr-personal-data-breach-reported-to-dpa">GDPR (Personal Data
+Breach — reported to DPA)</h3>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 28%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Report</th>
+<th>Deadline</th>
+<th>What to Include</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Supervisory Authority</strong></td>
+<td>Within 72 hours</td>
+<td>Nature of breach, categories of data, number of data subjects</td>
+</tr>
+<tr>
+<td><strong>Data Subjects</strong></td>
+<td>Without undue delay (if high risk)</td>
+<td>What happened, likely consequences, measures taken</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pci-dss-payment-card-breach-reported-to-card-brands">PCI DSS
+(Payment Card Breach — reported to card brands)</h3>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 28%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Report</th>
+<th>Deadline</th>
+<th>What to Include</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Card Brand Notification</strong></td>
+<td>Immediately upon discovery</td>
+<td>Compromised card numbers, timeframe of exposure</td>
+</tr>
+<tr>
+<td><strong>Forensic Investigation</strong></td>
+<td>Within 24-72 hours</td>
+<td>Engage PCI Forensic Investigator (PFI)</td>
+</tr>
+</tbody>
+</table>
+<p>Go to <strong>Tasks</strong> or <strong>Knowledge Base</strong> to
+access incident reporting templates for your framework.</p>
+<hr />
+<h2 id="getting-help">Getting Help</h2>
+<ul>
+<li><strong>Platform questions:</strong> Contact your Matproof account
+manager</li>
+<li><strong>Technical issues:</strong> support@matproof.com</li>
+<li><strong>DORA compliance questions:</strong> Schedule a call with
+your Matproof compliance advisor</li>
+</ul>
+<hr />
+<h2 id="quick-reference-framework-coverage-in-matproof">Quick Reference:
+Framework Coverage in Matproof</h2>
+<h3 id="dora">DORA</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 27%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>Articles</th>
+<th>Matproof Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ICT Risk Management</td>
+<td>Art. 5-16</td>
+<td>Risks, Policies, Controls</td>
+</tr>
+<tr>
+<td>ICT Incident Reporting</td>
+<td>Art. 17-23</td>
+<td>Tasks (Incident templates), Findings</td>
+</tr>
+<tr>
+<td>Digital Resilience Testing</td>
+<td>Art. 24-27</td>
+<td>Tasks (Testing evidence)</td>
+</tr>
+<tr>
+<td>ICT Third-Party Risk</td>
+<td>Art. 28-44</td>
+<td>Vendors, DORA Register</td>
+</tr>
+<tr>
+<td>Information Sharing</td>
+<td>Art. 45</td>
+<td>Knowledge Base</td>
+</tr>
+</tbody>
+</table>
+<h3 id="iso-27001">ISO 27001</h3>
+<table>
+<thead>
+<tr>
+<th>Clause/Annex</th>
+<th>Matproof Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clause 4-10 (ISMS)</td>
+<td>Frameworks, Policies, Controls</td>
+</tr>
+<tr>
+<td>A.5 Organizational Controls</td>
+<td>Policies, People, Knowledge Base</td>
+</tr>
+<tr>
+<td>A.6 People Controls</td>
+<td>People, Tasks</td>
+</tr>
+<tr>
+<td>A.7 Physical Controls</td>
+<td>Tasks (Evidence)</td>
+</tr>
+<tr>
+<td>A.8 Technological Controls</td>
+<td>Cloud Tests, Controls, Tasks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="soc-2">SOC 2</h3>
+<table>
+<thead>
+<tr>
+<th>Trust Service Criteria</th>
+<th>Matproof Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CC1-CC5 (Common Criteria)</td>
+<td>Controls, Policies, Risks</td>
+</tr>
+<tr>
+<td>CC6 (Logical/Physical Access)</td>
+<td>Tasks, Controls</td>
+</tr>
+<tr>
+<td>CC7 (System Operations)</td>
+<td>Cloud Tests, Findings</td>
+</tr>
+<tr>
+<td>CC8 (Change Management)</td>
+<td>Tasks (Evidence)</td>
+</tr>
+<tr>
+<td>CC9 (Risk Mitigation)</td>
+<td>Risks, Vendors</td>
+</tr>
+<tr>
+<td>A1 (Availability)</td>
+<td>Tasks, Controls</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gdpr">GDPR</h3>
+<table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>Matproof Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data Processing (Art. 5-11)</td>
+<td>Policies, Controls</td>
+</tr>
+<tr>
+<td>Data Subject Rights (Art. 12-23)</td>
+<td>Tasks, Policies</td>
+</tr>
+<tr>
+<td>Controller/Processor (Art. 24-31)</td>
+<td>Vendors, Policies</td>
+</tr>
+<tr>
+<td>Security (Art. 32)</td>
+<td>Risks, Controls, Cloud Tests</td>
+</tr>
+<tr>
+<td>Breach Notification (Art. 33-34)</td>
+<td>Tasks (Templates), Findings</td>
+</tr>
+<tr>
+<td>DPO &amp; Impact Assessment (Art. 35-39)</td>
+<td>Policies, Risks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nis-2">NIS 2</h3>
+<table>
+<thead>
+<tr>
+<th>Article</th>
+<th>Matproof Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Art. 21 Risk Management</td>
+<td>Risks, Controls, Policies</td>
+</tr>
+<tr>
+<td>Art. 23 Incident Reporting</td>
+<td>Tasks (Templates), Findings</td>
+</tr>
+<tr>
+<td>Supply Chain Security</td>
+<td>Vendors</td>
+</tr>
+<tr>
+<td>Business Continuity</td>
+<td>Policies, Tasks</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

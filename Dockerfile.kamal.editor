@@ -1,0 +1,82 @@
+# MATPROOF FRAMEWORK EDITOR - Next.js 16 (editor.matproof.com)
+# Internal admin tool for managing compliance frameworks
+
+FROM oven/bun:1.2.8 AS deps
+WORKDIR /app
+COPY package.json bun.lock ./
+COPY packages/ai/package.json ./packages/ai/
+COPY packages/kv/package.json ./packages/kv/
+COPY packages/ui/package.json ./packages/ui/
+COPY packages/email/package.json ./packages/email/
+COPY packages/integration-platform/package.json ./packages/integration-platform/
+COPY packages/integrations/package.json ./packages/integrations/
+COPY packages/utils/package.json ./packages/utils/
+COPY packages/tsconfig/package.json ./packages/tsconfig/
+COPY packages/analytics/package.json ./packages/analytics/
+COPY packages/company/package.json ./packages/company/
+COPY packages/db/package.json ./packages/db/
+COPY packages/docs/package.json ./packages/docs/
+COPY packages/auth/package.json ./packages/auth/
+COPY packages/design-system/package.json ./packages/design-system/
+# oscal: seed/transform-only, but packages/db declares it as a workspace dep,
+# so bun must resolve it here or `bun install` fails before any build step.
+COPY packages/oscal/package.json ./packages/oscal/
+COPY apps/framework-editor/package.json ./apps/framework-editor/
+COPY apps/app/package.json ./apps/app/
+COPY apps/api/package.json ./apps/api/
+COPY apps/portal/package.json ./apps/portal/
+RUN PRISMA_SKIP_POSTINSTALL_GENERATE=true bun install --ignore-scripts
+
+FROM node:22.23.4-alpine AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY --from=deps /app/package.json ./package.json
+COPY packages ./packages
+COPY apps/framework-editor ./apps/framework-editor
+
+# CSS files needed by @matproof/ui (dist/ is gitignored, webpack aliases resolve to src/)
+RUN mkdir -p packages/ui/dist && cp packages/ui/src/globals.css packages/ui/dist/globals.css && cp packages/ui/src/editor.css packages/ui/dist/editor.css
+
+RUN cd packages/db && node scripts/combine-schemas.js
+RUN cp packages/db/dist/schema.prisma apps/framework-editor/prisma/schema.prisma
+
+ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_BETTER_AUTH_URL
+# Sentry build-time config. NEXT_PUBLIC_SENTRY_DSN inlines into the
+# client bundle. SENTRY_AUTH_TOKEN lets the Sentry CLI upload source
+# maps during withSentryConfig; absent → upload silently no-ops.
+ARG NEXT_PUBLIC_SENTRY_DSN
+ARG SENTRY_AUTH_TOKEN
+ARG NEXT_PUBLIC_GIT_SHA
+
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
+    NEXT_PUBLIC_BETTER_AUTH_URL=$NEXT_PUBLIC_BETTER_AUTH_URL \
+    NEXT_PUBLIC_SENTRY_DSN=$NEXT_PUBLIC_SENTRY_DSN \
+    SENTRY_AUTH_TOKEN=$SENTRY_AUTH_TOKEN \
+    NEXT_PUBLIC_GIT_SHA=$NEXT_PUBLIC_GIT_SHA \
+    GIT_SHA=$NEXT_PUBLIC_GIT_SHA \
+    NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production \
+    NODE_OPTIONS=--max_old_space_size=4096 SKIP_ENV_VALIDATION=true
+
+RUN cd apps/framework-editor && ../../node_modules/.bin/prisma generate && ../../node_modules/.bin/next build --webpack
+
+FROM node:22.23.4-alpine
+WORKDIR /app
+RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
+COPY --from=builder /app/node_modules ./node_modules
+# --chown so the runtime `nextjs` user owns .next and can create the
+# image-optimizer cache dir (.next/cache/images) — otherwise GET /_next/image
+# crashes with EACCES on mkdir. (Matches Dockerfile.kamal.app.)
+COPY --chown=nextjs:nodejs --from=builder /app/apps/framework-editor/.next ./apps/framework-editor/.next
+COPY --from=builder /app/apps/framework-editor/package.json ./apps/framework-editor/package.json
+COPY --from=builder /app/apps/framework-editor/next.config.mjs ./apps/framework-editor/next.config.mjs
+COPY --from=builder /app/apps/framework-editor/app ./apps/framework-editor/app
+COPY --from=builder /app/apps/framework-editor/styles ./apps/framework-editor/styles
+COPY --from=builder /app/apps/framework-editor/prisma ./apps/framework-editor/prisma
+COPY --from=builder /app/packages ./packages
+COPY --from=builder /app/package.json ./package.json
+USER nextjs
+EXPOSE 3000
+ENV PORT=3000 HOSTNAME="0.0.0.0"
+WORKDIR /app/apps/framework-editor
+CMD ["../../node_modules/.bin/next", "start", "-p", "3000"]

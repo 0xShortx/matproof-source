@@ -1,0 +1,60 @@
+service: matproof-editor-staging
+image: 0xshortx/matproof-editor-staging
+
+servers:
+  web:
+    - <SERVER_IP>
+
+proxy:
+  hosts:
+    - staging-editor.matproof.com
+  ssl: true
+  app_port: 3000
+  healthcheck:
+    path: /
+    interval: 3
+    timeout: 30
+
+registry:
+  server: ghcr.io
+  username: 0xShortx
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch:
+    - arm64
+  # Build on helio (100.70.138.20 via Tailscale), NOT the prod box — building
+  # staging on the shared revenue box starved RAM/disk and wedged deploys.
+  remote: ssh://root@100.70.138.20
+  cache:
+    type: registry
+    options: mode=max
+    image: 0xshortx/matproof-editor-staging-build-cache
+  dockerfile: Dockerfile.kamal.editor
+  context: .
+  args:
+    NEXT_PUBLIC_API_URL: https://staging-api.matproof.com
+    NEXT_PUBLIC_BETTER_AUTH_URL: https://staging-app.matproof.com
+    NEXT_PUBLIC_SENTRY_DSN: <%= ENV['NEXT_PUBLIC_SENTRY_DSN'] %>
+    NEXT_PUBLIC_SENTRY_ENVIRONMENT: staging
+    SENTRY_AUTH_TOKEN: <%= ENV['SENTRY_AUTH_TOKEN'] %>
+    NEXT_PUBLIC_GIT_SHA: <%= ENV['GITHUB_SHA'] %>
+
+env:
+  clear:
+    NODE_ENV: production
+    PORT: "3000"
+    HOSTNAME: "0.0.0.0"
+    NEXT_PUBLIC_API_URL: https://staging-api.matproof.com
+    NEXT_PUBLIC_BETTER_AUTH_URL: https://staging-app.matproof.com
+    BACKEND_API_URL: http://matproof-api-staging-web:3333
+    ALLOWED_ADMIN_DOMAINS: matproof.com,example.com
+    NEXT_PUBLIC_SENTRY_DSN: <%= ENV['NEXT_PUBLIC_SENTRY_DSN'] %>
+    SENTRY_ENVIRONMENT: staging
+    NEXT_PUBLIC_SENTRY_ENVIRONMENT: staging
+  secret:
+    - DATABASE_URL
+    - AUTH_SECRET
+
+retain_containers: 1

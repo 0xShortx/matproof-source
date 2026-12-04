@@ -1,0 +1,35 @@
+{
+  "name": "@matproof/integrations",
+  "version": "1.0.0",
+  "dependencies": {
+    "@ai-sdk/openai": "^2.0.0",
+    "@aws-sdk/client-securityhub": "^3.0.0",
+    "@aws-sdk/client-sts": "^3.0.0",
+    "@azure/identity": "^4.10.0",
+    "@slack/bolt": "^3.22.0",
+    "@slack/web-api": "^7.8.0",
+    "ai": "^5.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "node-fetch": "^2.6.7",
+    "react": "^19.0.0",
+    "sharp": "^0.35.5",
+    "stoppable": "^1.1.0",
+    "zod": "^4.0.14"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.3",
+    "@types/node-fetch": "^2.6.2",
+    "typescript": "^5.8.3"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "private": true,
+  "scripts": {
+    "clean": "rm -rf .turbo node_modules",
+    "format": "prettier --write .",
+    "lint": "prettier --check .",
+    "typecheck": "tsc --noEmit"
+  },
+  "sideEffects": false
+}

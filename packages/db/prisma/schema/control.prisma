@@ -1,0 +1,34 @@
+model Control {
+  // Metadata
+  id          String    @id @default(dbgenerated("generate_prefixed_cuid('ctl'::text)"))
+  name        String
+  description String
+  deletedAt   DateTime?
+
+  // Review dates
+  lastReviewDate DateTime?
+  nextReviewDate DateTime?
+
+  // Sync-driven archive (set by FrameworkSyncOperation when the control
+  // template is removed from the framework's latest version and no other
+  // framework instance in the org still references it). Distinct from user
+  // archive (no user archive exists on Control today).
+  archivedAt DateTime?
+
+  // Relationships
+  organization         Organization                    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId       String
+  requirementsMapped   RequirementMap[]
+  tasks                Task[]
+  policies             Policy[]
+  vendors              Vendor[]
+  auditPlanScopes      AuditPlanScope[]
+  controlTemplateId    String?
+  controlTemplate      FrameworkEditorControlTemplate? @relation(fields: [controlTemplateId], references: [id])
+  controlDocumentTypes ControlDocumentType[]
+  evidenceLinks        EvidenceLink[]
+  controlTests         ControlTest[]
+
+  @@index([organizationId])
+  @@index([organizationId, archivedAt])
+}

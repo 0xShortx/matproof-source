@@ -1,0 +1,47 @@
+/// A Sealed Evidence Bundle we handed out.
+///
+/// The row exists so a third party can confirm that Matproof really issued a
+/// bundle, and so we can revoke one that turned out to be wrong. We store the
+/// digest and the counts, never the files: a verifier only ever sends us the
+/// digest, so the evidence itself never has to leave the customer.
+///
+/// Spec: https://matproof.com/spec/sealed-evidence-bundle
+model EvidenceBundle {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('eb'::text)"))
+
+  /// "sha256:<hex>" over the canonical file list. The public identifier of the
+  /// bundle and the value covered by the signature.
+  bundleDigest String @unique
+
+  formatVersion Int    @default(1)
+  /// "organization" or "task".
+  scopeKind     String
+  /// Set when scopeKind is "task". Not a relation: the bundle must stay
+  /// verifiable after the task is deleted.
+  taskId        String?
+
+  fileCount  Int
+  totalBytes BigInt
+  /// Counts of automated checks that returned no usable result. Held runs are
+  /// excluded from the evidence, so an auditor needs to see that they existed.
+  heldRuns   Int    @default(0)
+
+  /// Base64 Ed25519 signature over bundleDigest. Null when signing was not
+  /// configured at export time.
+  signature String?
+  keyId     String?
+
+  /// Set when we withdraw a bundle, for example after an integrity problem.
+  revokedAt     DateTime?
+  revokedReason String?
+
+  createdAt DateTime @default(now())
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  /// Member who ran the export. Null for system exports.
+  createdById    String?
+
+  @@index([organizationId, createdAt])
+  @@index([organizationId, taskId])
+}

@@ -1,0 +1,118 @@
+{
+  "slug": "tailscale",
+  "name": "Tailscale",
+  "description": "Proves that devices on the private network hold expiring keys and run current client software.",
+  "category": "Infrastructure",
+  "logoUrl": "https://img.logo.dev/tailscale.com",
+  "docsUrl": "https://tailscale.com/api",
+  "baseUrl": "https://api.tailscale.com/api/v2",
+  "authConfig": {
+    "type": "api_key",
+    "config": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer ",
+      "setupInstructions": "1. Open the Tailscale admin console, then Settings, then Keys.\n2. Generate an API access token with read access.\n3. Copy the token. Tailscale shows it once."
+    }
+  },
+  "capabilities": ["checks"],
+  "isActive": false,
+  "checks": [
+    {
+      "checkSlug": "device_key_expiry_enabled",
+      "name": "Device keys expire",
+      "description": "A device with key expiry disabled keeps network access forever, including after the laptop is lost or the person leaves.",
+      "defaultSeverity": "high",
+      "taskMapping": "frk_tt_68e80544d9734e0402cfa807",
+      "variables": [
+        {
+          "id": "tailnet",
+          "label": "Tailnet name",
+          "type": "text",
+          "required": true,
+          "helpText": "Shown at the top of the admin console, for example example.com or user.github."
+        }
+      ],
+      "definition": {
+        "steps": [
+          {
+            "type": "fetch",
+            "path": "/tailnet/{{variables.tailnet}}/devices",
+            "as": "devices",
+            "dataPath": "devices"
+          },
+          {
+            "type": "forEach",
+            "collection": "devices",
+            "itemAs": "device",
+            "resourceType": "device",
+            "resourceIdPath": "device.id",
+            "conditions": [{ "field": "device.keyExpiryDisabled", "operator": "falsy" }],
+            "onPass": {
+              "title": "{{device.name}} holds an expiring key",
+              "description": "The device must re-authenticate when its key expires.",
+              "resourceType": "device",
+              "resourceId": "{{device.id}}"
+            },
+            "onFail": {
+              "title": "{{device.name}} never loses access",
+              "description": "Key expiry is disabled, so this device keeps network access indefinitely, including after it is lost or its owner leaves.",
+              "resourceType": "device",
+              "resourceId": "{{device.id}}",
+              "severity": "high",
+              "remediation": "Open the admin console, then Machines, select the device, and turn key expiry back on."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "checkSlug": "device_updates_applied",
+      "name": "Devices run a current client",
+      "description": "An outdated Tailscale client can carry a known vulnerability on a machine that sits inside the private network.",
+      "defaultSeverity": "medium",
+      "taskMapping": "frk_tt_6840796f77d8a0dff53f947a",
+      "variables": [
+        {
+          "id": "tailnet",
+          "label": "Tailnet name",
+          "type": "text",
+          "required": true,
+          "helpText": "Shown at the top of the admin console, for example example.com or user.github."
+        }
+      ],
+      "definition": {
+        "steps": [
+          {
+            "type": "fetch",
+            "path": "/tailnet/{{variables.tailnet}}/devices",
+            "as": "devices",
+            "dataPath": "devices"
+          },
+          {
+            "type": "forEach",
+            "collection": "devices",
+            "itemAs": "device",
+            "resourceType": "device",
+            "resourceIdPath": "device.id",
+            "conditions": [{ "field": "device.updateAvailable", "operator": "falsy" }],
+            "onPass": {
+              "title": "{{device.name}} runs a current client",
+              "description": "No Tailscale client update is pending for this device.",
+              "resourceType": "device",
+              "resourceId": "{{device.id}}"
+            },
+            "onFail": {
+              "title": "{{device.name}} has a pending client update",
+              "description": "A newer Tailscale client is available. Outdated clients can carry known vulnerabilities on a machine inside the private network.",
+              "resourceType": "device",
+              "resourceId": "{{device.id}}",
+              "severity": "medium",
+              "remediation": "Update the Tailscale client on the device, or turn on auto-update for the tailnet."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

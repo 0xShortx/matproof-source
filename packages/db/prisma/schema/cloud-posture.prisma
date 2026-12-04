@@ -1,0 +1,107 @@
+// Cloud Security Posture (Prowler) — Phase 1.
+//
+// A customer connects a cloud account (Phase 1: AWS, scoped read-only access
+// keys encrypted via CredentialVaultService). A scan is dispatched to the
+// external Prowler engine host (matproof-cloud-scanner), which posts back
+// normalized, framework-mapped findings. CRITICAL/HIGH/MEDIUM findings then
+// flow into the compliance register as Finding(scope=security) +
+// CorrectiveAction — the same loop as Sentinel pentests (PR #218).
+//
+// Kept separate from the SDK-based cloud-security module (/cloud-tests), which
+// reads cloud-native security services rather than running Prowler's own checks.
+
+model CloudAccount {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('cac'::text)"))
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  provider String // 'aws' (Phase 1)
+  accountId String // cloud account/subscription/project id
+  name      String? // user label, e.g. "production"
+  regions   String[] @default([])
+
+  // AES-256-GCM payload produced by CredentialVaultService.encrypt(). The
+  // engine receives decrypted creds only transiently and never persists them.
+  encryptedCredentials Json
+
+  status    String   @default("active") // active | disabled
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  scans CloudPostureScan[]
+
+  @@unique([organizationId, provider, accountId])
+  @@index([organizationId])
+}
+
+model CloudPostureScan {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('cps'::text)"))
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  cloudAccountId String
+  cloudAccount   CloudAccount @relation(fields: [cloudAccountId], references: [id], onDelete: Cascade)
+
+  // Engine-side scan id. Null only in the brief window before the engine
+  // accepts the request.
+  providerScanId String? @unique
+
+  status      String    @default("pending") // pending | running | success | failed
+  startedAt   DateTime?
+  completedAt DateTime?
+  errorMessage String?
+
+  // sha256 of the webhook token issued by the engine at create time; the
+  // engine echoes the plaintext token on callback and we compare hashes.
+  webhookTokenHash String?
+
+  // Result summary (denormalized for list views).
+  criticalCount Int @default(0)
+  highCount     Int @default(0)
+  mediumCount   Int @default(0)
+  lowCount      Int @default(0)
+  passedCount   Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  findings        CloudPostureFinding[]
+  // Compliance-register findings auto-raised from this scan (scope=security).
+  registerFindings Finding[]
+
+  @@index([organizationId])
+  @@index([cloudAccountId])
+  @@index([status])
+}
+
+model CloudPostureFinding {
+  id             String           @id @default(dbgenerated("generate_prefixed_cuid('cpf'::text)"))
+  scanId         String
+  scan           CloudPostureScan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Stable per (check, resource) within a scan — idempotency for retries.
+  externalId  String
+  checkId     String
+  title       String
+  description String?
+  severity    String // critical | high | medium | low | informational
+  resourceType String
+  resourceId   String
+  region       String?
+  remediation  String?
+  // [{ name, control }] mappings extracted from Prowler's compliance output —
+  // the input to cloud-posture control mapping.
+  frameworks Json?
+  // Raw OCSF item, preserved for the detail view / audit.
+  evidence Json?
+
+  status    String   @default("open") // open | acknowledged | resolved | false_positive
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([scanId, externalId])
+  @@index([organizationId])
+  @@index([scanId])
+  @@index([severity])
+}

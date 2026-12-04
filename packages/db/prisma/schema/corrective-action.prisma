@@ -1,0 +1,73 @@
+enum CorrectiveActionStatus {
+  draft
+  open
+  in_progress
+  pending_verification
+  verified
+  closed
+}
+
+enum CorrectiveActionPriority {
+  urgent
+  high
+  medium
+  low
+}
+
+enum CAPEvidenceLinkEntityType {
+  task
+  attachment
+  automation_run
+  integration_check
+}
+
+model CorrectiveAction {
+  id               String                   @id @default(dbgenerated("generate_prefixed_cuid('cap'::text)"))
+  title            String
+  description      String?
+  status           CorrectiveActionStatus   @default(draft)
+  priority         CorrectiveActionPriority @default(medium)
+  rootCause        String?
+  plannedAction    String
+  dueDate          DateTime?
+  completedAt      DateTime?
+  verifiedAt       DateTime?
+  verificationNote String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  findingId      String
+  finding        Finding      @relation(fields: [findingId], references: [id], onDelete: Cascade)
+  assigneeId     String?
+  assignee       Member?      @relation("CAPAssignee", fields: [assigneeId], references: [id])
+  createdById    String
+  createdBy      Member       @relation("CAPCreatedBy", fields: [createdById], references: [id])
+  verifiedById   String?
+  verifiedBy     Member?      @relation("CAPVerifiedBy", fields: [verifiedById], references: [id])
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Evidence links
+  evidenceLinks CAPEvidenceLink[]
+
+  @@index([findingId])
+  @@index([organizationId, status])
+}
+
+model CAPEvidenceLink {
+  id         String                    @id @default(dbgenerated("generate_prefixed_cuid('cel'::text)"))
+  entityType CAPEvidenceLinkEntityType
+  entityId   String
+  note       String?
+
+  createdAt DateTime @default(now())
+
+  // Relationships
+  correctiveActionId String
+  correctiveAction   CorrectiveAction @relation(fields: [correctiveActionId], references: [id], onDelete: Cascade)
+
+  @@unique([correctiveActionId, entityType, entityId])
+  @@index([correctiveActionId])
+}

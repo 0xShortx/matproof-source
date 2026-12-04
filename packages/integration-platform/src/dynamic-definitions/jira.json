@@ -1,0 +1,119 @@
+{
+  "slug": "jira-dsl",
+  "name": "Jira",
+  "description": "Declarative port of the hand-written Jira manifest. Reports projects with no issue security levels configured.",
+  "category": "Development",
+  "logoUrl": "https://img.logo.dev/atlassian.com",
+  "docsUrl": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/",
+  "baseUrl": "https://api.atlassian.com",
+  "authConfig": {
+    "type": "basic",
+    "config": {
+      "usernameField": "email",
+      "passwordField": "apiToken",
+      "setupInstructions": "1. Create an API token at https://id.atlassian.com/manage-profile/security/api-tokens.\n2. Enter the account email and the token.\n3. Enter the instance URL, for example https://your-domain.atlassian.net."
+    }
+  },
+  "capabilities": ["checks"],
+  "isActive": false,
+  "checks": [
+    {
+      "checkSlug": "project_permissions",
+      "name": "Project Permission Review",
+      "description": "Check Jira project permission schemes for overly permissive access configurations",
+      "defaultSeverity": "medium",
+      "taskMapping": "frk_tt_68e80544d9734e0402cfa807",
+      "definition": {
+        "steps": [
+          {
+            "type": "fetch",
+            "path": "{{credentials.instanceUrl}}/rest/api/3/project/search",
+            "as": "projects",
+            "params": { "maxResults": "100" },
+            "dataPath": "values"
+          },
+          {
+            "type": "branch",
+            "condition": { "field": "projects.0", "operator": "notExists" },
+            "then": [
+              {
+                "type": "emit",
+                "result": "pass",
+                "template": {
+                  "title": "No projects found",
+                  "description": "No projects were found in Jira to check permissions.",
+                  "resourceType": "organization",
+                  "resourceId": "jira"
+                }
+              }
+            ]
+          },
+          {
+            "type": "forEach",
+            "collection": "projects",
+            "itemAs": "project",
+            "resourceType": "project",
+            "resourceIdPath": "project.key",
+            "filter": { "field": "project.isPrivate", "operator": "falsy" },
+            "steps": [
+              {
+                "type": "fetch",
+                "path": "{{credentials.instanceUrl}}/rest/api/3/project/{{project.key}}/securitylevel",
+                "as": "levels",
+                "dataPath": "levels",
+                "onError": "empty"
+              }
+            ],
+            "conditions": [{ "field": "levels.0", "operator": "exists" }],
+            "onPass": {
+              "title": "Security levels configured for {{project.name}}",
+              "description": "Project \"{{project.name}}\" ({{project.key}}) has issue security levels configured, providing granular access control.",
+              "resourceType": "project",
+              "resourceId": "{{project.key}}"
+            },
+            "onFail": {
+              "title": "No security levels on {{project.name}}",
+              "description": "Project \"{{project.name}}\" ({{project.key}}) has no issue security levels configured. Without security levels, all project members can see all issues, which may violate least-privilege access requirements under DORA.",
+              "resourceType": "project",
+              "resourceId": "{{project.key}}",
+              "severity": "medium",
+              "remediation": "1. Go to Jira > Project Settings > {{project.name}} > Issue security\n2. Configure a security scheme with appropriate levels\n3. Assign security levels to sensitive issues\n4. Review the project permission scheme to ensure least-privilege access"
+            }
+          },
+          {
+            "type": "forEach",
+            "collection": "projects",
+            "itemAs": "project",
+            "resourceType": "project",
+            "resourceIdPath": "project.key",
+            "filter": { "field": "project.isPrivate", "operator": "truthy" },
+            "steps": [
+              {
+                "type": "fetch",
+                "path": "{{credentials.instanceUrl}}/rest/api/3/project/{{project.key}}/securitylevel",
+                "as": "levels",
+                "dataPath": "levels",
+                "onError": "empty"
+              }
+            ],
+            "conditions": [{ "field": "levels.0", "operator": "exists" }],
+            "onPass": {
+              "title": "Security levels configured for {{project.name}}",
+              "description": "Project \"{{project.name}}\" ({{project.key}}) has issue security levels configured, providing granular access control.",
+              "resourceType": "project",
+              "resourceId": "{{project.key}}"
+            },
+            "onFail": {
+              "title": "No security levels on {{project.name}}",
+              "description": "Project \"{{project.name}}\" ({{project.key}}) has no issue security levels configured. Without security levels, all project members can see all issues, which may violate least-privilege access requirements under DORA.",
+              "resourceType": "project",
+              "resourceId": "{{project.key}}",
+              "severity": "low",
+              "remediation": "1. Go to Jira > Project Settings > {{project.name}} > Issue security\n2. Configure a security scheme with appropriate levels\n3. Assign security levels to sensitive issues\n4. Review the project permission scheme to ensure least-privilege access"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

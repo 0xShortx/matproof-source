@@ -1,0 +1,82 @@
+enum AuditReportType {
+  soc2_type1
+  soc2_type2
+  iso27001
+  iso42001
+  iso9001
+  dora
+  nis2
+  gdpr
+  hipaa
+  pci_dss
+  bafin_marisk
+  nen_7510
+  custom
+}
+
+enum AuditReportStatus {
+  draft
+  in_review
+  approved
+  published
+  archived
+}
+
+model AuditReport {
+  id                 String            @id @default(dbgenerated("generate_prefixed_cuid('arp'::text)"))
+  title              String
+  type               AuditReportType   @default(custom)
+  status             AuditReportStatus @default(draft)
+  version            Int               @default(1)
+  executiveSummary   String?
+  scope              String?
+  methodology        String?
+  systemDescription  String?
+  controlEnvironment String?
+  findingsSummary    String?
+  recommendations    String?
+  conclusion         String?
+  appendices         Json?
+  auditPeriodStart   DateTime?
+  auditPeriodEnd     DateTime?
+  reportDate         DateTime?
+  pdfUrl             String?
+  generatedAt        DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  auditPlanId    String?
+  auditPlan      AuditPlan?   @relation(fields: [auditPlanId], references: [id])
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  preparedById   String
+  preparedBy     Member       @relation("ReportPreparedBy", fields: [preparedById], references: [id])
+  approvedById   String?
+  approvedBy     Member?      @relation("ReportApprovedBy", fields: [approvedById], references: [id])
+
+  // Report findings
+  reportFindings ReportFinding[]
+
+  @@index([organizationId])
+  @@index([organizationId, status])
+}
+
+model ReportFinding {
+  id              String  @id @default(dbgenerated("generate_prefixed_cuid('rpf'::text)"))
+  includeInReport Boolean @default(true)
+  reportNote      String?
+  order           Int     @default(0)
+
+  createdAt DateTime @default(now())
+
+  // Relationships
+  auditReportId String
+  auditReport   AuditReport @relation(fields: [auditReportId], references: [id], onDelete: Cascade)
+  findingId     String
+  finding       Finding     @relation(fields: [findingId], references: [id], onDelete: Cascade)
+
+  @@unique([auditReportId, findingId])
+  @@index([auditReportId])
+}

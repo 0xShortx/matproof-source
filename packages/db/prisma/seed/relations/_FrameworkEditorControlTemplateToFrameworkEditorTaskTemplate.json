@@ -1,0 +1,1910 @@
+[
+  {
+    "A": "frk_ct_683f42c71eea99f22f9df060",
+    "B": "frk_tt_68406903839203801ac8041a"
+  },
+  {
+    "A": "frk_ct_683f43a65de3b6044e63220f",
+    "B": "frk_tt_68406951bd282273ebe286cc"
+  },
+  {
+    "A": "frk_ct_683f46f3f181af3f93773c1d",
+    "B": "frk_tt_68406af04a4acb93083413b9"
+  },
+  {
+    "A": "frk_ct_683f4a410cf5bf6d40bf3583",
+    "B": "frk_tt_68406ca292d9fffb264991b9"
+  },
+  {
+    "A": "frk_ct_683f4b7614d209f8b6ffd477",
+    "B": "frk_tt_68406d2e86acc048d1774ea6"
+  },
+  {
+    "A": "frk_ct_683f4c30e2d3f1117fa58e13",
+    "B": "frk_tt_68406d64f09f13271c14dd01"
+  },
+  {
+    "A": "frk_ct_683f4dd564057a97ae323c9f",
+    "B": "frk_tt_68406e7abae2a9b16c2cc197"
+  },
+  {
+    "A": "frk_ct_684071e280c4e0f777b957f7",
+    "B": "frk_tt_6840791cac0a7b780dbaf932"
+  },
+  {
+    "A": "frk_ct_684070f0b4f6c2036306e23c",
+    "B": "frk_tt_6849aad98c50d734dd904d98"
+  },
+  {
+    "A": "frk_ct_6849c343d7fbe4e71446ce78",
+    "B": "frk_tt_686b51339d7e9f8ef2081a70"
+  },
+  {
+    "A": "frk_ct_683f4457b14856e700c8c25b",
+    "B": "frk_tt_684069a3a0dd8322b2ac3f03"
+  },
+  {
+    "A": "frk_ct_683f45c5058c486f3fa5b7bc",
+    "B": "frk_tt_68406a514e90bb6e32e0b107"
+  },
+  {
+    "A": "frk_ct_683f47cc2faa426603d6bee8",
+    "B": "frk_tt_68406b4f40c87c12ae0479ce"
+  },
+  {
+    "A": "frk_ct_683f4ae4acbd63d0e558a6f5",
+    "B": "frk_tt_68406cd9dde2d8cd4c463fe0"
+  },
+  {
+    "A": "frk_ct_683f4d7360a876b972aba39a",
+    "B": "frk_tt_68406e353df3bc002994acef"
+  },
+  {
+    "A": "frk_ct_683f50aae46f5e4e096e6bb3",
+    "B": "frk_tt_68406eedf0f0ddd220ea19c2"
+  },
+  {
+    "A": "frk_ct_68406fc94e08f884cc085ded",
+    "B": "frk_tt_68406f411fe27e47a0d6d5f3"
+  },
+  {
+    "A": "frk_ct_684072e06f4a49ee669076cc",
+    "B": "frk_tt_6840796f77d8a0dff53f947a"
+  },
+  {
+    "A": "frk_ct_68407429371f33886d8ab80d",
+    "B": "frk_tt_68407ae5274a64092c305104"
+  },
+  {
+    "A": "frk_ct_6849ba93636ff0155eb89158",
+    "B": "frk_tt_6849c1a1038c3f18cfff47bf"
+  },
+  {
+    "A": "frk_ct_68b59e50eeb9f92ce425327c",
+    "B": "frk_tt_68b59e7a29bec89c57014868"
+  },
+  {
+    "A": "frk_ct_68b59a16b172e5c360e57536",
+    "B": "frk_tt_68b5ce9b5393ae083c3beadf"
+  },
+  {
+    "A": "frk_ct_68b59a16b172e5c360e57536",
+    "B": "frk_tt_68b5ce9d508cacf8e4517b56"
+  },
+  {
+    "A": "frk_ct_68b59a16b172e5c360e57536",
+    "B": "frk_tt_68b5ce9c6c1bdb171870f623"
+  },
+  {
+    "A": "frk_ct_68b59a16b172e5c360e57536",
+    "B": "frk_tt_68406b4f40c87c12ae0479ce"
+  },
+  {
+    "A": "frk_ct_68b59a16b172e5c360e57536",
+    "B": "frk_tt_6840791cac0a7b780dbaf932"
+  },
+  {
+    "A": "frk_ct_68b59a16b172e5c360e57536",
+    "B": "frk_tt_6849aad98c50d734dd904d98"
+  },
+  {
+    "A": "frk_ct_68b59a16b172e5c360e57536",
+    "B": "frk_tt_68406e353df3bc002994acef"
+  },
+  {
+    "A": "frk_ct_68b59a16b172e5c360e57536",
+    "B": "frk_tt_68406af04a4acb93083413b9"
+  },
+  {
+    "A": "frk_ct_68b59a16b172e5c360e57536",
+    "B": "frk_tt_68406d2e86acc048d1774ea6"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68406903839203801ac8041a"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68406951bd282273ebe286cc"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_684069a3a0dd8322b2ac3f03"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68406af04a4acb93083413b9"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68406b4f40c87c12ae0479ce"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68406ca292d9fffb264991b9"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68406d64f09f13271c14dd01"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68406e353df3bc002994acef"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68406e7abae2a9b16c2cc197"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68406eedf0f0ddd220ea19c2"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68406f411fe27e47a0d6d5f3"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_6840796f77d8a0dff53f947a"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68407ae5274a64092c305104"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_6849aad98c50d734dd904d98"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_6849c1a1038c3f18cfff47bf"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_686b51339d7e9f8ef2081a70"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68c3248edf65e750909dfd07"
+  },
+  {
+    "A": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "B": "frk_tt_68c332c3bc6d696bb61e7351"
+  },
+  {
+    "A": "frk_ct_683f41e775f4ca03d8f6bae2",
+    "B": "frk_tt_68c8309516fdbc514404988d"
+  },
+  {
+    "A": "frk_ct_683f4036b541126388e2989a",
+    "B": "frk_tt_68c8309516fdbc514404988d"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc25658bacb2ccff56adf9"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68406a514e90bb6e32e0b107"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_6840791cac0a7b780dbaf932"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc27431d1266e3c77d7c0f"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc2ce9cb0d2a4774975ace"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc2f30b51920e5515465e6"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc2fa423533e602e4dee25"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc301a8fd914534ab95b11"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc30fbbeabb8a4c2f56082"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc327ff5d3130a1b42420b"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc395b90e179fe3209b795"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc39efd7916e240451cae5"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc3f427e309607f1ad5ba4"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc3ffab3fb703917f51e19"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc4190caf0b458effcee6e"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc41ad7cbd2839c0bc7104"
+  },
+  {
+    "A": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "B": "frk_tt_68cc459ed57b70a4cb631e72"
+  },
+  {
+    "A": "frk_ct_68b59e50eeb9f92ce425327c",
+    "B": "frk_tt_68d28f68f117d45c0adcba33"
+  },
+  {
+    "A": "frk_ct_68e1364141d03b5e6d70e728",
+    "B": "frk_tt_68b5ce9c6c1bdb171870f623"
+  },
+  {
+    "A": "frk_ct_68e1364141d03b5e6d70e728",
+    "B": "frk_tt_68e1d5667f2b14a9b0c2daf8"
+  },
+  {
+    "A": "frk_ct_68e1364141d03b5e6d70e728",
+    "B": "frk_tt_68e1d619944625cc1876540c"
+  },
+  {
+    "A": "frk_ct_68e1364141d03b5e6d70e728",
+    "B": "frk_tt_68b59e7a29bec89c57014868"
+  },
+  {
+    "A": "frk_ct_68e1364141d03b5e6d70e728",
+    "B": "frk_tt_68d28f68f117d45c0adcba33"
+  },
+  {
+    "A": "frk_ct_68e1364141d03b5e6d70e728",
+    "B": "frk_tt_68406903839203801ac8041a"
+  },
+  {
+    "A": "frk_ct_68e1364141d03b5e6d70e728",
+    "B": "frk_tt_6840796f77d8a0dff53f947a"
+  },
+  {
+    "A": "frk_ct_68e1364141d03b5e6d70e728",
+    "B": "frk_tt_6849c1a1038c3f18cfff47bf"
+  },
+  {
+    "A": "frk_ct_68e1364141d03b5e6d70e728",
+    "B": "frk_tt_68406b4f40c87c12ae0479ce"
+  },
+  {
+    "A": "frk_ct_68b59e50eeb9f92ce425327c",
+    "B": "frk_tt_68e52b26bf0e656af9e4e9c3"
+  },
+  {
+    "A": "frk_ct_68b59e50eeb9f92ce425327c",
+    "B": "frk_tt_68e52b2618cb9d9722c6edfd"
+  },
+  {
+    "A": "frk_ct_68b59e50eeb9f92ce425327c",
+    "B": "frk_tt_68e52b269db179c434734766"
+  },
+  {
+    "A": "frk_ct_68b59e50eeb9f92ce425327c",
+    "B": "frk_tt_68e52b26b166e2c0a0d11956"
+  },
+  {
+    "A": "frk_ct_68b59e50eeb9f92ce425327c",
+    "B": "frk_tt_68e52b274a7c38c62db08e80"
+  },
+  {
+    "A": "frk_ct_68b59e50eeb9f92ce425327c",
+    "B": "frk_tt_68e52b27c4bdbf1b24051b8b"
+  },
+  {
+    "A": "frk_ct_68b59e50eeb9f92ce425327c",
+    "B": "frk_tt_68e52a484cad0014de7a628f"
+  },
+  {
+    "A": "frk_ct_683f4a410cf5bf6d40bf3583",
+    "B": "frk_tt_68e805457c2dcc784e72e3cc"
+  },
+  {
+    "A": "frk_ct_683f4a410cf5bf6d40bf3583",
+    "B": "frk_tt_68e80544d9734e0402cfa807"
+  },
+  {
+    "A": "frk_ct_68e8079750107bcc63fc79d9",
+    "B": "frk_tt_68e52b26bf0e656af9e4e9c3"
+  },
+  {
+    "A": "frk_ct_68e80a11f225cb2253e31fa0",
+    "B": "frk_tt_68e52b274a7c38c62db08e80"
+  },
+  {
+    "A": "frk_ct_68e80a11f225cb2253e31fa0",
+    "B": "frk_tt_68e52b27c4bdbf1b24051b8b"
+  },
+  {
+    "A": "frk_ct_683f47cc2faa426603d6bee8",
+    "B": "frk_tt_68e52b269db179c434734766"
+  },
+  {
+    "A": "frk_ct_683f47cc2faa426603d6bee8",
+    "B": "frk_tt_68e80545a8b432bc59eb8037"
+  },
+  {
+    "A": "frk_ct_683f484fc7b5506ab97c26af",
+    "B": "frk_tt_69033a6bfeb4759be36257bc"
+  },
+  {
+    "A": "frk_ct_68407122565b1968676d93db",
+    "B": "frk_tt_6901e040a21d5e8fdc9736e8"
+  },
+  {
+    "A": "frk_ct_68407122565b1968676d93db",
+    "B": "frk_tt_6901e0aa49fb834934748c93"
+  },
+  {
+    "A": "frk_ct_68407122565b1968676d93db",
+    "B": "frk_tt_6901e041bb02b41fa3b7dca9"
+  },
+  {
+    "A": "frk_ct_68407122565b1968676d93db",
+    "B": "frk_tt_6901e0aa6d3f2bbab1ea5b84"
+  },
+  {
+    "A": "frk_ct_683f42c71eea99f22f9df060",
+    "B": "frk_tt_69033a6bfeb4759be36257bc"
+  },
+  {
+    "A": "frk_ct_684070f0b4f6c2036306e23c",
+    "B": "frk_tt_68fa2a852e70f757188f0c39"
+  },
+  {
+    "A": "frk_ct_691e53f4024ab9cc096bbc70",
+    "B": "frk_tt_691e56cc5a52ee1256d5e1d6"
+  },
+  {
+    "A": "frk_ct_691e53f4024ab9cc096bbc70",
+    "B": "frk_tt_691e56cccca43b5df5080439"
+  },
+  {
+    "A": "frk_ct_691e53f4024ab9cc096bbc70",
+    "B": "frk_tt_691e56cc1b3bb6027f665f8b"
+  },
+  {
+    "A": "frk_ct_691e53f4024ab9cc096bbc70",
+    "B": "frk_tt_691e56cdc42cb42e48d01ec0"
+  },
+  {
+    "A": "frk_ct_691e53f4024ab9cc096bbc70",
+    "B": "frk_tt_691e56cd6fdc3abecbf7e34c"
+  },
+  {
+    "A": "frk_ct_691e53f4024ab9cc096bbc70",
+    "B": "frk_tt_691e6d9c3d9e14f014b75a7b"
+  },
+  {
+    "A": "frk_ct_691e53f4024ab9cc096bbc70",
+    "B": "frk_tt_691e6d9df70eabe2354b444d"
+  },
+  {
+    "A": "frk_ct_691e53f4024ab9cc096bbc70",
+    "B": "frk_tt_691e6d9cd5bf039fdc6d364f"
+  },
+  {
+    "A": "frk_ct_691e53f4024ab9cc096bbc70",
+    "B": "frk_tt_691e6d9cb5e878db20e8919e"
+  },
+  {
+    "A": "frk_ct_691e53f4024ab9cc096bbc70",
+    "B": "frk_tt_691e6d9cb17ea23bfc68c57b"
+  },
+  {
+    "A": "frk_ct_dora_gov_01",
+    "B": "frk_tt_dora_board_01"
+  },
+  {
+    "A": "frk_ct_dora_gov_01",
+    "B": "frk_tt_dora_board_rpt_01"
+  },
+  {
+    "A": "frk_ct_dora_gov_01",
+    "B": "frk_tt_dora_board_review_01"
+  },
+  {
+    "A": "frk_ct_dora_gov_training_01",
+    "B": "frk_tt_dora_board_01"
+  },
+  {
+    "A": "frk_ct_dora_rmf_01",
+    "B": "frk_tt_dora_rmf_01"
+  },
+  {
+    "A": "frk_ct_dora_rmf_01",
+    "B": "frk_tt_dora_gap_01"
+  },
+  {
+    "A": "frk_ct_dora_rmf_01",
+    "B": "frk_tt_dora_policy_review_01"
+  },
+  {
+    "A": "frk_ct_dora_risk_01",
+    "B": "frk_tt_dora_risk_01"
+  },
+  {
+    "A": "frk_ct_dora_asset_01",
+    "B": "frk_tt_dora_asset_inventory_01"
+  },
+  {
+    "A": "frk_ct_dora_access_01",
+    "B": "frk_tt_dora_access_review_01"
+  },
+  {
+    "A": "frk_ct_dora_access_01",
+    "B": "frk_tt_dora_mfa_01"
+  },
+  {
+    "A": "frk_ct_dora_crypto_01",
+    "B": "frk_tt_dora_crypto_review_01"
+  },
+  {
+    "A": "frk_ct_dora_net_01",
+    "B": "frk_tt_dora_network_review_01"
+  },
+  {
+    "A": "frk_ct_dora_physical_01",
+    "B": "frk_tt_dora_physical_review_01"
+  },
+  {
+    "A": "frk_ct_dora_change_01",
+    "B": "frk_tt_dora_change_review_01"
+  },
+  {
+    "A": "frk_ct_dora_detect_01",
+    "B": "frk_tt_dora_logging_01"
+  },
+  {
+    "A": "frk_ct_dora_bcp_01",
+    "B": "frk_tt_dora_bia_01"
+  },
+  {
+    "A": "frk_ct_dora_bcp_01",
+    "B": "frk_tt_dora_bcp_test_01"
+  },
+  {
+    "A": "frk_ct_dora_dr_01",
+    "B": "frk_tt_dora_dr_test_01"
+  },
+  {
+    "A": "frk_ct_dora_backup_01",
+    "B": "frk_tt_dora_backup_test_01"
+  },
+  {
+    "A": "frk_ct_dora_ir_01",
+    "B": "frk_tt_dora_incident_proc_01"
+  },
+  {
+    "A": "frk_ct_dora_ir_01",
+    "B": "frk_tt_dora_incident_drill_01"
+  },
+  {
+    "A": "frk_ct_dora_class_01",
+    "B": "frk_tt_dora_incident_class_01"
+  },
+  {
+    "A": "frk_ct_dora_rpt_01",
+    "B": "frk_tt_dora_incident_drill_01"
+  },
+  {
+    "A": "frk_ct_dora_4hr_01",
+    "B": "frk_tt_dora_incident_drill_01"
+  },
+  {
+    "A": "frk_ct_dora_learning_01",
+    "B": "frk_tt_dora_post_incident_01"
+  },
+  {
+    "A": "frk_ct_dora_train_01",
+    "B": "frk_tt_dora_training_01"
+  },
+  {
+    "A": "frk_ct_dora_vuln_test_01",
+    "B": "frk_tt_dora_vuln_assess_01"
+  },
+  {
+    "A": "frk_ct_dora_vuln_01",
+    "B": "frk_tt_dora_vuln_scan_01"
+  },
+  {
+    "A": "frk_ct_dora_vuln_01",
+    "B": "frk_tt_dora_patch_01"
+  },
+  {
+    "A": "frk_ct_dora_pentest_01",
+    "B": "frk_tt_dora_pentest_01"
+  },
+  {
+    "A": "frk_ct_dora_test_01",
+    "B": "frk_tt_dora_tabletop_01"
+  },
+  {
+    "A": "frk_ct_dora_tlpt_01",
+    "B": "frk_tt_dora_tlpt_planning_01"
+  },
+  {
+    "A": "frk_ct_dora_tprm_01",
+    "B": "frk_tt_dora_register_update_01"
+  },
+  {
+    "A": "frk_ct_dora_register_01",
+    "B": "frk_tt_dora_vendor_reg_01"
+  },
+  {
+    "A": "frk_ct_dora_register_01",
+    "B": "frk_tt_dora_register_update_01"
+  },
+  {
+    "A": "frk_ct_dora_dd_01",
+    "B": "frk_tt_dora_vendor_dd_01"
+  },
+  {
+    "A": "frk_ct_dora_mon_01",
+    "B": "frk_tt_dora_vendor_review_01"
+  },
+  {
+    "A": "frk_ct_dora_mon_01",
+    "B": "frk_tt_dora_provider_soc_01"
+  },
+  {
+    "A": "frk_ct_dora_contract_01",
+    "B": "frk_tt_dora_contract_review_01"
+  },
+  {
+    "A": "frk_ct_dora_exit_01",
+    "B": "frk_tt_dora_exit_review_01"
+  },
+  {
+    "A": "frk_ct_dora_sub_01",
+    "B": "frk_tt_dora_subcontract_review_01"
+  },
+  {
+    "A": "frk_ct_dora_conc_01",
+    "B": "frk_tt_dora_conc_risk_01"
+  },
+  {
+    "A": "frk_ct_dora_cif_01",
+    "B": "frk_tt_dora_cif_01"
+  },
+  {
+    "A": "frk_ct_dora_auth_01",
+    "B": "frk_tt_dora_mfa_01"
+  },
+  {
+    "A": "frk_ct_dora_log_01",
+    "B": "frk_tt_dora_logging_01"
+  },
+  {
+    "A": "frk_ct_dora_legacy_01",
+    "B": "frk_tt_dora_legacy_assess_01"
+  },
+  {
+    "A": "frk_ct_dora_audit_01",
+    "B": "frk_tt_dora_audit_internal_01"
+  },
+  {
+    "A": "frk_ct_dora_strategy_01",
+    "B": "frk_tt_dora_strategy_review_01"
+  },
+  {
+    "A": "frk_ct_dora_prop_01",
+    "B": "frk_tt_dora_gap_01"
+  },
+  {
+    "A": "frk_ct_marisk_gov_01",
+    "B": "frk_tt_marisk_staffing_01"
+  },
+  {
+    "A": "frk_ct_marisk_gov_02",
+    "B": "frk_tt_marisk_risk_strat_01"
+  },
+  {
+    "A": "frk_ct_marisk_gov_03",
+    "B": "frk_tt_marisk_supervisory_report_01"
+  },
+  {
+    "A": "frk_ct_marisk_gov_04",
+    "B": "frk_tt_marisk_remuneration_01"
+  },
+  {
+    "A": "frk_ct_marisk_gov_05",
+    "B": "frk_tt_marisk_recovery_plan_01"
+  },
+  {
+    "A": "frk_ct_marisk_rsk_01",
+    "B": "frk_tt_marisk_risk_bearing_01"
+  },
+  {
+    "A": "frk_ct_marisk_rsk_02",
+    "B": "frk_tt_marisk_risk_inventory_01"
+  },
+  {
+    "A": "frk_ct_marisk_rsk_03",
+    "B": "frk_tt_marisk_stress_test_01"
+  },
+  {
+    "A": "frk_ct_marisk_rsk_04",
+    "B": "frk_tt_marisk_risk_report_01"
+  },
+  {
+    "A": "frk_ct_marisk_rsk_05",
+    "B": "frk_tt_marisk_capital_plan_01"
+  },
+  {
+    "A": "frk_ct_marisk_rsk_06",
+    "B": "frk_tt_marisk_concentration_risk_01"
+  },
+  {
+    "A": "frk_ct_marisk_ics_01",
+    "B": "frk_tt_marisk_ics_review_01"
+  },
+  {
+    "A": "frk_ct_marisk_ics_04",
+    "B": "frk_tt_marisk_compliance_01"
+  },
+  {
+    "A": "frk_ct_marisk_org_01",
+    "B": "frk_tt_marisk_org_guidelines_01"
+  },
+  {
+    "A": "frk_ct_marisk_org_02",
+    "B": "frk_tt_marisk_new_product_01"
+  },
+  {
+    "A": "frk_ct_marisk_org_03",
+    "B": "frk_tt_marisk_regulatory_change_01"
+  },
+  {
+    "A": "frk_ct_marisk_doc_01",
+    "B": "frk_tt_marisk_documentation_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_01",
+    "B": "frk_tt_marisk_it_strategy_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_02",
+    "B": "frk_tt_marisk_isms_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_02",
+    "B": "frk_tt_marisk_it_risk_assess_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_03",
+    "B": "frk_tt_marisk_it_change_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_04",
+    "B": "frk_tt_marisk_it_asset_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_05",
+    "B": "frk_tt_marisk_access_review_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_06",
+    "B": "frk_tt_marisk_vuln_scan_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_06",
+    "B": "frk_tt_marisk_it_service_mgmt_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_07",
+    "B": "frk_tt_marisk_network_review_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_08",
+    "B": "frk_tt_marisk_crypto_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_09",
+    "B": "frk_tt_marisk_logging_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_10",
+    "B": "frk_tt_marisk_security_awareness_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_11",
+    "B": "frk_tt_marisk_physical_security_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_12",
+    "B": "frk_tt_marisk_idv_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_13",
+    "B": "frk_tt_marisk_it_project_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_14",
+    "B": "frk_tt_marisk_data_quality_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_14",
+    "B": "frk_tt_marisk_data_protection_01"
+  },
+  {
+    "A": "frk_ct_marisk_out_01",
+    "B": "frk_tt_marisk_outsource_review_01"
+  },
+  {
+    "A": "frk_ct_marisk_out_01",
+    "B": "frk_tt_marisk_outsource_contract_01"
+  },
+  {
+    "A": "frk_ct_marisk_out_01",
+    "B": "frk_tt_marisk_cloud_review_01"
+  },
+  {
+    "A": "frk_ct_marisk_out_02",
+    "B": "frk_tt_marisk_outsource_register_01"
+  },
+  {
+    "A": "frk_ct_marisk_out_03",
+    "B": "frk_tt_marisk_outsource_exit_01"
+  },
+  {
+    "A": "frk_ct_marisk_crd_01",
+    "B": "frk_tt_marisk_credit_portfolio_01"
+  },
+  {
+    "A": "frk_ct_marisk_crd_01",
+    "B": "frk_tt_marisk_collateral_01"
+  },
+  {
+    "A": "frk_ct_marisk_crd_01",
+    "B": "frk_tt_marisk_country_risk_01"
+  },
+  {
+    "A": "frk_ct_marisk_crd_02",
+    "B": "frk_tt_marisk_credit_monitoring_01"
+  },
+  {
+    "A": "frk_ct_marisk_mkt_01",
+    "B": "frk_tt_marisk_market_risk_01"
+  },
+  {
+    "A": "frk_ct_marisk_mkt_01",
+    "B": "frk_tt_marisk_irrbb_01"
+  },
+  {
+    "A": "frk_ct_marisk_mkt_01",
+    "B": "frk_tt_marisk_model_validation_01"
+  },
+  {
+    "A": "frk_ct_marisk_liq_01",
+    "B": "frk_tt_marisk_liquidity_01"
+  },
+  {
+    "A": "frk_ct_marisk_liq_01",
+    "B": "frk_tt_marisk_cfp_test_01"
+  },
+  {
+    "A": "frk_ct_marisk_liq_02",
+    "B": "frk_tt_marisk_funding_div_01"
+  },
+  {
+    "A": "frk_ct_marisk_opr_01",
+    "B": "frk_tt_marisk_oprisk_01"
+  },
+  {
+    "A": "frk_ct_marisk_opr_01",
+    "B": "frk_tt_marisk_rcsa_01"
+  },
+  {
+    "A": "frk_ct_marisk_opr_01",
+    "B": "frk_tt_marisk_oprisk_kri_01"
+  },
+  {
+    "A": "frk_ct_marisk_opr_01",
+    "B": "frk_tt_marisk_legal_risk_01"
+  },
+  {
+    "A": "frk_ct_marisk_opr_02",
+    "B": "frk_tt_marisk_bcm_test_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_01",
+    "B": "frk_tt_marisk_ict_risk_report_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_02",
+    "B": "frk_tt_marisk_it_incident_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_02",
+    "B": "frk_tt_marisk_incident_drill_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_03",
+    "B": "frk_tt_marisk_vuln_scan_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_03",
+    "B": "frk_tt_marisk_pentest_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_03",
+    "B": "frk_tt_marisk_ict_security_test_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_04",
+    "B": "frk_tt_marisk_it_bcp_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_04",
+    "B": "frk_tt_marisk_backup_test_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_05",
+    "B": "frk_tt_marisk_threat_intel_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_06",
+    "B": "frk_tt_marisk_dlp_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_07",
+    "B": "frk_tt_marisk_ict_tprm_01"
+  },
+  {
+    "A": "frk_ct_marisk_itr_08",
+    "B": "frk_tt_marisk_secure_dev_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_05",
+    "B": "frk_tt_marisk_iam_review_01"
+  },
+  {
+    "A": "frk_ct_marisk_it_06",
+    "B": "frk_tt_marisk_config_mgmt_01"
+  },
+  {
+    "A": "frk_ct_marisk_aud_01",
+    "B": "frk_tt_marisk_audit_plan_01"
+  },
+  {
+    "A": "frk_ct_marisk_aud_03",
+    "B": "frk_tt_marisk_audit_findings_01"
+  },
+  {
+    "A": "frk_ct_nis2_gov_01",
+    "B": "frk_tt_nis2_gov_mgmt_01"
+  },
+  {
+    "A": "frk_ct_nis2_gov_02",
+    "B": "frk_tt_nis2_gov_mgmt_02"
+  },
+  {
+    "A": "frk_ct_nis2_gov_03",
+    "B": "frk_tt_nis2_gov_reg_01"
+  },
+  {
+    "A": "frk_ct_nis2_rsk_01",
+    "B": "frk_tt_nis2_rsk_assess_01"
+  },
+  {
+    "A": "frk_ct_nis2_rsk_01",
+    "B": "frk_tt_nis2_rsk_assess_02"
+  },
+  {
+    "A": "frk_ct_nis2_rsk_01",
+    "B": "frk_tt_nis2_rsk_policy_01"
+  },
+  {
+    "A": "frk_ct_nis2_rsk_02",
+    "B": "frk_tt_nis2_rsk_assess_01"
+  },
+  {
+    "A": "frk_ct_nis2_rsk_02",
+    "B": "frk_tt_nis2_rsk_assess_02"
+  },
+  {
+    "A": "frk_ct_nis2_rsk_03",
+    "B": "frk_tt_nis2_rsk_net_01"
+  },
+  {
+    "A": "frk_ct_nis2_rsk_04",
+    "B": "frk_tt_nis2_rsk_ep_01"
+  },
+  {
+    "A": "frk_ct_nis2_inc_01",
+    "B": "frk_tt_nis2_inc_log_01"
+  },
+  {
+    "A": "frk_ct_nis2_inc_02",
+    "B": "frk_tt_nis2_inc_resp_01"
+  },
+  {
+    "A": "frk_ct_nis2_inc_02",
+    "B": "frk_tt_nis2_inc_drill_01"
+  },
+  {
+    "A": "frk_ct_nis2_inc_03",
+    "B": "frk_tt_nis2_inc_report_01"
+  },
+  {
+    "A": "frk_ct_nis2_inc_04",
+    "B": "frk_tt_nis2_inc_drill_01"
+  },
+  {
+    "A": "frk_ct_nis2_bcp_01",
+    "B": "frk_tt_nis2_bcp_plan_01"
+  },
+  {
+    "A": "frk_ct_nis2_bcp_02",
+    "B": "frk_tt_nis2_bcp_backup_01"
+  },
+  {
+    "A": "frk_ct_nis2_bcp_03",
+    "B": "frk_tt_nis2_bcp_test_01"
+  },
+  {
+    "A": "frk_ct_nis2_sup_01",
+    "B": "frk_tt_nis2_sup_assess_01"
+  },
+  {
+    "A": "frk_ct_nis2_sup_02",
+    "B": "frk_tt_nis2_sup_assess_01"
+  },
+  {
+    "A": "frk_ct_nis2_sup_02",
+    "B": "frk_tt_nis2_sup_monitor_01"
+  },
+  {
+    "A": "frk_ct_nis2_sup_03",
+    "B": "frk_tt_nis2_sup_contract_01"
+  },
+  {
+    "A": "frk_ct_nis2_sup_03",
+    "B": "frk_tt_nis2_sup_monitor_01"
+  },
+  {
+    "A": "frk_ct_nis2_vul_01",
+    "B": "frk_tt_nis2_vul_scan_01"
+  },
+  {
+    "A": "frk_ct_nis2_vul_01",
+    "B": "frk_tt_nis2_vul_patch_01"
+  },
+  {
+    "A": "frk_ct_nis2_vul_02",
+    "B": "frk_tt_nis2_vul_sdlc_01"
+  },
+  {
+    "A": "frk_ct_nis2_eff_01",
+    "B": "frk_tt_nis2_eff_audit_01"
+  },
+  {
+    "A": "frk_ct_nis2_eff_01",
+    "B": "frk_tt_nis2_eff_pentest_01"
+  },
+  {
+    "A": "frk_ct_nis2_eff_01",
+    "B": "frk_tt_nis2_eff_metrics_01"
+  },
+  {
+    "A": "frk_ct_nis2_eff_02",
+    "B": "frk_tt_nis2_eff_metrics_01"
+  },
+  {
+    "A": "frk_ct_nis2_hyg_01",
+    "B": "frk_tt_nis2_hyg_01"
+  },
+  {
+    "A": "frk_ct_nis2_trn_01",
+    "B": "frk_tt_nis2_trn_aware_01"
+  },
+  {
+    "A": "frk_ct_nis2_trn_01",
+    "B": "frk_tt_nis2_trn_phish_01"
+  },
+  {
+    "A": "frk_ct_nis2_cry_01",
+    "B": "frk_tt_nis2_cry_review_01"
+  },
+  {
+    "A": "frk_ct_nis2_acc_01",
+    "B": "frk_tt_nis2_acc_review_01"
+  },
+  {
+    "A": "frk_ct_nis2_acc_01",
+    "B": "frk_tt_nis2_acc_iam_01"
+  },
+  {
+    "A": "frk_ct_nis2_acc_02",
+    "B": "frk_tt_nis2_acc_hr_01"
+  },
+  {
+    "A": "frk_ct_nis2_mfa_01",
+    "B": "frk_tt_nis2_mfa_01"
+  },
+  {
+    "A": "frk_ct_nis2_mfa_02",
+    "B": "frk_tt_nis2_comm_01"
+  },
+  {
+    "A": "frk_ct_nis2_log_01",
+    "B": "frk_tt_nis2_inc_log_01"
+  },
+  {
+    "A": "frk_ct_nis2_sup_enf_01",
+    "B": "frk_tt_nis2_sup_ready_01"
+  },
+  {
+    "A": "frk_ct_nis2_coop_01",
+    "B": "frk_tt_nis2_share_01"
+  },
+  {
+    "A": "frk_ct_gdpr_law_01",
+    "B": "frk_tt_gdpr_law_basis_01"
+  },
+  {
+    "A": "frk_ct_gdpr_con_01",
+    "B": "frk_tt_gdpr_con_mgmt_01"
+  },
+  {
+    "A": "frk_ct_gdpr_trn_01",
+    "B": "frk_tt_gdpr_priv_notice_01"
+  },
+  {
+    "A": "frk_ct_gdpr_rgt_02",
+    "B": "frk_tt_gdpr_sar_01"
+  },
+  {
+    "A": "frk_ct_gdpr_rgt_03",
+    "B": "frk_tt_gdpr_erasure_01"
+  },
+  {
+    "A": "frk_ct_gdpr_dpd_02",
+    "B": "frk_tt_gdpr_minimisation_01"
+  },
+  {
+    "A": "frk_ct_gdpr_prc_01",
+    "B": "frk_tt_gdpr_processor_review_01"
+  },
+  {
+    "A": "frk_ct_gdpr_prc_01",
+    "B": "frk_tt_gdpr_vendor_dpa_01"
+  },
+  {
+    "A": "frk_ct_gdpr_rec_01",
+    "B": "frk_tt_gdpr_ropa_01"
+  },
+  {
+    "A": "frk_ct_gdpr_sec_01",
+    "B": "frk_tt_gdpr_sec_review_01"
+  },
+  {
+    "A": "frk_ct_gdpr_sec_04",
+    "B": "frk_tt_gdpr_backup_restore_01"
+  },
+  {
+    "A": "frk_ct_gdpr_sec_05",
+    "B": "frk_tt_gdpr_sec_test_01"
+  },
+  {
+    "A": "frk_ct_gdpr_brn_01",
+    "B": "frk_tt_gdpr_breach_drill_01"
+  },
+  {
+    "A": "frk_ct_gdpr_brn_04",
+    "B": "frk_tt_gdpr_breach_log_01"
+  },
+  {
+    "A": "frk_ct_gdpr_dpi_01",
+    "B": "frk_tt_gdpr_dpia_01"
+  },
+  {
+    "A": "frk_ct_gdpr_dpi_02",
+    "B": "frk_tt_gdpr_dpia_01"
+  },
+  {
+    "A": "frk_ct_gdpr_dpo_01",
+    "B": "frk_tt_gdpr_dpo_report_01"
+  },
+  {
+    "A": "frk_ct_gdpr_tfr_01",
+    "B": "frk_tt_gdpr_transfer_review_01"
+  },
+  {
+    "A": "frk_ct_gdpr_tfr_02",
+    "B": "frk_tt_gdpr_transfer_review_01"
+  },
+  {
+    "A": "frk_ct_gdpr_min_01",
+    "B": "frk_tt_gdpr_erasure_01"
+  },
+  {
+    "A": "frk_ct_gdpr_min_01",
+    "B": "frk_tt_gdpr_minimisation_01"
+  },
+  {
+    "A": "frk_ct_gdpr_acc_01",
+    "B": "frk_tt_gdpr_access_review_01"
+  },
+  {
+    "A": "frk_ct_gdpr_spc_01",
+    "B": "frk_tt_gdpr_special_cat_01"
+  },
+  {
+    "A": "frk_ct_gdpr_ctl_01",
+    "B": "frk_tt_gdpr_training_01"
+  },
+  {
+    "A": "frk_ct_csrd_dma_assessment",
+    "B": "frk_tt_csrd_dma_review"
+  },
+  {
+    "A": "frk_ct_csrd_scope3_inventory",
+    "B": "frk_tt_csrd_scope3_data"
+  },
+  {
+    "A": "frk_ct_csrd_supplier_questionnaire",
+    "B": "frk_tt_csrd_supplier_questionnaire"
+  },
+  {
+    "A": "frk_ct_csrd_esg_audit_trail",
+    "B": "frk_tt_csrd_report_prep"
+  },
+  {
+    "A": "frk_ct_csrd_regulatory_monitoring",
+    "B": "frk_tt_csrd_report_prep"
+  },
+  {
+    "A": "frk_ct_csrd_sanctions_screening",
+    "B": "frk_tt_csrd_sanctions_screening"
+  },
+  {
+    "A": "frk_ct_csrd_country_risk_scoring",
+    "B": "frk_tt_csrd_country_risk"
+  },
+  {
+    "A": "frk_ct_euaia_classify_01",
+    "B": "frk_tt_euaia_inventory_01"
+  },
+  {
+    "A": "frk_ct_euaia_prohibit_01",
+    "B": "frk_tt_euaia_prohibit_01"
+  },
+  {
+    "A": "frk_ct_euaia_rms_01",
+    "B": "frk_tt_euaia_rms_review_01"
+  },
+  {
+    "A": "frk_ct_euaia_dg_01",
+    "B": "frk_tt_euaia_data_audit_01"
+  },
+  {
+    "A": "frk_ct_euaia_dg_01",
+    "B": "frk_tt_euaia_bias_01"
+  },
+  {
+    "A": "frk_ct_euaia_techdoc_01",
+    "B": "frk_tt_euaia_techdoc_01"
+  },
+  {
+    "A": "frk_ct_euaia_log_01",
+    "B": "frk_tt_euaia_log_review_01"
+  },
+  {
+    "A": "frk_ct_euaia_human_01",
+    "B": "frk_tt_euaia_human_review_01"
+  },
+  {
+    "A": "frk_ct_euaia_accuracy_01",
+    "B": "frk_tt_euaia_accuracy_01"
+  },
+  {
+    "A": "frk_ct_euaia_conform_01",
+    "B": "frk_tt_euaia_conform_01"
+  },
+  {
+    "A": "frk_ct_euaia_postmarket_01",
+    "B": "frk_tt_euaia_postmarket_01"
+  },
+  {
+    "A": "frk_ct_euaia_literacy_01",
+    "B": "frk_tt_euaia_literacy_01"
+  },
+  {
+    "A": "frk_ct_euaia_qms_01",
+    "B": "frk_tt_euaia_conform_01"
+  },
+  {
+    "A": "frk_ct_euaia_fria_01",
+    "B": "frk_tt_euaia_human_review_01"
+  },
+  {
+    "A": "frk_ct_euaia_gpai_01",
+    "B": "frk_tt_euaia_techdoc_01"
+  },
+  {
+    "A": "frk_ct_euaia_rms_01",
+    "B": "frk_tt_euaia_inventory_01"
+  },
+  {
+    "A": "frk_ct_683f42c71eea99f22f9df060",
+    "B": "frk_tt_euaia_inventory_01"
+  },
+  {
+    "A": "frk_ct_euaia_accuracy_01",
+    "B": "frk_tt_euaia_rms_review_01"
+  },
+  {
+    "A": "frk_ct_683f50aae46f5e4e096e6bb3",
+    "B": "frk_tt_68406e353df3bc002994acef"
+  },
+  {
+    "A": "frk_ct_euaia_qms_01",
+    "B": "frk_tt_euaia_rms_review_01"
+  },
+  {
+    "A": "frk_ct_euaia_postmarket_01",
+    "B": "frk_tt_68406b4f40c87c12ae0479ce"
+  },
+  {
+    "A": "frk_ct_684070831cc83c4ab4c2c4d8",
+    "B": "frk_tt_euaia_log_review_01"
+  },
+  {
+    "A": "frk_ct_683f484fc7b5506ab97c26af",
+    "B": "frk_tt_euaia_rms_review_01"
+  },
+  {
+    "A": "frk_ct_684071e280c4e0f777b957f7",
+    "B": "frk_tt_euaia_data_audit_01"
+  },
+  {
+    "A": "frk_ct_euaia_gpai_01",
+    "B": "frk_tt_euaia_accuracy_01"
+  },
+  {
+    "A": "frk_ct_euaia_transp_01",
+    "B": "frk_tt_euaia_techdoc_01"
+  },
+  {
+    "A": "frk_ct_683f4d7360a876b972aba39a",
+    "B": "frk_tt_euaia_accuracy_01"
+  },
+  {
+    "A": "frk_ct_684072e06f4a49ee669076cc",
+    "B": "frk_tt_euaia_accuracy_01"
+  },
+  {
+    "A": "frk_ct_6840705b6dcee0506dabacfb",
+    "B": "frk_tt_68b59e7a29bec89c57014868"
+  },
+  {
+    "A": "frk_ct_euaia_conform_01",
+    "B": "frk_tt_euaia_techdoc_01"
+  },
+  {
+    "A": "frk_ct_euaia_fria_01",
+    "B": "frk_tt_euaia_rms_review_01"
+  },
+  {
+    "A": "frk_ct_euaia_prohibit_01",
+    "B": "frk_tt_euaia_inventory_01"
+  },
+  {
+    "A": "frk_ct_euaia_dg_01",
+    "B": "frk_tt_euaia_rms_review_01"
+  },
+  {
+    "A": "frk_ct_cra_vuln_01",
+    "B": "frk_tt_cra_vuln_scan_01"
+  },
+  {
+    "A": "frk_ct_cra_vuln_01",
+    "B": "frk_tt_cra_sectest_01"
+  },
+  {
+    "A": "frk_ct_cra_sbom_01",
+    "B": "frk_tt_cra_sbom_01"
+  },
+  {
+    "A": "frk_ct_cra_report_01",
+    "B": "frk_tt_cra_report_drill_01"
+  },
+  {
+    "A": "frk_ct_cra_update_01",
+    "B": "frk_tt_cra_update_01"
+  },
+  {
+    "A": "frk_ct_cra_support_01",
+    "B": "frk_tt_cra_support_01"
+  },
+  {
+    "A": "frk_ct_cra_conform_01",
+    "B": "frk_tt_cra_conform_01"
+  },
+  {
+    "A": "frk_ct_cra_supply_01",
+    "B": "frk_tt_cra_supply_01"
+  },
+  {
+    "A": "frk_ct_cra_disclosure_01",
+    "B": "frk_tt_cra_disclosure_01"
+  },
+  {
+    "A": "frk_ct_cra_secconfig_01",
+    "B": "frk_tt_cra_config_01"
+  },
+  {
+    "A": "frk_ct_cra_sbd_01",
+    "B": "frk_tt_cra_sectest_01"
+  },
+  {
+    "A": "frk_ct_cra_techdoc_01",
+    "B": "frk_tt_cra_conform_01"
+  },
+  {
+    "A": "frk_ct_cra_attacksurf_01",
+    "B": "frk_tt_cra_vuln_scan_01"
+  },
+  {
+    "A": "frk_ct_683f4d7360a876b972aba39a",
+    "B": "frk_tt_cra_vuln_scan_01"
+  },
+  {
+    "A": "frk_ct_6840738800f98fa3c0f3a3ae",
+    "B": "frk_tt_cra_update_01"
+  },
+  {
+    "A": "frk_ct_683f50aae46f5e4e096e6bb3",
+    "B": "frk_tt_cra_sectest_01"
+  },
+  {
+    "A": "frk_ct_cra_sbd_01",
+    "B": "frk_tt_68406e353df3bc002994acef"
+  },
+  {
+    "A": "frk_ct_cra_vuln_01",
+    "B": "frk_tt_cra_disclosure_01"
+  },
+  {
+    "A": "frk_ct_cra_report_01",
+    "B": "frk_tt_68406b4f40c87c12ae0479ce"
+  },
+  {
+    "A": "frk_ct_cra_update_01",
+    "B": "frk_tt_cra_config_01"
+  },
+  {
+    "A": "frk_ct_6840738800f98fa3c0f3a3ae",
+    "B": "frk_tt_cra_config_01"
+  },
+  {
+    "A": "frk_ct_683f48ee9534e1e0a088e922",
+    "B": "frk_tt_cra_supply_01"
+  },
+  {
+    "A": "frk_ct_cra_attacksurf_01",
+    "B": "frk_tt_cra_sectest_01"
+  },
+  {
+    "A": "frk_ct_684070831cc83c4ab4c2c4d8",
+    "B": "frk_tt_68406af04a4acb93083413b9"
+  },
+  {
+    "A": "frk_ct_cra_conform_01",
+    "B": "frk_tt_cra_sectest_01"
+  },
+  {
+    "A": "frk_ct_683f4d7360a876b972aba39a",
+    "B": "frk_tt_cra_sectest_01"
+  },
+  {
+    "A": "frk_ct_cra_sbom_01",
+    "B": "frk_tt_cra_supply_01"
+  },
+  {
+    "A": "frk_ct_cra_secconfig_01",
+    "B": "frk_tt_cra_sectest_01"
+  },
+  {
+    "A": "frk_ct_683f47cc2faa426603d6bee8",
+    "B": "frk_tt_cra_report_drill_01"
+  },
+  {
+    "A": "frk_ct_cra_supply_01",
+    "B": "frk_tt_cra_sbom_01"
+  },
+  {
+    "A": "frk_ct_cra_techdoc_01",
+    "B": "frk_tt_cra_sbom_01"
+  },
+  {
+    "A": "frk_ct_684073617d0706858cceb8c7",
+    "B": "frk_tt_85de20e364a73a712438f39b"
+  },
+  {
+    "A": "frk_ct_6840731ae0b857152b35ca8f",
+    "B": "frk_tt_8cb21743bc31fa620966da54"
+  },
+  {
+    "A": "frk_ct_684073ba24475a83ba048022",
+    "B": "frk_tt_f887356f1d90fc3168ca78ff"
+  },
+  {
+    "A": "frk_ct_684073d541bfb8b8b777e529",
+    "B": "frk_tt_4d0e6bde7e5eeb935ffe014b"
+  },
+  {
+    "A": "frk_ct_68407c9513000617776104c7",
+    "B": "frk_tt_7614ef0eded56e1016b0665a"
+  },
+  {
+    "A": "frk_ct_683f4c9db20e7cf4a303af1f",
+    "B": "frk_tt_2e462dfd0e4fc24de79b68f8"
+  },
+  {
+    "A": "frk_ct_683f4ef6c6a5481a377be413",
+    "B": "frk_tt_8210670351fda016b1d14aad"
+  },
+  {
+    "A": "frk_ct_683f4f59dea367ca96145e14",
+    "B": "frk_tt_091c17e528953e5e01f95742"
+  },
+  {
+    "A": "frk_ct_683f50556124040dc15d62cb",
+    "B": "frk_tt_30affb5673f8125ec5a7ad14"
+  },
+  {
+    "A": "frk_ct_684070c1f0091d850df02e59",
+    "B": "frk_tt_11678d9259b8fc17820916c1"
+  },
+  {
+    "A": "frk_ct_68407406644c56d42eac3295",
+    "B": "frk_tt_7e1cb289500268e50649b49e"
+  },
+  {
+    "A": "frk_ct_683f3ecd42e62fde624c59c1",
+    "B": "frk_tt_0ca8e2c55ffcf07cf144a3a6"
+  },
+  {
+    "A": "frk_ct_683f44c8074680be528353c1",
+    "B": "frk_tt_8a9f9fdb08d9b9a13bcf2efe"
+  },
+  {
+    "A": "frk_ct_683f464bec8bea67de7b9c31",
+    "B": "frk_tt_1183dcf38989f69904d5892b"
+  },
+  {
+    "A": "frk_ct_dora_sec_01",
+    "B": "frk_tt_ed30bf2f110e52c77426326a"
+  },
+  {
+    "A": "frk_ct_dora_inc_01",
+    "B": "frk_tt_bdce6db61e3bfb1409700f79"
+  },
+  {
+    "A": "frk_ct_dora_crit_01",
+    "B": "frk_tt_af80799fc077a22719deebc6"
+  },
+  {
+    "A": "frk_ct_dora_reg_01",
+    "B": "frk_tt_fbaf856f329063dee782c1d1"
+  },
+  {
+    "A": "frk_ct_dora_share_01",
+    "B": "frk_tt_4f273ab67ac8e55527eebb7f"
+  },
+  {
+    "A": "frk_ct_dora_crisis_01",
+    "B": "frk_tt_54a096339a91001364c1e954"
+  },
+  {
+    "A": "frk_ct_dora_data_class_01",
+    "B": "frk_tt_be369bb19a81db3ee8ea0473"
+  },
+  {
+    "A": "frk_ct_dora_secondary_01",
+    "B": "frk_tt_f9e1b63988f83324ea223d96"
+  },
+  {
+    "A": "frk_ct_marisk_ics_02",
+    "B": "frk_tt_aa127cdaac9d0bdded77c922"
+  },
+  {
+    "A": "frk_ct_marisk_ics_03",
+    "B": "frk_tt_9ae96c45e727b90c4eba8abc"
+  },
+  {
+    "A": "frk_ct_marisk_mkt_02",
+    "B": "frk_tt_4435466af35be8a5b33456b9"
+  },
+  {
+    "A": "frk_ct_marisk_aud_02",
+    "B": "frk_tt_1d36b2ea232119c801dae566"
+  },
+  {
+    "A": "frk_ct_nis2_rsk_05",
+    "B": "frk_tt_46c4f6f26e1c406ecbe4b4e9"
+  },
+  {
+    "A": "frk_ct_nis2_cer_01",
+    "B": "frk_tt_27f8eee1bc778427b0854cff"
+  },
+  {
+    "A": "frk_ct_nis2_sup_enf_02",
+    "B": "frk_tt_e459b8ca7d6d985c880247db"
+  },
+  {
+    "A": "frk_ct_gdpr_law_02",
+    "B": "frk_tt_faf976c7445fd8ca3ff3b5b6"
+  },
+  {
+    "A": "frk_ct_gdpr_con_02",
+    "B": "frk_tt_048583be6473d01e37542687"
+  },
+  {
+    "A": "frk_ct_gdpr_rgt_01",
+    "B": "frk_tt_6605fe0d38373f7849a9ad09"
+  },
+  {
+    "A": "frk_ct_gdpr_rgt_04",
+    "B": "frk_tt_6f11257361368db25da2ccb2"
+  },
+  {
+    "A": "frk_ct_gdpr_dpd_01",
+    "B": "frk_tt_12166580486a46f0fbaf2d0e"
+  },
+  {
+    "A": "frk_ct_gdpr_prc_02",
+    "B": "frk_tt_ebc35b05634c54738122e417"
+  },
+  {
+    "A": "frk_ct_gdpr_sec_02",
+    "B": "frk_tt_17ba51995da7bd1ad054f739"
+  },
+  {
+    "A": "frk_ct_gdpr_sec_03",
+    "B": "frk_tt_7dcdebcf961b3cbadf89a3cc"
+  },
+  {
+    "A": "frk_ct_gdpr_brn_02",
+    "B": "frk_tt_7b3e0b4f5341b2c4718e6e6e"
+  },
+  {
+    "A": "frk_ct_gdpr_brn_03",
+    "B": "frk_tt_b7f3b7e68f22f4ef88f79c0d"
+  },
+  {
+    "A": "frk_ct_gdpr_dpo_02",
+    "B": "frk_tt_8f5ec9e88f5562cdb6591c7b"
+  },
+  {
+    "A": "frk_ct_csrd_lei_verification",
+    "B": "frk_tt_27be850546c169e1310b975a"
+  },
+  {
+    "A": "frk_ct_csrd_anti_corruption",
+    "B": "frk_tt_2189b9fd7a40143eb28e9c4d"
+  },
+  {
+    "A": "frk_ct_csrd_grievance_mechanism",
+    "B": "frk_tt_7953fe4508678fb3f1b04165"
+  },
+  {
+    "A": "frk_ct_20b17dbd3a4332f55bf17543",
+    "B": "frk_tt_e6eb7735559577114d0ff000"
+  },
+  {
+    "A": "frk_ct_a50faf080f4d6439b7695655",
+    "B": "frk_tt_9061159b46644e193f66bfad"
+  },
+  {
+    "A": "frk_ct_433fe648a85e0080ded0168f",
+    "B": "frk_tt_49976a85299654ca5ca594d9"
+  },
+  {
+    "A": "frk_ct_1b9faf781f2c609e3abb62f3",
+    "B": "frk_tt_0491b32acde4af764e8e1244"
+  },
+  {
+    "A": "frk_ct_dd04796994f5c80db058ad2b",
+    "B": "frk_tt_7431ac8400469b14603b64b7"
+  },
+  {
+    "A": "frk_ct_27b3b919f9f29a3902b5af62",
+    "B": "frk_tt_1bcd259c31a198619cecf0f5"
+  },
+  {
+    "A": "frk_ct_31fd0dfa2683204a983c00a0",
+    "B": "frk_tt_c5fb6d3c659278486fbee7e3"
+  },
+  {
+    "A": "frk_ct_00da7bc36add6401341ba74a",
+    "B": "frk_tt_4a60cdee018bcb1d12ead494"
+  },
+  {
+    "A": "frk_ct_bbc9344c71434fc006b463bf",
+    "B": "frk_tt_d90af19b5dd80ba8fd5a2e9f"
+  },
+  {
+    "A": "frk_ct_d3bfa0cd1c28a7e8b543c727",
+    "B": "frk_tt_683fbf412109a782d4d920e6"
+  },
+  {
+    "A": "frk_ct_3b19efe4628eeea35de87648",
+    "B": "frk_tt_4dbe3e651c1748b876f4987c"
+  },
+  {
+    "A": "frk_ct_575df76e9914a1fdd039f25e",
+    "B": "frk_tt_91f89673bfac083047005014"
+  },
+  {
+    "A": "frk_ct_c2560a8eb4d137ec62d0333c",
+    "B": "frk_tt_45530d29983867498b89bc54"
+  },
+  {
+    "A": "frk_ct_e986433794eab9fddd941145",
+    "B": "frk_tt_ddbb69cdcd0fdac69ea64c92"
+  },
+  {
+    "A": "frk_ct_00753dbb7b15a238a8ae5b60",
+    "B": "frk_tt_110af945ff4afa894b554c2d"
+  },
+  {
+    "A": "frk_ct_f972f2f7b5b07f4b4e52ef2a",
+    "B": "frk_tt_7647e399d8117480887df6e6"
+  },
+  {
+    "A": "frk_ct_01561cf48138c7f0449b0c7b",
+    "B": "frk_tt_07466af24637860b0082880b"
+  },
+  {
+    "A": "frk_ct_2faddfd9a77bfb383e96fe94",
+    "B": "frk_tt_23a1aa798c2ba7150224f389"
+  },
+  {
+    "A": "frk_ct_c288a1ef6084269df74376a6",
+    "B": "frk_tt_19f3af963d1a9600bc635ec1"
+  },
+  {
+    "A": "frk_ct_96970b5210995baba97324c6",
+    "B": "frk_tt_db9a0bcd1cf9e90d3cf6cb01"
+  },
+  {
+    "A": "frk_ct_ed65efeb3b7c43699ef7c4bd",
+    "B": "frk_tt_a3e1d18afbcf27eb03b79a08"
+  },
+  {
+    "A": "frk_ct_901e97fd408b9656569494ba",
+    "B": "frk_tt_bbcf138f987211771ee9ceda"
+  },
+  {
+    "A": "frk_ct_acd9d2584f7ba051a83a33a3",
+    "B": "frk_tt_6481c2353fe34741ba2bc2c4"
+  },
+  {
+    "A": "frk_ct_2ffe43dfd7402754e8f8de3b",
+    "B": "frk_tt_39d71c35ac214899dd323194"
+  },
+  {
+    "A": "frk_ct_9646e0321e624bea9470ae06",
+    "B": "frk_tt_dd3526b558be11e6a8da2ab5"
+  },
+  {
+    "A": "frk_ct_aeb63ec0b538dc7e556d72a5",
+    "B": "frk_tt_f332db69ab1b50dedf732ccf"
+  },
+  {
+    "A": "frk_ct_8344e8b1d9524ccf1b12c57a",
+    "B": "frk_tt_e9fc6f5c3234023210e91915"
+  },
+  {
+    "A": "frk_ct_d9e4a2d88fad52d4226223f7",
+    "B": "frk_tt_e2e6761c91ff81e14b5273d8"
+  },
+  {
+    "A": "frk_ct_f45098805d073e1f093d9504",
+    "B": "frk_tt_9bae4558bb08e35ab491307f"
+  },
+  {
+    "A": "frk_ct_a21e038c36e8ab2f950f7dd1",
+    "B": "frk_tt_50f477250fb2ba80a9d9c65b"
+  },
+  {
+    "A": "frk_ct_5ffaa1b267b27a364ff96226",
+    "B": "frk_tt_9d0bd42acc6614ed4b4d4e85"
+  },
+  {
+    "A": "frk_ct_664d94dfa5f525372d92688d",
+    "B": "frk_tt_fc9ebe8472ce2885ad10bc93"
+  },
+  {
+    "A": "frk_ct_22929f4c1746e467251a0b40",
+    "B": "frk_tt_5d735f176f50eac47a3432c2"
+  },
+  {
+    "A": "frk_ct_703fbf902f6b71487c80faf9",
+    "B": "frk_tt_cb83b14b9efd52aad0d706fd"
+  },
+  {
+    "A": "frk_ct_32c1521f220fe1af1b6a82a3",
+    "B": "frk_tt_704152eb0523de02bcdf43ae"
+  },
+  {
+    "A": "frk_ct_218c65a0e97d4f28f07c1bbb",
+    "B": "frk_tt_14e3d54a2513c82c1721fa48"
+  },
+  {
+    "A": "frk_ct_4ae7cef629d324768577483e",
+    "B": "frk_tt_ea32ab3824df6542922001b1"
+  },
+  {
+    "A": "frk_ct_44a28322164b11fd4206fe8c",
+    "B": "frk_tt_1b2d957c388fb2a4bd66966f"
+  },
+  {
+    "A": "frk_ct_67ee9b5fbd573146d7a0575a",
+    "B": "frk_tt_0171aa7e19abfedec191fc60"
+  },
+  {
+    "A": "frk_ct_bb11ce49ac45cc4a9a686727",
+    "B": "frk_tt_fe47aa1d91f1c23387687d64"
+  },
+  {
+    "A": "frk_ct_8e8896efb7623d3ca9d84574",
+    "B": "frk_tt_21aebd839a19c237ea1b5344"
+  },
+  {
+    "A": "frk_ct_482ce65d7cbf2c72b7067590",
+    "B": "frk_tt_396bc04d8b802b20ee937509"
+  },
+  {
+    "A": "frk_ct_72a4b44ddaea76c90db0d595",
+    "B": "frk_tt_7a1438318f476519e30b14cc"
+  },
+  {
+    "A": "frk_ct_f678bf340bd9a67115746b3c",
+    "B": "frk_tt_abcd217192ca0ae5e8c71698"
+  },
+  {
+    "A": "frk_ct_5c36d08b2a01883dd3891060",
+    "B": "frk_tt_bd0bc2d1c42c5413e82c2086"
+  },
+  {
+    "A": "frk_ct_ff49a0d061d0041725a343e4",
+    "B": "frk_tt_974b45f18a4e7e0b2d8a86c1"
+  },
+  {
+    "A": "frk_ct_f2e6ce3a7c6edf9a6c656966",
+    "B": "frk_tt_779058c46d5e5f3ddfecf6eb"
+  },
+  {
+    "A": "frk_ct_818710d3399e4a14da5e71b4",
+    "B": "frk_tt_88f58bcde1b1d4f7b0153fa1"
+  },
+  {
+    "A": "frk_ct_euaia_fria_01",
+    "B": "frk_tt_euaia_fria_01"
+  },
+  {
+    "A": "frk_ct_euaia_incident_01",
+    "B": "frk_tt_euaia_incident_01"
+  },
+  {
+    "A": "frk_ct_euaia_conform_01",
+    "B": "frk_tt_euaia_ce_marking_01"
+  },
+  {
+    "A": "frk_ct_euaia_conform_01",
+    "B": "frk_tt_euaia_eu_database_01"
+  },
+  {
+    "A": "frk_ct_euaia_deployer_01",
+    "B": "frk_tt_euaia_deployer_check_01"
+  },
+  {
+    "A": "frk_ct_euaia_transp_limited_01",
+    "B": "frk_tt_euaia_transparency_01"
+  },
+  {
+    "A": "frk_ct_euaia_gpai_01",
+    "B": "frk_tt_euaia_gpai_eval_01"
+  },
+  {
+    "A": "frk_ct_euaia_accuracy_01",
+    "B": "frk_tt_euaia_cybersec_01"
+  },
+  {
+    "A": "frk_ct_euaia_postmarket_01",
+    "B": "frk_tt_euaia_incident_01"
+  },
+  {
+    "A": "frk_ct_euaia_gpai_01",
+    "B": "frk_tt_euaia_gpai_notify_01"
+  },
+  {
+    "A": "frk_ct_euaia_incident_01",
+    "B": "frk_tt_euaia_gpai_notify_01"
+  },
+  {
+    "A": "frk_ct_euaia_gpai_01",
+    "B": "frk_tt_euaia_gpai_codes_01"
+  },
+  {
+    "A": "frk_ct_euaia_techdoc_01",
+    "B": "frk_tt_euaia_gpai_techdoc_01"
+  },
+  {
+    "A": "frk_ct_euaia_gpai_01",
+    "B": "frk_tt_euaia_gpai_techdoc_01"
+  },
+  {
+    "A": "frk_ct_euaia_transp_01",
+    "B": "frk_tt_euaia_gpai_downstream_01"
+  },
+  {
+    "A": "frk_ct_euaia_gpai_01",
+    "B": "frk_tt_euaia_gpai_downstream_01"
+  },
+  {
+    "A": "frk_ct_euaia_importer_01",
+    "B": "frk_tt_euaia_importer_verify_01"
+  },
+  {
+    "A": "frk_ct_euaia_conform_01",
+    "B": "frk_tt_euaia_distributor_ce_01"
+  },
+  {
+    "A": "frk_ct_euaia_deployer_01",
+    "B": "frk_tt_euaia_deployer_inform_01"
+  },
+  {
+    "A": "frk_ct_euaia_human_01",
+    "B": "frk_tt_euaia_deployer_inform_01"
+  },
+  {
+    "A": "frk_ct_euaia_classify_01",
+    "B": "frk_tt_euaia_timeline_01"
+  }
+]

@@ -1,0 +1,48 @@
+/// BSI/STRIDE per-Asset threat analysis (P1.4, Bitget-minimum MVP).
+///
+/// One 1:1 record per Asset capturing whether each of the 6 STRIDE
+/// categories applies (boolean) plus a free-text Begründung per
+/// category. Maps the canonical Microsoft STRIDE taxonomy onto BSI
+/// IT-Grundschutz Risikoanalyse so audits can show systematic threat
+/// enumeration per asset (BAIT/VAIT expect this).
+///
+/// Out of scope for v1 (defer to v2):
+///   - Data-flow diagrams (Threat Composer style)
+///   - LLM-suggested threat candidates per asset class
+///   - Auto-mapping STRIDE letters → BSI Elementare Gefährdungen
+///   - Versioning / history (current record only; append-only history
+///     table comes when customers ask for delta reviews)
+model AssetStrideAnalysis {
+  id      String @id @default(dbgenerated("generate_prefixed_cuid('stride'::text)"))
+  assetId String @unique @map("asset_id")
+  asset   Asset  @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  // STRIDE flags — true = threat applies to this asset
+  spoofing              Boolean @default(false)
+  tampering             Boolean @default(false)
+  repudiation           Boolean @default(false)
+  informationDisclosure Boolean @default(false) @map("information_disclosure")
+  denialOfService       Boolean @default(false) @map("denial_of_service")
+  elevationOfPrivilege  Boolean @default(false) @map("elevation_of_privilege")
+
+  // Per-category Begründung (German preferred for BSI audits, but the
+  // field is locale-agnostic — UI labels switch based on org locale)
+  spoofingNotes              String? @map("spoofing_notes")
+  tamperingNotes             String? @map("tampering_notes")
+  repudiationNotes           String? @map("repudiation_notes")
+  informationDisclosureNotes String? @map("information_disclosure_notes")
+  denialOfServiceNotes       String? @map("denial_of_service_notes")
+  elevationOfPrivilegeNotes  String? @map("elevation_of_privilege_notes")
+
+  // Review tracking — auditor-facing question: "when was this last
+  // reviewed and by whom?"
+  reviewedAt DateTime? @map("reviewed_at")
+  reviewedBy String?   @map("reviewed_by")
+  reviewer   Member?   @relation(fields: [reviewedBy], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([reviewedBy])
+  @@map("asset_stride_analyses")
+}

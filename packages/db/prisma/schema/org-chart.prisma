@@ -1,0 +1,18 @@
+enum OrgChartType {
+  interactive
+  uploaded
+}
+
+model OrganizationChart {
+  id               String       @id @default(dbgenerated("generate_prefixed_cuid('oc'::text)"))
+  name             String?
+  type             OrgChartType @default(interactive)
+  nodes            Json[]       @default([])
+  edges            Json[]       @default([])
+  uploadedImageUrl String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  organizationId String       @unique
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+}

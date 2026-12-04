@@ -1,0 +1,108 @@
+service: matproof-app-staging
+image: 0xshortx/matproof-app-staging
+
+servers:
+  web:
+    - <SERVER_IP>
+
+proxy:
+  hosts:
+    - staging-app.matproof.com
+  ssl: true
+  app_port: 3000
+  healthcheck:
+    path: /up
+    interval: 3
+    timeout: 5
+
+registry:
+  server: ghcr.io
+  username: 0xShortx
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch:
+    - arm64
+  # Build on helio (100.70.138.20 via Tailscale), NOT the prod box — building
+  # staging on the shared revenue box starved RAM/disk and wedged deploys.
+  remote: ssh://root@100.70.138.20
+  cache:
+    type: registry
+    options: mode=max
+    image: 0xshortx/matproof-app-staging-build-cache
+  dockerfile: Dockerfile.kamal.app
+  context: .
+  args:
+    NEXT_PUBLIC_BETTER_AUTH_URL: https://staging-app.matproof.com
+    NEXT_PUBLIC_PORTAL_URL: https://staging-portal.matproof.com
+    NEXT_PUBLIC_API_URL: https://staging-api.matproof.com
+    NEXT_PUBLIC_POSTHOG_KEY: <%= ENV['NEXT_PUBLIC_POSTHOG_KEY'] %>
+    NEXT_PUBLIC_POSTHOG_HOST: /ingest
+    NEXT_PUBLIC_LOGO_DEV_TOKEN: <%= ENV['NEXT_PUBLIC_LOGO_DEV_TOKEN'] %>
+    NEXT_PUBLIC_SENTRY_DSN: <%= ENV['NEXT_PUBLIC_SENTRY_DSN'] %>
+    NEXT_PUBLIC_SENTRY_ENVIRONMENT: staging
+    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: <%= ENV['NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY'] %>
+    NEXT_PUBLIC_IS_DUB_ENABLED: "false"
+    SENTRY_AUTH_TOKEN: <%= ENV['SENTRY_AUTH_TOKEN'] %>
+    NEXT_PUBLIC_GIT_SHA: <%= ENV['GIT_SHA'] %>
+    GIT_SHA: <%= ENV['GIT_SHA'] %>
+
+env:
+  clear:
+    NODE_ENV: production
+    SENTRY_ENVIRONMENT: staging
+    # Browser automations. Gated upstream behind the PostHog flag
+    # `is-web-automations-enabled`, but PostHog is not wired into the server
+    # runtime here (NEXT_PUBLIC_POSTHOG_KEY/HOST are build args only), so
+    # getFeatureFlags() returns {} and the flag can never be true. This env
+    # override is the deliberate switch; see src/lib/feature-flags.ts.
+    WEB_AUTOMATIONS_ENABLED: "true"
+    PORT: "3000"
+    HOSTNAME: "0.0.0.0"
+    NEXT_PUBLIC_BETTER_AUTH_URL: https://staging-app.matproof.com
+    BETTER_AUTH_URL: https://staging-app.matproof.com
+    # Canonical public origin for transactional email links (getAppBaseUrl).
+    APP_URL: https://staging-app.matproof.com
+    NEXT_PUBLIC_API_URL: https://staging-api.matproof.com
+    NEXT_PUBLIC_PORTAL_URL: https://staging-portal.matproof.com
+    PORTAL_URL: https://staging-portal.matproof.com
+    PRIVATEMODE_URL: http://matproof-api-staging-privatemode-proxy:8080/v1
+  secret:
+    - DATABASE_URL
+    - DIRECT_DATABASE_URL
+    - AUTH_SECRET
+    - GIT_SHA
+    - SECRET_KEY
+    - AUTH_GOOGLE_ID
+    - AUTH_GOOGLE_SECRET
+    - AUTH_MICROSOFT_CLIENT_ID
+    - AUTH_MICROSOFT_CLIENT_SECRET
+    - APP_AWS_REGION
+    - APP_AWS_ACCESS_KEY_ID
+    - APP_AWS_SECRET_ACCESS_KEY
+    - APP_AWS_BUCKET_NAME
+    - APP_AWS_ORG_ASSETS_BUCKET
+    - OPENAI_API_KEY
+    - ANTHROPIC_API_KEY
+    - PRIVATEMODE_API_KEY
+    - MISTRAL_API_KEY
+    - RESEND_API_KEY
+    - RESEND_FROM_DEFAULT
+    - RESEND_FROM_SYSTEM
+    - TRIGGER_SECRET_KEY
+    - TRIGGER_SECRET_KEY_API
+    - REVALIDATION_SECRET
+    - INTERNAL_API_TOKEN
+    - FIRECRAWL_API_KEY
+    - UPSTASH_REDIS_REST_URL
+    - UPSTASH_REDIS_REST_TOKEN
+    - DUB_API_KEY
+    - OPENSANCTIONS_API_KEY
+    - STRIPE_SECRET_KEY
+    - STRIPE_PENTEST_WEBHOOK_SECRET
+    - STRIPE_PENTEST_SUBSCRIPTION_PRICE_ID
+    - STRIPE_PENTEST_GROWTH_PRICE_ID
+    - STRIPE_PENTEST_OVERAGE_PRICE_ID
+
+retain_containers: 1

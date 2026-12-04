@@ -1,0 +1,40 @@
+{
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "description": "Proves that public zones enforce HTTPS, use a modern TLS floor, and that account access requires two-factor authentication.",
+  "category": "Infrastructure",
+  "authType": "api_key",
+  "docsUrl": "https://developers.cloudflare.com/api/",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "dynamic",
+  "status": "unverified",
+  "checkCount": 4,
+  "checks": [
+    {
+      "slug": "always_use_https",
+      "name": "Zones redirect HTTP to HTTPS",
+      "description": "Every zone must force plain HTTP requests to HTTPS. Traffic that stays on HTTP exposes session cookies and credentials in transit.",
+      "defaultSeverity": "high"
+    },
+    {
+      "slug": "min_tls_version",
+      "name": "Zones require TLS 1.2 or higher",
+      "description": "TLS 1.0 and 1.1 are deprecated and fail most audit baselines. Every zone must set its minimum version to 1.2 or 1.3.",
+      "defaultSeverity": "high"
+    },
+    {
+      "slug": "dnssec_enabled",
+      "name": "Zones have DNSSEC active",
+      "description": "DNSSEC signs DNS answers so a resolver can detect a forged record. Without it, a poisoned answer can redirect a whole domain.",
+      "defaultSeverity": "medium"
+    },
+    {
+      "slug": "members_two_factor",
+      "name": "Account members use two-factor authentication",
+      "description": "Cloudflare controls DNS and TLS for every domain on the account. A member without a second factor is a single stolen password away from full control.",
+      "defaultSeverity": "critical"
+    }
+  ]
+}

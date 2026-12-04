@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Matproof</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+--primary: #1a56db;
+--primary-light: #e8eefb;
+--text: #1f2937;
+--text-muted: #6b7280;
+--border: #e5e7eb;
+--bg: #ffffff;
+--bg-muted: #f9fafb;
+--success: #059669;
+--warning: #d97706;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+color: var(--text);
+background: var(--bg);
+line-height: 1.7;
+max-width: 800px;
+margin: 0 auto;
+padding: 40px 32px;
+font-size: 15px;
+}
+
+h1 {
+font-size: 28px;
+font-weight: 700;
+color: var(--primary);
+margin-bottom: 8px;
+padding-bottom: 16px;
+border-bottom: 3px solid var(--primary);
+}
+h2 {
+font-size: 22px;
+font-weight: 600;
+color: var(--text);
+margin-top: 40px;
+margin-bottom: 16px;
+padding-bottom: 8px;
+border-bottom: 1px solid var(--border);
+}
+h3 {
+font-size: 17px;
+font-weight: 600;
+color: var(--text);
+margin-top: 28px;
+margin-bottom: 12px;
+}
+h4 {
+font-size: 15px;
+font-weight: 600;
+color: var(--text-muted);
+margin-top: 20px;
+margin-bottom: 8px;
+}
+p { margin-bottom: 12px; }
+
+blockquote {
+background: var(--primary-light);
+border-left: 4px solid var(--primary);
+padding: 12px 16px;
+margin: 16px 0;
+border-radius: 0 8px 8px 0;
+font-size: 14px;
+}
+blockquote p { margin-bottom: 4px; }
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 16px 0;
+font-size: 14px;
+}
+thead {
+background: var(--bg-muted);
+}
+th {
+font-weight: 600;
+text-align: left;
+padding: 10px 12px;
+border: 1px solid var(--border);
+font-size: 13px;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+color: var(--text-muted);
+}
+td {
+padding: 10px 12px;
+border: 1px solid var(--border);
+vertical-align: top;
+}
+tr:nth-child(even) { background: var(--bg-muted); }
+
+ul, ol {
+margin: 8px 0 16px 24px;
+}
+li {
+margin-bottom: 4px;
+}
+li > ul, li > ol {
+margin-top: 4px;
+margin-bottom: 4px;
+}
+
+ul li input[type="checkbox"] {
+margin-right: 8px;
+transform: scale(1.2);
+}
+
+code {
+background: var(--bg-muted);
+padding: 2px 6px;
+border-radius: 4px;
+font-size: 13px;
+font-family: 'SF Mono', 'Fira Code', monospace;
+}
+pre {
+background: #1f2937;
+color: #e5e7eb;
+padding: 16px;
+border-radius: 8px;
+overflow-x: auto;
+margin: 16px 0;
+font-size: 13px;
+}
+pre code {
+background: none;
+padding: 0;
+color: inherit;
+}
+
+hr {
+border: none;
+border-top: 2px solid var(--border);
+margin: 32px 0;
+}
+
+strong { font-weight: 600; }
+
+a {
+color: var(--primary);
+text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+body::after {
+content: '';
+display: block;
+margin-top: 48px;
+padding-top: 24px;
+border-top: 2px solid var(--primary);
+}
+
+@media print {
+body {
+max-width: 100%;
+padding: 20px;
+font-size: 12px;
+}
+h1 { font-size: 22px; }
+h2 { font-size: 18px; page-break-after: avoid; }
+h3 { font-size: 14px; page-break-after: avoid; }
+table { font-size: 11px; page-break-inside: avoid; }
+th { font-size: 10px; }
+pre { font-size: 10px; }
+blockquote { page-break-inside: avoid; }
+h2, h3 { page-break-after: avoid; }
+table, pre, blockquote { page-break-inside: avoid; }
+a { color: var(--text); }
+a[href]::after { content: none; }
+@page {
+margin: 2cm;
+@bottom-center {
+content: "Matproof — matproof.com";
+font-size: 10px;
+color: #6b7280;
+}
+}
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Matproof</h1>
+</header>
+<h1 id="matproof-user-guide">Matproof User Guide</h1>
+<blockquote>
+<p><strong>For:</strong> All Matproof users (admins, managers,
+employees, auditors) <strong>Version:</strong> 1.0 | February 2026</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a href="#1-frameworks--compliance-dashboard">Frameworks &amp;
+Compliance Dashboard</a></li>
+<li><a href="#2-risk-management">Risk Management</a></li>
+<li><a href="#3-vendor-management">Vendor Management</a></li>
+<li><a href="#4-policy-management">Policy Management</a></li>
+<li><a href="#5-tasks--evidence">Tasks &amp; Evidence</a></li>
+<li><a href="#6-controls">Controls</a></li>
+<li><a href="#7-people--team-management">People &amp; Team
+Management</a></li>
+<li><a href="#8-knowledge-base">Knowledge Base</a></li>
+<li><a href="#9-cloud-tests--integrations">Cloud Tests &amp;
+Integrations</a></li>
+<li><a href="#10-trust-portal">Trust Portal</a></li>
+<li><a href="#11-settings">Settings</a></li>
+<li><a href="#12-employee-portal">Employee Portal</a></li>
+<li><a href="#13-auditor-view">Auditor View</a></li>
+</ol>
+<hr />
+<h2 id="frameworks-compliance-dashboard">1. Frameworks &amp; Compliance
+Dashboard</h2>
+<p><strong>Path:</strong> Sidebar → Frameworks</p>
+<p>The Frameworks page is your compliance command center. It shows every
+active compliance framework (DORA, ISO 27001, etc.) with real-time
+progress tracking.</p>
+<h3 id="what-you-see">What You See</h3>
+<p>Matproof supports 11 frameworks: DORA, BaFin MaRisk, NIS 2, GDPR, ISO
+27001, SOC 2, PCI DSS, HIPAA, ISO 42001, ISO 9001, and NEN 7510. You can
+activate multiple frameworks — overlapping requirements are mapped so
+you don’t duplicate work.</p>
+<p>Each framework card displays: - <strong>Framework name</strong> and
+regulatory reference - <strong>Compliance score</strong> — percentage of
+requirements met - <strong>Controls</strong> — number of implemented
+vs. total controls - <strong>Policies</strong> — published vs. total
+required policies - <strong>Tasks</strong> — completed evidence items
+vs. total - <strong>Findings</strong> — open issues that need
+resolution</p>
+<h3 id="drilling-into-a-framework">Drilling Into a Framework</h3>
+<p>Click a framework to see: - <strong>Requirements list</strong> —
+Every article/requirement in the framework - <strong>Mapped
+controls</strong> — Which controls address each requirement -
+<strong>Linked policies</strong> — Policies that document your
+compliance - <strong>Evidence status</strong> — Task completion per
+requirement</p>
+<p>Click any individual requirement to see its full detail: the
+regulation text, your mapped controls, linked policies, and evidence
+tasks.</p>
+<h3 id="compliance-score-calculation">Compliance Score Calculation</h3>
+<p>Your overall score combines four pillars:</p>
+<table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th>How It’s Calculated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Policies</td>
+<td>Published policies / Total required policies</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Completed tasks / Total tasks</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Team members who acknowledged policies / Total members</td>
+</tr>
+<tr>
+<td>Findings</td>
+<td>Resolved findings / Total findings</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="risk-management">2. Risk Management</h2>
+<p><strong>Path:</strong> Sidebar → Risks</p>
+<p>The risk register is where you identify, assess, and track all
+ICT-related risks. DORA Articles 5-7 require a formal ICT risk
+management framework.</p>
+<h3 id="creating-a-risk">Creating a Risk</h3>
+<ol type="1">
+<li>Click <strong>Add Risk</strong></li>
+<li>Fill in the risk details:</li>
+</ol>
+<p><strong>Required fields:</strong> - <strong>Title</strong> — Short,
+descriptive name (e.g., “Cloud provider concentration risk”) -
+<strong>Description</strong> — Detailed scenario describing the risk -
+<strong>Status</strong> — Open, Pending, or Closed</p>
+<p><strong>Assessment fields:</strong> - <strong>Likelihood</strong> —
+Probability of occurrence (1 = Very Low, 5 = Very High) -
+<strong>Impact</strong> — Severity if it occurs (1 = Minimal, 5 =
+Catastrophic) - <strong>Category</strong> — Risk domain (Cyber, Vendor,
+Operational, Compliance, etc.) - <strong>Treatment</strong> — How you
+handle it (Accept, Mitigate, Transfer, Avoid)</p>
+<p><strong>Tracking fields:</strong> - <strong>Owner</strong> — Team
+member responsible - <strong>Department</strong> — Organizational unit -
+<strong>Deadline</strong> — Target date for risk treatment</p>
+<h3 id="risk-statuses">Risk Statuses</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open</strong></td>
+<td>Risk identified, treatment in progress</td>
+</tr>
+<tr>
+<td><strong>Pending</strong></td>
+<td>Awaiting decision or additional information</td>
+</tr>
+<tr>
+<td><strong>Closed</strong></td>
+<td>Risk treated, accepted, or no longer applicable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bulk-operations">Bulk Operations</h3>
+<p>Select multiple risks using the checkboxes, then: - <strong>Change
+status</strong> — Move multiple risks to a new status -
+<strong>Assign</strong> — Assign risks to a team member -
+<strong>Delete</strong> — Remove risks that are no longer relevant</p>
+<h3 id="filtering-search">Filtering &amp; Search</h3>
+<p>Use the filters at the top to narrow your view: - Filter by
+<strong>status</strong> (Open, Pending, Closed) - Filter by
+<strong>department</strong> - Filter by <strong>assignee</strong> -
+<strong>Search</strong> by risk title or description</p>
+<hr />
+<h2 id="vendor-management">3. Vendor Management</h2>
+<p><strong>Path:</strong> Sidebar → Vendors</p>
+<p>Manage your ICT third-party service providers as required by DORA
+Article 28.</p>
+<h3 id="vendor-overview">Vendor Overview</h3>
+<p>The main vendor page shows: - Total vendor count by criticality level
+- Vendor distribution charts - Contract renewal timeline - Risk score
+summary</p>
+<h3 id="adding-a-vendor">Adding a Vendor</h3>
+<p>Click <strong>Add Vendor</strong> and provide:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basic Info</strong></td>
+<td>Name, category, website, description</td>
+</tr>
+<tr>
+<td><strong>Contract</strong></td>
+<td>Start date, end date, renewal terms</td>
+</tr>
+<tr>
+<td><strong>Criticality</strong></td>
+<td>Critical / Important / Standard</td>
+</tr>
+<tr>
+<td><strong>Risk Assessment</strong></td>
+<td>Inherent risk score, residual risk score</td>
+</tr>
+<tr>
+<td><strong>Contacts</strong></td>
+<td>Primary contact name, email, phone</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vendor-criticality-assessment">Vendor Criticality
+Assessment</h3>
+<p>Assess each vendor’s criticality based on: - <strong>Business
+impact</strong> — What happens if this vendor is unavailable? -
+<strong>Data sensitivity</strong> — What data do they process or store?
+- <strong>Substitutability</strong> — How easily can you switch to an
+alternative? - <strong>Regulatory requirements</strong> — Are they part
+of a regulated function?</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 27%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr>
+<th>Level</th>
+<th>Criteria</th>
+<th>DORA Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Critical</strong></td>
+<td>Business cannot operate without them; processes sensitive data</td>
+<td>Full Art. 28 assessment, annual review, documented exit strategy,
+audit rights</td>
+</tr>
+<tr>
+<td><strong>Important</strong></td>
+<td>Significant disruption if unavailable; moderate data access</td>
+<td>Regular monitoring, exit strategy, periodic review</td>
+</tr>
+<tr>
+<td><strong>Standard</strong></td>
+<td>Limited impact; minimal data access</td>
+<td>Basic oversight, contract review at renewal</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dora-register">DORA Register</h3>
+<p>Click the <strong>DORA Register</strong> tab to see the Art. 28
+formatted view: - Provider identification details - Services
+classification - Data processing locations and jurisdictions -
+Subcontractor chain - Exit strategy documentation status - Audit rights
+and last audit date - Concentration risk assessment</p>
+<h3 id="vendor-tasks">Vendor Tasks</h3>
+<p>Each vendor can have associated tasks for: - Due diligence
+assessments - Annual reviews - Contract renewal actions - Incident
+response coordination - Exit strategy documentation</p>
+<h3 id="vendor-risk-assessment">Vendor Risk Assessment</h3>
+<p>For each vendor, assess: - <strong>Inherent risk</strong> — Risk
+before any controls are applied - <strong>Residual risk</strong> — Risk
+after controls and mitigations - View risk scores as visual charts</p>
+<hr />
+<h2 id="policy-management">4. Policy Management</h2>
+<p><strong>Path:</strong> Sidebar → Policies</p>
+<p>Create, manage, and publish your ICT policies as required by
+DORA.</p>
+<h3 id="policy-overview-dashboard">Policy Overview Dashboard</h3>
+<p>The overview shows: - Total policies vs. published count - Draft
+policies awaiting review - Policies currently in review - Archived
+policies</p>
+<h3 id="policy-lifecycle">Policy Lifecycle</h3>
+<pre><code>Draft → In Review → Published → Archived</code></pre>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Draft</strong></td>
+<td>Policy is being written or edited</td>
+</tr>
+<tr>
+<td><strong>In Review</strong></td>
+<td>Submitted for approval, awaiting sign-off</td>
+</tr>
+<tr>
+<td><strong>Published</strong></td>
+<td>Approved and active — visible to all team members</td>
+</tr>
+<tr>
+<td><strong>Archived</strong></td>
+<td>Superseded by a newer version, kept for audit trail</td>
+</tr>
+</tbody>
+</table>
+<h3 id="creating-editing-a-policy">Creating / Editing a Policy</h3>
+<ol type="1">
+<li>Click on a policy to open the editor</li>
+<li>Edit the policy content directly</li>
+<li>Set an <strong>owner</strong> (person responsible for the
+policy)</li>
+<li>Set an <strong>approver</strong> (person who signs off)</li>
+</ol>
+<h3 id="ai-policy-generation">AI Policy Generation</h3>
+<p>Matproof can generate complete policy drafts using AI:</p>
+<ol type="1">
+<li>Open a policy in Draft status</li>
+<li>Click the <strong>AI Generate</strong> button</li>
+<li>Select your language (German or English)</li>
+<li>The AI generates content based on:
+<ul>
+<li>Your organization context (collected during onboarding)</li>
+<li>The specific DORA article requirements</li>
+<li>Industry best practices</li>
+</ul></li>
+<li>Review the generated content carefully</li>
+<li>Customize to match your actual processes</li>
+<li>Submit for review</li>
+</ol>
+<h3 id="publishing-a-policy">Publishing a Policy</h3>
+<ol type="1">
+<li>Set the policy status to <strong>In Review</strong></li>
+<li>The designated approver reviews the content</li>
+<li>Once approved, change status to <strong>Published</strong></li>
+<li>Published policies appear in the Knowledge Base and Employee
+Portal</li>
+<li>Team members receive notifications to acknowledge the policy</li>
+</ol>
+<h3 id="policy-versioning">Policy Versioning</h3>
+<p>When you update a published policy: - The previous version is
+automatically archived - A new version is created for editing - Full
+version history is maintained for audit trail</p>
+<hr />
+<h2 id="tasks-evidence">5. Tasks &amp; Evidence</h2>
+<p><strong>Path:</strong> Sidebar → Tasks</p>
+<p>Tasks are evidence items that prove your DORA compliance. Each task
+is linked to specific controls and framework requirements.</p>
+<h3 id="views">Views</h3>
+<p>Switch between two views: - <strong>Categories</strong> — Tasks
+grouped by control/requirement area - <strong>List</strong> — Flat list
+of all tasks</p>
+<h3 id="task-statuses">Task Statuses</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Icon</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Not Started</strong></td>
+<td>—</td>
+<td>No work begun</td>
+</tr>
+<tr>
+<td><strong>In Progress</strong></td>
+<td>—</td>
+<td>Evidence collection underway</td>
+</tr>
+<tr>
+<td><strong>Done</strong></td>
+<td>—</td>
+<td>Evidence provided, task complete</td>
+</tr>
+<tr>
+<td><strong>Not Relevant</strong></td>
+<td>—</td>
+<td>Doesn’t apply to your organization</td>
+</tr>
+</tbody>
+</table>
+<h3 id="working-on-a-task">Working on a Task</h3>
+<ol type="1">
+<li>Click a task to open it</li>
+<li>Read the <strong>description</strong> — it tells you what evidence
+is needed</li>
+<li>Upload documentation or describe your implementation</li>
+<li>Change the status as you progress</li>
+<li>Mark as <strong>Done</strong> when complete</li>
+</ol>
+<h3 id="task-assignment">Task Assignment</h3>
+<p>Each task can be assigned to a team member: - Click
+<strong>Assign</strong> on a task - Select the responsible person -
+They’ll see the task on their personal dashboard</p>
+<h3 id="bulk-operations-1">Bulk Operations</h3>
+<p>Select multiple tasks to: - <strong>Change status</strong> — Move
+tasks in bulk - <strong>Assign</strong> — Assign to a team member -
+<strong>Delete</strong> — Remove irrelevant tasks</p>
+<h3 id="evidence-automation">Evidence Automation</h3>
+<p>If you’ve connected cloud integrations (AWS, Azure, GCP), some tasks
+can collect evidence automatically: - Automated checks run on a schedule
+- Results appear as evidence on the task - View automation run history
+(Success / Failed / Evaluating)</p>
+<h3 id="exporting-evidence">Exporting Evidence</h3>
+<p>Owners and Admins can export all evidence: 1. Click the
+<strong>Export</strong> button on the Tasks page 2. Download a complete
+evidence package 3. Use for audit preparation or regulator
+submission</p>
+<hr />
+<h2 id="controls">6. Controls</h2>
+<p><strong>Path:</strong> Sidebar → Controls</p>
+<p>Controls are the bridge between your policies/evidence and framework
+requirements. Each control maps one or more policies and tasks to
+specific DORA requirements.</p>
+<h3 id="what-a-control-contains">What a Control Contains</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Descriptive control title</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>What the control achieves</td>
+</tr>
+<tr>
+<td><strong>Framework mapping</strong></td>
+<td>Which DORA articles it addresses</td>
+</tr>
+<tr>
+<td><strong>Policies</strong></td>
+<td>Linked policy documents</td>
+</tr>
+<tr>
+<td><strong>Tasks</strong></td>
+<td>Linked evidence items</td>
+</tr>
+<tr>
+<td><strong>Requirements</strong></td>
+<td>Specific framework requirements covered</td>
+</tr>
+</tbody>
+</table>
+<h3 id="creating-a-control">Creating a Control</h3>
+<ol type="1">
+<li>Click <strong>Add Control</strong></li>
+<li>Provide a name and description</li>
+<li>Link to one or more policies</li>
+<li>Link evidence tasks</li>
+<li>Map to framework requirements</li>
+</ol>
+<p>Controls are typically pre-generated when you activate a framework.
+You can add custom controls for organization-specific requirements.</p>
+<hr />
+<h2 id="people-team-management">7. People &amp; Team Management</h2>
+<p><strong>Path:</strong> Sidebar → People</p>
+<p>Manage your organization’s team members, their roles, and compliance
+status.</p>
+<h3 id="tabs">Tabs</h3>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 64%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Team Members</strong></td>
+<td>View and manage all organization members</td>
+</tr>
+<tr>
+<td><strong>Employee Tasks</strong></td>
+<td>See task assignments per person (visible when employees exist)</td>
+</tr>
+<tr>
+<td><strong>Devices</strong></td>
+<td>Track device compliance (when MDM is connected)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inviting-members">Inviting Members</h3>
+<ol type="1">
+<li>Click <strong>Invite Team Member</strong></li>
+<li>Enter their email address</li>
+<li>Select their role</li>
+<li>They receive an email invitation</li>
+</ol>
+<h3 id="roles">Roles</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Owner</strong></td>
+<td>Full access, can delete org, transfer ownership</td>
+</tr>
+<tr>
+<td><strong>Admin</strong></td>
+<td>Full feature access, can invite/manage members</td>
+</tr>
+<tr>
+<td><strong>Manager</strong></td>
+<td>Manage risks, vendors, tasks, view reports</td>
+</tr>
+<tr>
+<td><strong>Employee</strong></td>
+<td>View published policies, complete assigned tasks</td>
+</tr>
+<tr>
+<td><strong>Contractor</strong></td>
+<td>Same as Employee, temporary access</td>
+</tr>
+<tr>
+<td><strong>Auditor</strong></td>
+<td>Read-only access to all compliance data</td>
+</tr>
+</tbody>
+</table>
+<h3 id="member-management">Member Management</h3>
+<p>For each member, you can: - Change their role - Deactivate their
+account (preserves data, removes access) - Reactivate a deactivated
+member - View their task completion status - See which policies they’ve
+acknowledged</p>
+<h3 id="device-compliance">Device Compliance</h3>
+<p>If integrated with an MDM solution: - View all registered devices -
+See compliance status per device - Track device types (laptop, mobile,
+tablet) - Monitor compliance scores</p>
+<hr />
+<h2 id="knowledge-base">8. Knowledge Base</h2>
+<p><strong>Path:</strong> Sidebar → Knowledge Base</p>
+<p>Your centralized compliance documentation repository.</p>
+<h3 id="sections">Sections</h3>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Published Policies</strong></td>
+<td>All currently active, published policies</td>
+</tr>
+<tr>
+<td><strong>Context</strong></td>
+<td>Organization background information (from onboarding)</td>
+</tr>
+<tr>
+<td><strong>Manual Answers</strong></td>
+<td>Responses to security questionnaires</td>
+</tr>
+<tr>
+<td><strong>Additional Documents</strong></td>
+<td>Supporting compliance documentation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="purpose">Purpose</h3>
+<p>The Knowledge Base serves as a single source of truth for: - Auditors
+reviewing your compliance posture - Team members looking up current
+policies - Questionnaire completion (auto-populates from stored answers)
+- External stakeholder due diligence requests</p>
+<hr />
+<h2 id="cloud-tests-integrations">9. Cloud Tests &amp; Integrations</h2>
+<p><strong>Path:</strong> Sidebar → Integrations / Cloud Tests</p>
+<p>Connect your cloud infrastructure for automated security
+scanning.</p>
+<h3 id="supported-providers">Supported Providers</h3>
+<ul>
+<li>Amazon Web Services (AWS)</li>
+<li>Google Cloud Platform (GCP)</li>
+<li>Microsoft Azure</li>
+</ul>
+<h3 id="setting-up-an-integration">Setting Up an Integration</h3>
+<ol type="1">
+<li>Go to <strong>Integrations</strong></li>
+<li>Select your cloud provider</li>
+<li>Enter the required credentials (stored encrypted)</li>
+<li>Test the connection</li>
+<li>Once connected, automated checks begin running</li>
+</ol>
+<h3 id="cloud-tests">Cloud Tests</h3>
+<p>After connecting a provider: - Security checks run automatically -
+Results show as findings with severity levels (Critical / High / Medium
+/ Low) - Each finding includes: - Description of the issue - Remediation
+steps - Severity classification - When it was detected - Findings link
+to relevant tasks and controls</p>
+<h3 id="managing-credentials">Managing Credentials</h3>
+<p>Go to <strong>Settings → Secrets</strong> to manage integration
+credentials: - Add new secrets for cloud providers - Rotate credentials
+- View which integrations use which secrets</p>
+<hr />
+<h2 id="trust-portal">10. Trust Portal</h2>
+<p><strong>Path:</strong> Sidebar → Trust</p>
+<p>Create a public-facing trust portal to share your compliance status
+with customers, partners, and prospects.</p>
+<h3 id="setting-up-your-trust-portal">Setting Up Your Trust Portal</h3>
+<ol type="1">
+<li>Go to <strong>Trust → Portal Settings</strong></li>
+<li>Enable the public portal</li>
+<li>Configure your portal URL</li>
+<li>Add your compliance certifications:
+<ul>
+<li>SOC 2 Type 1 / Type 2</li>
+<li>ISO 27001</li>
+<li>GDPR</li>
+<li>PCI DSS</li>
+<li>Other applicable certifications</li>
+</ul></li>
+<li>Upload certification documents</li>
+<li>Manage public FAQs</li>
+<li>Set a contact email for portal inquiries</li>
+</ol>
+<h3 id="what-visitors-see">What Visitors See</h3>
+<p>Your public trust portal displays: - Organization compliance status -
+Active certifications with status - Downloadable compliance documents
+(for approved visitors) - FAQs about your security posture - Contact
+information for compliance inquiries</p>
+<h3 id="access-requests">Access Requests</h3>
+<p>External parties can request access to detailed compliance documents.
+You can approve or deny these requests from the Trust settings.</p>
+<hr />
+<h2 id="settings">11. Settings</h2>
+<p><strong>Path:</strong> Sidebar → Settings</p>
+<h3 id="organization-settings">Organization Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organization Name</td>
+<td>Your company name on the platform</td>
+</tr>
+<tr>
+<td>Website</td>
+<td>Your company URL</td>
+</tr>
+<tr>
+<td>Logo</td>
+<td>Organization logo (appears in reports)</td>
+</tr>
+<tr>
+<td>Advanced Mode</td>
+<td>Enable additional compliance features</td>
+</tr>
+</tbody>
+</table>
+<h3 id="user-settings">User Settings</h3>
+<p><strong>Path:</strong> Settings → User</p>
+<ul>
+<li>Update your profile information</li>
+<li>Configure email notification preferences</li>
+<li>Set notification frequency and types</li>
+</ul>
+<h3 id="api-keys">API Keys</h3>
+<p><strong>Path:</strong> Settings → API Keys</p>
+<p>Generate API keys for programmatic access to Matproof data. Useful
+for: - Custom reporting - Integration with internal tools - Automated
+compliance data extraction</p>
+<h3 id="secrets">Secrets</h3>
+<p><strong>Path:</strong> Settings → Secrets</p>
+<p>Store encrypted credentials for cloud integrations: - AWS access keys
+- GCP service account credentials - Azure connection strings</p>
+<h3 id="context-hub">Context Hub</h3>
+<p><strong>Path:</strong> Settings → Context Hub</p>
+<p>View and edit the organization context data collected during
+onboarding: - Company background and operations - Services provided -
+Critical vendor information - System descriptions - This data feeds into
+AI policy generation</p>
+<hr />
+<h2 id="employee-portal">12. Employee Portal</h2>
+<p><strong>URL:</strong> https://portal.matproof.com</p>
+<p>The Employee Portal is a separate application for general staff who
+need to:</p>
+<h3 id="what-employees-do-here">What Employees Do Here</h3>
+<ol type="1">
+<li><strong>View published policies</strong> — Read all active
+organization policies</li>
+<li><strong>Acknowledge policies</strong> — Confirm they’ve read and
+understood each policy</li>
+<li><strong>Complete assigned tasks</strong> — Work through compliance
+tasks assigned to them</li>
+<li><strong>Track their progress</strong> — See which items are
+pending</li>
+</ol>
+<h3 id="how-it-works">How It Works</h3>
+<ol type="1">
+<li>Employee receives an invitation email</li>
+<li>They sign in at portal.matproof.com</li>
+<li>They see their dashboard with pending items</li>
+<li>They review and acknowledge each policy</li>
+<li>They complete any assigned tasks</li>
+<li>Progress is tracked automatically and reflected in the main
+compliance dashboard</li>
+</ol>
+<hr />
+<h2 id="auditor-view">13. Auditor View</h2>
+<p><strong>Path:</strong> Available to users with Auditor role</p>
+<p>Auditors get a dedicated read-only view of the organization’s
+compliance posture.</p>
+<h3 id="what-auditors-see">What Auditors See</h3>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company Background</td>
+<td>Organization description and operations</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>Products and services provided</td>
+</tr>
+<tr>
+<td>System Description</td>
+<td>ICT infrastructure overview</td>
+</tr>
+<tr>
+<td>Critical Vendors</td>
+<td>Key third-party providers</td>
+</tr>
+<tr>
+<td>Employee Count</td>
+<td>Organization size</td>
+</tr>
+<tr>
+<td>C-Suite Information</td>
+<td>Key executives and their roles</td>
+</tr>
+<tr>
+<td>Report Signatory</td>
+<td>Who signs compliance reports</td>
+</tr>
+</tbody>
+</table>
+<h3 id="auditor-capabilities">Auditor Capabilities</h3>
+<ul>
+<li>View all compliance data (read-only)</li>
+<li>Review evidence and documentation</li>
+<li>Access the Knowledge Base</li>
+<li>Export evidence packages</li>
+<li>No ability to modify any data</li>
+</ul>
+<hr />
+<h2 id="keyboard-shortcuts-tips">Keyboard Shortcuts &amp; Tips</h2>
+<h3 id="general-tips">General Tips</h3>
+<ul>
+<li><strong>Use the search bar</strong> — Available on most list pages
+to quickly find items</li>
+<li><strong>Bulk operations</strong> — Select multiple items with
+checkboxes for batch actions</li>
+<li><strong>Filters persist</strong> — Your filter selections are
+remembered within a session</li>
+<li><strong>Language toggle</strong> — Switch between German and English
+anytime without losing your place</li>
+</ul>
+<h3 id="workflow-tips">Workflow Tips</h3>
+<ol type="1">
+<li><strong>Start with vendors</strong> — The ICT vendor register is the
+most frequently audited DORA requirement</li>
+<li><strong>Assign everything</strong> — Every risk, task, and policy
+should have an owner</li>
+<li><strong>Use AI generation</strong> — Generate policy drafts with AI,
+then customize them</li>
+<li><strong>Check the dashboard weekly</strong> — The compliance score
+gives you a quick health check</li>
+<li><strong>Document as you go</strong> — Add evidence to tasks
+immediately when you complete work</li>
+</ol>
+<hr />
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>Q: How long does initial setup take?</strong> A: The
+onboarding wizard takes about 10 minutes. Full framework initialization
+(controls, policies, tasks) runs in the background and takes 1-2
+minutes.</p>
+<p><strong>Q: Can I use multiple frameworks simultaneously?</strong> A:
+Yes. Matproof supports 11 frameworks: DORA, BaFin MaRisk, NIS 2, GDPR,
+ISO 27001, SOC 2, PCI DSS, HIPAA, ISO 42001, ISO 9001, and NEN 7510.
+Controls and tasks can be mapped to multiple frameworks at once, so
+overlapping requirements don’t create duplicate work.</p>
+<p><strong>Q: How does AI policy generation work?</strong> A: Matproof
+uses your organization context (industry, size, infrastructure,
+services) to generate tailored policy drafts. You should always review
+and customize AI-generated content before publishing.</p>
+<p><strong>Q: Can I export data for my auditor?</strong> A: Yes. Use the
+Evidence Export feature on the Tasks page to generate a complete
+evidence package. Alternatively, invite your auditor with the Auditor
+role for direct platform access.</p>
+<p><strong>Q: What happens if I delete a published policy?</strong> A:
+Published policies are archived, not deleted. The full version history
+is preserved for audit trail purposes.</p>
+<p><strong>Q: How do I report an ICT incident?</strong> A: Go to Tasks,
+find the incident reporting templates. DORA requires initial
+notification within 4 hours of classification, an intermediate report
+within 72 hours, and a final report within 1 month.</p>
+<p><strong>Q: Can external vendors access the platform?</strong> A: Yes,
+through the Trust Portal. You can share compliance documentation and
+manage access requests from external parties.</p>
+</body>
+</html>

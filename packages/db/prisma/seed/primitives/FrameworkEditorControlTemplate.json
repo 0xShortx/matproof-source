@@ -1,0 +1,3229 @@
+[
+  {
+    "id": "frk_ct_68406fc94e08f884cc085ded",
+    "name": "Secure Data Transfer",
+    "description": "Protect Information in Transit",
+    "createdAt": "2025-06-04 16:09:44.637",
+    "updatedAt": "2025-06-04 19:41:05.066"
+  },
+  {
+    "id": "frk_ct_684071e280c4e0f777b957f7",
+    "name": "Data Privacy",
+    "description": "Protect Privacy and Personal Data (PII)",
+    "createdAt": "2025-06-04 16:18:42.339",
+    "updatedAt": "2025-06-04 19:41:05.908"
+  },
+  {
+    "id": "frk_ct_684073617d0706858cceb8c7",
+    "name": "Asset Return",
+    "description": "Ensure Return of Assets Upon Termination",
+    "createdAt": "2025-06-04 16:25:04.708",
+    "updatedAt": "2025-06-04 19:41:06.360"
+  },
+  {
+    "id": "frk_ct_68407429371f33886d8ab80d",
+    "name": "Encryption Key Management",
+    "description": "Implement Cryptographic Key Lifecycle Management",
+    "createdAt": "2025-06-04 16:28:25.083",
+    "updatedAt": "2025-06-04 19:41:06.998"
+  },
+  {
+    "id": "frk_ct_6840705b6dcee0506dabacfb",
+    "name": "Regulatory Compliance",
+    "description": "Identify and Comply with Legal and Contractual Requirements",
+    "createdAt": "2025-06-04 16:12:11.272",
+    "updatedAt": "2025-06-04 19:41:05.205"
+  },
+  {
+    "id": "frk_ct_6840738800f98fa3c0f3a3ae",
+    "name": "Configuration & Patch Management",
+    "description": "Harden baselines; patch swiftly",
+    "createdAt": "2025-06-04 16:25:43.882",
+    "updatedAt": "2025-06-04 19:41:06.507"
+  },
+  {
+    "id": "frk_ct_684072e06f4a49ee669076cc",
+    "name": "Endpoint Protection",
+    "description": "Protect Systems Against Malware",
+    "createdAt": "2025-06-04 16:22:56.279",
+    "updatedAt": "2025-06-09 02:50:51.955"
+  },
+  {
+    "id": "frk_ct_684070831cc83c4ab4c2c4d8",
+    "name": "Security Logging",
+    "description": "Enable Logging of Security Events",
+    "createdAt": "2025-06-04 16:12:50.757",
+    "updatedAt": "2025-06-04 19:41:05.344"
+  },
+  {
+    "id": "frk_ct_6840731ae0b857152b35ca8f",
+    "name": "Remote-Work Security",
+    "description": "Implement Secure Remote Working Practices",
+    "createdAt": "2025-06-04 16:23:54.000",
+    "updatedAt": "2025-06-04 19:41:06.238"
+  },
+  {
+    "id": "frk_ct_684073ba24475a83ba048022",
+    "name": "Segregation of duties",
+    "description": "Implement Segregation of Duties",
+    "createdAt": "2025-06-04 16:26:33.778",
+    "updatedAt": "2025-06-04 19:41:06.631"
+  },
+  {
+    "id": "frk_ct_684073d541bfb8b8b777e529",
+    "name": "Threat intelligence",
+    "description": "Implement a Threat Intelligence Program",
+    "createdAt": "2025-06-04 16:27:01.369",
+    "updatedAt": "2025-06-04 19:41:06.752"
+  },
+  {
+    "id": "frk_ct_68407c9513000617776104c7",
+    "name": "Acceptable Use",
+    "description": "Establish an Acceptable Use Policy for Information and Assets",
+    "createdAt": "2025-06-04 17:04:20.799",
+    "updatedAt": "2025-06-04 19:41:07.258"
+  },
+  {
+    "id": "frk_ct_6849ba93636ff0155eb89158",
+    "name": "Utility Tool monitoring",
+    "description": "Audits the execution of privileged program",
+    "createdAt": "2025-06-11 17:19:15.284",
+    "updatedAt": "2025-06-11 17:19:15.284"
+  },
+  {
+    "id": "frk_ct_683f4a410cf5bf6d40bf3583",
+    "name": "Access Rights",
+    "description": "Manage User Access Rights Lifecycle",
+    "createdAt": "2025-06-03 19:17:20.504",
+    "updatedAt": "2025-06-04 19:41:03.426"
+  },
+  {
+    "id": "frk_ct_683f4ae4acbd63d0e558a6f5",
+    "name": "Credential Management",
+    "description": "Protect Authentication Information",
+    "createdAt": "2025-06-03 19:20:04.055",
+    "updatedAt": "2025-06-04 19:41:03.601"
+  },
+  {
+    "id": "frk_ct_683f4b7614d209f8b6ffd477",
+    "name": "Resource Capacity Management",
+    "description": "Perform Capacity Management for Resources",
+    "createdAt": "2025-06-03 19:22:30.199",
+    "updatedAt": "2025-06-04 19:41:03.729"
+  },
+  {
+    "id": "frk_ct_683f4c30e2d3f1117fa58e13",
+    "name": "Change management",
+    "description": "Apply Change Management for Information Systems",
+    "createdAt": "2025-06-03 19:25:36.373",
+    "updatedAt": "2025-06-04 19:41:03.850"
+  },
+  {
+    "id": "frk_ct_683f4c9db20e7cf4a303af1f",
+    "name": "Compliance Register",
+    "description": "Maintain compliance register exceptions",
+    "createdAt": "2025-06-03 19:27:24.623",
+    "updatedAt": "2025-06-04 19:41:03.972"
+  },
+  {
+    "id": "frk_ct_683f4dd564057a97ae323c9f",
+    "name": "Disaster Recovery Planning",
+    "description": "Test DR; meet RTO/RPO",
+    "createdAt": "2025-06-03 19:32:37.325",
+    "updatedAt": "2025-06-04 19:41:04.410"
+  },
+  {
+    "id": "frk_ct_683f4ef6c6a5481a377be413",
+    "name": "Standard Operating Procedures (SOPs)",
+    "description": "Document Operational Procedures",
+    "createdAt": "2025-06-03 19:37:26.001",
+    "updatedAt": "2025-06-04 19:41:04.534"
+  },
+  {
+    "id": "frk_ct_683f4f59dea367ca96145e14",
+    "name": "Independent ISMS Review",
+    "description": "Conduct Independent Review of the ISMS",
+    "createdAt": "2025-06-03 19:39:04.628",
+    "updatedAt": "2025-06-04 19:41:04.669"
+  },
+  {
+    "id": "frk_ct_683f50556124040dc15d62cb",
+    "name": "Continuity-Time Security",
+    "description": "Maintain Security During Disruptions",
+    "createdAt": "2025-06-03 19:43:16.530",
+    "updatedAt": "2025-06-04 19:41:04.806"
+  },
+  {
+    "id": "frk_ct_683f50aae46f5e4e096e6bb3",
+    "name": "Secure SDLC Integration",
+    "description": "Integrate Information Security into Project Management",
+    "createdAt": "2025-06-03 19:44:41.732",
+    "updatedAt": "2025-06-04 19:41:04.941"
+  },
+  {
+    "id": "frk_ct_684070c1f0091d850df02e59",
+    "name": "Mobile Security",
+    "description": "Enforce MDM on mobile",
+    "createdAt": "2025-06-04 16:13:52.979",
+    "updatedAt": "2025-06-04 19:41:05.484"
+  },
+  {
+    "id": "frk_ct_68407122565b1968676d93db",
+    "name": "Physical Access Control",
+    "description": "Control Physical Entry to Facilities",
+    "createdAt": "2025-06-04 16:15:29.760",
+    "updatedAt": "2025-06-04 19:41:05.759"
+  },
+  {
+    "id": "frk_ct_68407406644c56d42eac3295",
+    "name": "Endpoint Security",
+    "description": "Secure User Endpoint Devices",
+    "createdAt": "2025-06-04 16:27:49.808",
+    "updatedAt": "2025-06-04 19:41:06.874"
+  },
+  {
+    "id": "frk_ct_683f4d7360a876b972aba39a",
+    "name": "Vulnerability Management",
+    "description": "Manage both software and code vulnerabilities",
+    "createdAt": "2025-06-03 19:30:59.173",
+    "updatedAt": "2025-06-09 03:19:38.679"
+  },
+  {
+    "id": "frk_ct_683f3ecd42e62fde624c59c1",
+    "name": "Policy Compliance",
+    "description": "Ensure Compliance with Security Policies and Standards",
+    "createdAt": "2025-06-03 18:28:29.154",
+    "updatedAt": "2025-06-04 19:41:01.555"
+  },
+  {
+    "id": "frk_ct_683f4036b541126388e2989a",
+    "name": "Security Governance Roles",
+    "description": "Define Security Roles and Responsibilities",
+    "createdAt": "2025-06-03 18:34:29.668",
+    "updatedAt": "2025-06-04 19:41:01.679"
+  },
+  {
+    "id": "frk_ct_683f41e775f4ca03d8f6bae2",
+    "name": "Management Security Accountability",
+    "description": "Ensure Management Addresses Security Responsibilities",
+    "createdAt": "2025-06-03 18:41:43.467",
+    "updatedAt": "2025-06-04 19:41:01.801"
+  },
+  {
+    "id": "frk_ct_683f42c71eea99f22f9df060",
+    "name": "Asset Inventory",
+    "description": "Maintain an Inventory of Information Assets",
+    "createdAt": "2025-06-03 18:45:27.396",
+    "updatedAt": "2025-06-04 19:41:01.922"
+  },
+  {
+    "id": "frk_ct_683f43a65de3b6044e63220f",
+    "name": "Personnel Security",
+    "description": "Screen onboard offboard securely",
+    "createdAt": "2025-06-03 18:49:09.819",
+    "updatedAt": "2025-06-04 19:41:02.105"
+  },
+  {
+    "id": "frk_ct_683f4457b14856e700c8c25b",
+    "name": "Disciplinary process",
+    "description": "Establish a Disciplinary Process for Security Violations",
+    "createdAt": "2025-06-03 18:52:06.698",
+    "updatedAt": "2025-06-04 19:41:02.231"
+  },
+  {
+    "id": "frk_ct_683f44c8074680be528353c1",
+    "name": "Data Retention & Destruction",
+    "description": "Follow retention; securely dispose",
+    "createdAt": "2025-06-03 18:54:00.325",
+    "updatedAt": "2025-06-04 19:41:02.378"
+  },
+  {
+    "id": "frk_ct_683f45c5058c486f3fa5b7bc",
+    "name": "Regulatory Liaison",
+    "description": "Maintain Contact with Authorities",
+    "createdAt": "2025-06-03 18:58:13.372",
+    "updatedAt": "2025-06-04 19:41:02.510"
+  },
+  {
+    "id": "frk_ct_683f464bec8bea67de7b9c31",
+    "name": "Information Classification",
+    "description": "Classify Information by Sensitivity",
+    "createdAt": "2025-06-03 19:00:26.503",
+    "updatedAt": "2025-06-04 19:41:02.645"
+  },
+  {
+    "id": "frk_ct_683f46f3f181af3f93773c1d",
+    "name": "Security Monitoring & Detection",
+    "description": "Central SIEM with alerting",
+    "createdAt": "2025-06-03 19:03:14.483",
+    "updatedAt": "2025-06-04 19:41:02.777"
+  },
+  {
+    "id": "frk_ct_683f47cc2faa426603d6bee8",
+    "name": "Security Incident Management",
+    "description": "Establish an Incident Management Policy and Procedures",
+    "createdAt": "2025-06-03 19:06:52.138",
+    "updatedAt": "2025-06-04 19:41:03.035"
+  },
+  {
+    "id": "frk_ct_683f484fc7b5506ab97c26af",
+    "name": "Risk Management",
+    "description": "Maintain a Risk Management Program",
+    "createdAt": "2025-06-03 19:09:02.849",
+    "updatedAt": "2025-06-04 19:41:03.156"
+  },
+  {
+    "id": "frk_ct_683f48ee9534e1e0a088e922",
+    "name": "Supplier Security",
+    "description": "Ensure Security in Supplier Relationships",
+    "createdAt": "2025-06-03 19:11:41.449",
+    "updatedAt": "2025-06-04 19:41:03.278"
+  },
+  {
+    "id": "frk_ct_6849c343d7fbe4e71446ce78",
+    "name": "Data Masking",
+    "description": "Hide sensitive fields",
+    "createdAt": "2025-06-11 17:56:19.307",
+    "updatedAt": "2025-06-11 17:56:19.307"
+  },
+  {
+    "id": "frk_ct_68b59a16b172e5c360e57536",
+    "name": "GDPR",
+    "description": "GDPR Controls",
+    "createdAt": "2025-09-01 13:05:26.037",
+    "updatedAt": "2025-09-01 13:05:26.037"
+  },
+  {
+    "id": "frk_ct_68b59e50eeb9f92ce425327c",
+    "name": "ISO",
+    "description": "ISO Controls",
+    "createdAt": "2025-09-01 13:23:28.289",
+    "updatedAt": "2025-09-01 13:23:28.289"
+  },
+  {
+    "id": "frk_ct_68c1eb1c5f317f452216e2d7",
+    "name": "PCI",
+    "description": "PCI Controls",
+    "createdAt": "2025-09-10 21:18:19.912",
+    "updatedAt": "2025-09-10 21:18:19.912"
+  },
+  {
+    "id": "frk_ct_68cc25ac90e3fe79c1beb98d",
+    "name": "ISO 42001",
+    "description": "Additional ISO 42001 Controls",
+    "createdAt": "2025-09-18 15:30:51.512",
+    "updatedAt": "2025-09-18 15:30:51.512"
+  },
+  {
+    "id": "frk_ct_68e1364141d03b5e6d70e728",
+    "name": "NEN 7510",
+    "description": "NEN 7510 Controls",
+    "createdAt": "2025-10-04 14:59:12.925",
+    "updatedAt": "2025-10-04 14:59:12.925"
+  },
+  {
+    "id": "frk_ct_68e8079750107bcc63fc79d9",
+    "name": "Encrypted Data at Rest",
+    "description": "The organization encrypts all production databases containing customer data at rest",
+    "createdAt": "2025-10-09 19:05:59.357",
+    "updatedAt": "2025-10-09 19:05:59.357"
+  },
+  {
+    "id": "frk_ct_68e80a11f225cb2253e31fa0",
+    "name": "Organization Structure & Reporting Lines",
+    "description": "Management establishes, with board oversight, structures, reporting lines, authorities, and responsibilities",
+    "createdAt": "2025-10-09 19:16:33.433",
+    "updatedAt": "2025-10-09 19:16:33.433"
+  },
+  {
+    "id": "frk_ct_684070f0b4f6c2036306e23c",
+    "name": "Network Security",
+    "description": "Enforce segmentation and firewalls",
+    "createdAt": "2025-06-04 16:14:40.321",
+    "updatedAt": "2025-11-19 11:44:13.157"
+  },
+  {
+    "id": "frk_ct_691e53f4024ab9cc096bbc70",
+    "name": "ISO 9001",
+    "description": "ISO 9001 Controls",
+    "createdAt": "2025-11-19 23:34:11.538",
+    "updatedAt": "2025-11-19 23:34:11.538"
+  },
+  {
+    "id": "frk_ct_dora_gov_01",
+    "name": "DORA Board Oversight",
+    "description": "Management body defines, approves, oversees and is accountable for ICT risk management. Board members maintain ICT knowledge through regular training.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_rmf_01",
+    "name": "ICT Risk Management Framework",
+    "description": "Sound, comprehensive and well-documented ICT risk management framework reviewed annually and after major incidents.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_risk_01",
+    "name": "ICT Risk Assessment",
+    "description": "Identify, classify and document all ICT-supported business functions, assets and interdependencies. Conduct regular risk assessments.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_sec_01",
+    "name": "ICT Security Policy",
+    "description": "Design, procure and implement ICT security policies ensuring resilience, continuity and availability of systems.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_net_01",
+    "name": "Network Architecture Security",
+    "description": "Implement appropriate network architecture, traffic segregation, security zones, firewalls and IDS/IPS.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_auth_01",
+    "name": "Strong Authentication",
+    "description": "Implement strong authentication including MFA for privileged access. Apply principle of least privilege.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_crypto_01",
+    "name": "Cryptographic Controls",
+    "description": "Implement encryption using industry-standard cryptographic algorithms. Establish key management procedures.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_vuln_01",
+    "name": "Vulnerability Management",
+    "description": "Implement vulnerability management program with regular assessments and timely patch management.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_bcp_01",
+    "name": "ICT Business Continuity",
+    "description": "Comprehensive ICT business continuity policy covering all critical functions with defined RTO/RPO.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_dr_01",
+    "name": "Disaster Recovery",
+    "description": "Establish and annually test disaster recovery plans for critical functions.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_log_01",
+    "name": "Audit Logging",
+    "description": "Implement logging and monitoring systems. Maintain comprehensive audit trails and review logs regularly.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_ir_01",
+    "name": "Incident Response",
+    "description": "Document incident response procedures including roles, communication plans and recovery procedures.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_train_01",
+    "name": "ICT Security Training",
+    "description": "Ensure ICT staff have appropriate qualifications. Provide regular security and awareness training.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_inc_01",
+    "name": "Incident Management Process",
+    "description": "Establish incident management including early detection, classification and response activation.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_class_01",
+    "name": "Incident Classification",
+    "description": "Classify incidents using DORA criteria per Art. 18(1): clients/counterparts affected and reputational impact, duration, geographical spread, data losses, criticality of services affected, economic impact.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_rpt_01",
+    "name": "Major Incident Reporting",
+    "description": "Report major incidents to authority: initial within 4h of classification (max 24h from detection), intermediate within 72h, final within 1 month.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_test_01",
+    "name": "Resilience Testing Programme",
+    "description": "Maintain regular testing programme for all critical ICT systems. Test at least annually.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_vuln_test_01",
+    "name": "Vulnerability Assessments",
+    "description": "Conduct annual vulnerability assessments for all critical ICT systems.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_pentest_01",
+    "name": "Penetration Testing",
+    "description": "Conduct annual penetration testing by authorized security professionals.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_tlpt_01",
+    "name": "Threat-Led Penetration Testing",
+    "description": "For significant entities: TLPT at least every 3 years using external certified testers.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_tprm_01",
+    "name": "Third-Party Risk Strategy",
+    "description": "Comprehensive strategy on ICT third-party risk as integral part of risk management framework.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_dd_01",
+    "name": "Vendor Due Diligence",
+    "description": "Thorough due diligence before engaging vendors: security, resilience, financial stability, compliance.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_contract_01",
+    "name": "Vendor Contract Requirements",
+    "description": "Include DORA-required provisions: SLAs, audit rights, incident reporting, BCP, exit strategy.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_crit_01",
+    "name": "Critical Function Outsourcing",
+    "description": "Enhanced safeguards for critical functions: unlimited audit, real-time monitoring, no subcontracting without approval.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_mon_01",
+    "name": "Ongoing Vendor Monitoring",
+    "description": "Continuously monitor vendor performance, compliance, financial health and concentration risk.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_reg_01",
+    "name": "Vendor Register",
+    "description": "Maintain comprehensive register of all ICT third-party providers. Submit to competent authority.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_conc_01",
+    "name": "Concentration Risk",
+    "description": "Assess over-reliance on single vendors. Evaluate substitutability and develop diversification strategy.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_share_01",
+    "name": "Information Sharing",
+    "description": "Consider participation in cyber threat information sharing arrangements with trusted communities.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_cif_01",
+    "name": "Critical Function Identification",
+    "description": "Identify and document all critical or important functions whose disruption would materially impact operations.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_gov_training_01",
+    "name": "Board ICT Training Programme",
+    "description": "Ensure all management body members receive regular training on ICT risk management, cyber threats, business continuity, and third-party risk. Training shall be documented and attendance tracked.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_asset_01",
+    "name": "ICT Asset Management",
+    "description": "Maintain comprehensive inventory of all ICT assets including hardware, software, data, and network components. Track asset lifecycle from procurement to disposal.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_access_01",
+    "name": "Access Control Management",
+    "description": "Implement least privilege access controls with role-based access, regular access reviews, and segregation of duties. Document access rights and maintain audit trail of changes.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_physical_01",
+    "name": "Physical Security Controls",
+    "description": "Implement physical and environmental security controls for ICT facilities including access controls, environmental monitoring, clear desk/screen policies, and visitor management.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_change_01",
+    "name": "ICT Change Management",
+    "description": "Implement change management process for all ICT systems including change request, impact assessment, testing, approval, implementation, and post-implementation review.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_detect_01",
+    "name": "Security Monitoring and Detection",
+    "description": "Implement continuous security monitoring with SIEM, intrusion detection, anomaly detection, and alert management. Define thresholds and response procedures for alerts.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_backup_01",
+    "name": "Backup and Recovery",
+    "description": "Implement backup procedures aligned with RPO targets. Test restoration procedures regularly. Ensure backup segregation and protection against ransomware.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_learning_01",
+    "name": "Post-Incident Learning",
+    "description": "Conduct post-incident reviews after major incidents. Document root cause, lessons learned, and remediation actions. Share lessons across the organisation.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_4hr_01",
+    "name": "4-Hour Initial Notification",
+    "description": "Ensure capability to submit initial incident notification to competent authority within 4 hours of classifying incident as major, and no later than 24 hours after detection. Define escalation procedures and contacts.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_register_01",
+    "name": "ICT Provider Register",
+    "description": "Maintain comprehensive register of all ICT third-party providers with contract details, services provided, criticality assessment, data locations, and subcontractor information.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_exit_01",
+    "name": "Exit Strategy Management",
+    "description": "Develop and maintain exit strategies for all critical ICT third-party arrangements. Include transition planning, data portability, and service continuity provisions.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_sub_01",
+    "name": "Subcontracting Assessment",
+    "description": "Assess and monitor subcontracting arrangements of ICT third-party providers. Ensure subcontractor compliance with DORA requirements flows down through contracts.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_crisis_01",
+    "name": "Crisis Communication",
+    "description": "Establish crisis communication plan for major ICT incidents including internal escalation, client notification, authority reporting, and public disclosure procedures.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_data_class_01",
+    "name": "Data Classification",
+    "description": "Classify all data based on sensitivity and criticality. Apply appropriate protection measures based on classification. Review classifications regularly.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_legacy_01",
+    "name": "Legacy System Assessment",
+    "description": "Identify and assess legacy systems for risks arising from age, lack of support, or compatibility issues. Develop remediation or replacement plans for high-risk legacy systems.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_secondary_01",
+    "name": "Secondary Processing Site",
+    "description": "Maintain secondary processing site with sufficient geographical distance from primary site. Ensure capability to resume critical functions within RTO targets.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_audit_01",
+    "name": "ICT Internal Audit",
+    "description": "Include ICT risk management framework in internal audit scope. Conduct regular ICT audits by qualified auditors. Track and remediate audit findings.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_strategy_01",
+    "name": "Digital Operational Resilience Strategy",
+    "description": "Define digital operational resilience strategy approved by management body. Set ICT objectives, risk tolerance, and approach to achieving digital resilience.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_prop_01",
+    "name": "Proportionality Assessment",
+    "description": "Assess entity size, risk profile, and complexity to determine appropriate level of controls. Document proportionality justification for simplified approaches.",
+    "createdAt": "2026-02-05 10:00:00.000",
+    "updatedAt": "2026-02-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_gov_01",
+    "name": "MaRisk Management Board Governance",
+    "description": "The management board bears overall responsibility for risk management and must ensure proper business organisation per AT 3. All board members must be informed about the risk situation at all times.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_gov_02",
+    "name": "MaRisk Strategy Framework",
+    "description": "Define and maintain business strategy and consistent risk strategy per AT 4.1. Strategies must be communicated to the supervisory body and reviewed at least annually.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_gov_03",
+    "name": "MaRisk Supervisory Body Reporting",
+    "description": "Ensure timely and comprehensive reporting to the supervisory body (Aufsichtsorgan) on risk situation, strategy implementation, and material events per BT 2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_gov_04",
+    "name": "MaRisk Remuneration Alignment",
+    "description": "Remuneration systems must be consistent with the risk strategy and must not incentivise excessive risk-taking per AT 4.5 and InstitutsVergV.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_rsk_01",
+    "name": "MaRisk Risk-Bearing Capacity",
+    "description": "Maintain a risk-bearing capacity concept (Risikotragfaehigkeitskonzept) ensuring the institution can bear all material risks at all times per AT 4.1.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_rsk_02",
+    "name": "MaRisk Risk Inventory",
+    "description": "Conduct comprehensive annual risk inventory (Risikoinventur) covering all material risk types including counterparty, market, liquidity, operational, and ICT risks per AT 2.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_rsk_03",
+    "name": "MaRisk Stress Testing",
+    "description": "Conduct regular stress tests across all material risk types with severe but plausible scenarios per AT 4.1. Results must inform capital planning and risk strategy.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_rsk_04",
+    "name": "MaRisk Risk Reporting",
+    "description": "Provide timely, accurate and comprehensive risk reports to the management board and supervisory body per BT 2. Ad-hoc reporting for material events.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_rsk_05",
+    "name": "MaRisk Capital Planning",
+    "description": "Implement multi-year capital planning ensuring adequate capitalisation considering business strategy, risk strategy, and stress test results per AT 4.1.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_ics_01",
+    "name": "MaRisk Internal Control System",
+    "description": "Establish and maintain an effective internal control system (IKS) with appropriate segregation of duties, compliance function, and risk controlling function per AT 4.3.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_ics_02",
+    "name": "MaRisk Segregation of Duties",
+    "description": "Ensure appropriate segregation of duties for conflict-of-interest areas, particularly between front-office and back-office, and between trading and settlement per AT 4.3.1.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_ics_03",
+    "name": "MaRisk Lending Process Controls",
+    "description": "Structured lending process with dual vote requirement, ongoing credit monitoring, early warning system, and defined criteria for intensified management per BT 1.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_ics_04",
+    "name": "MaRisk Compliance Function",
+    "description": "Maintain an independent compliance function reporting to the management board per AT 4.3.1. Ensure adherence to legal requirements, regulatory provisions, and internal policies.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_org_01",
+    "name": "MaRisk Organisational Guidelines",
+    "description": "Maintain comprehensive written organisational guidelines covering structure, processes, competences, and escalation procedures per AT 5. Guidelines must be current and accessible.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_org_02",
+    "name": "MaRisk New Product Process",
+    "description": "Implement new product/market approval process (Neue-Produkte-Prozess) requiring comprehensive risk analysis before entering new activities per AT 8.1.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_doc_01",
+    "name": "MaRisk Documentation and Audit Trail",
+    "description": "Maintain comprehensive documentation of business activities, risks, and decisions enabling third-party understanding per AT 6. Ensure complete audit trail and appropriate retention.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_01",
+    "name": "MaRisk IT Strategy and Governance",
+    "description": "Define IT strategy consistent with business strategy. Establish IT governance with clear roles, responsibilities, and reporting per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_02",
+    "name": "MaRisk Information Security Management",
+    "description": "Implement an ISMS with appointed information security officer. Ensure confidentiality, integrity, availability, and authenticity of data per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_03",
+    "name": "MaRisk IT Change Management",
+    "description": "Structured IT change management process with impact assessment, testing, approval, rollback plans, and post-implementation review per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_04",
+    "name": "MaRisk IT Asset Management",
+    "description": "Maintain complete IT asset inventory classified by criticality. Include hardware, software, network components, and data stores per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_05",
+    "name": "MaRisk Access Rights Management",
+    "description": "Implement least-privilege access controls with regular reviews, prompt revocation, and enhanced controls for privileged access per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_06",
+    "name": "MaRisk IT Operations Security",
+    "description": "Ensure stable and secure IT operations including system monitoring, capacity management, vulnerability management, patch management, and malware protection per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_07",
+    "name": "MaRisk Network Security",
+    "description": "Secure network connections with segmentation, firewall protection, intrusion detection/prevention, and encrypted communications per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_08",
+    "name": "MaRisk Cryptographic Controls",
+    "description": "Implement appropriate encryption for data protection with established key management procedures per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_09",
+    "name": "MaRisk Logging and Monitoring",
+    "description": "Comprehensive logging and monitoring of security-relevant IT events with regular analysis and anomaly escalation per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_10",
+    "name": "MaRisk IT Security Awareness Training",
+    "description": "Implement IT security awareness programme covering threats, secure behaviour, and incident reporting for all employees per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_out_01",
+    "name": "MaRisk Outsourcing Risk Management",
+    "description": "Comprehensive outsourcing risk management including classification, due diligence, contractual requirements, and ongoing monitoring per AT 9.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_out_02",
+    "name": "MaRisk Outsourcing Register",
+    "description": "Maintain a complete register of all outsourcing arrangements distinguishing material from immaterial. Include cloud outsourcing and sub-outsourcing per AT 9.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_out_03",
+    "name": "MaRisk Outsourcing Exit Strategy",
+    "description": "Develop and maintain exit strategies for all material outsourcing arrangements ensuring continuity of critical functions per AT 9.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_crd_01",
+    "name": "MaRisk Credit Risk Management",
+    "description": "Credit risk strategy, assessment procedures, concentration management, collateral management, and portfolio monitoring per BTR 1.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_crd_02",
+    "name": "MaRisk Credit Monitoring and Workout",
+    "description": "Ongoing credit monitoring with early warning indicators, intensified management criteria, and structured workout processes per BT 1.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_mkt_01",
+    "name": "MaRisk Market Risk Management",
+    "description": "Market risk strategy, limit system, daily valuation, risk measurement, and stress testing including IRRBB per BTR 2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_mkt_02",
+    "name": "MaRisk Trading Controls",
+    "description": "Front-office/back-office segregation, independent price verification, trading limits, and new product approval for trading activities per BT 1.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_liq_01",
+    "name": "MaRisk Liquidity Risk Management",
+    "description": "Liquidity risk strategy, measurement across time horizons, buffer management, stress testing, and contingency funding per BTR 3.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_liq_02",
+    "name": "MaRisk Funding Management",
+    "description": "Diversified funding sources, concentration monitoring, intraday liquidity management, and collateral management for central bank operations per BTR 3.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_opr_01",
+    "name": "MaRisk Operational Risk Management",
+    "description": "Operational risk framework with loss data collection, RCSA, KRIs, and business continuity management per BTR 4.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_opr_02",
+    "name": "MaRisk Business Continuity Management",
+    "description": "Business continuity management with BIA, continuity plans, regular testing including scenario-based exercises per BTR 4.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_itr_01",
+    "name": "MaRisk ICT Risk Framework",
+    "description": "Comprehensive ICT and information security risk framework per EBA Guidelines integrated into overall risk management per BTR 5.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_itr_02",
+    "name": "MaRisk ICT Incident Management",
+    "description": "ICT and security incident management with classification, escalation, BaFin reporting, and root cause analysis per BTR 5.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_itr_03",
+    "name": "MaRisk Vulnerability and Penetration Testing",
+    "description": "Vulnerability management and penetration testing programme for critical systems with defined remediation SLAs per BTR 5.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_itr_04",
+    "name": "MaRisk ICT Business Continuity",
+    "description": "ICT business continuity and disaster recovery with defined RTOs/RPOs, cyber-incident scenarios, and annual testing per BTR 5.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_itr_05",
+    "name": "MaRisk Cyber Threat Intelligence",
+    "description": "Monitor cyber threat landscape and integrate threat intelligence into risk assessments and security operations per BTR 5.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_itr_06",
+    "name": "MaRisk Data Protection and DLP",
+    "description": "Data loss prevention measures with classification, handling procedures, and technical controls to protect sensitive data per BTR 5.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_itr_07",
+    "name": "MaRisk ICT Third-Party Risk",
+    "description": "ICT third-party provider due diligence, contractual requirements, ongoing monitoring, and concentration risk assessment per BTR 5.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_itr_08",
+    "name": "MaRisk Secure Development",
+    "description": "Secure application development with code reviews, security testing, environment separation, and deployment controls per BTR 5.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_aud_01",
+    "name": "MaRisk Internal Audit Function",
+    "description": "Independent internal audit function with risk-based audit plan, unrestricted access, and direct reporting to management board per BT 3.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_aud_02",
+    "name": "MaRisk IT Audit",
+    "description": "IT audit coverage of IT governance, information security, IT operations, change management, and outsourced IT services per BT 3.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_aud_03",
+    "name": "MaRisk Audit Findings Management",
+    "description": "Structured follow-up process for audit findings with documentation, communication, tracking, and escalation of material findings per BT 3.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_rsk_06",
+    "name": "MaRisk Risk Concentration Management",
+    "description": "Identify, monitor and manage intra-risk and inter-risk concentrations across all material risk types per AT 4.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_gov_05",
+    "name": "MaRisk Recovery Planning",
+    "description": "Maintain recovery plans identifying options to restore the institution's financial position in stress scenarios per AT 4.1.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_11",
+    "name": "MaRisk Physical IT Security",
+    "description": "Physical access controls for IT infrastructure with environmental safeguards for data centres and server rooms per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_12",
+    "name": "MaRisk End-User Computing Controls",
+    "description": "Controls for individual data processing (IDV) including documentation, testing, access controls, and change management per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_13",
+    "name": "MaRisk IT Project Management",
+    "description": "Material IT projects managed with appropriate methodologies, risk assessments, quality assurance, and management reporting per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_it_14",
+    "name": "MaRisk Data Quality Management",
+    "description": "Adequate data quality for risk management with validation, reconciliation and quality controls for risk-relevant data per AT 7.2.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_marisk_org_03",
+    "name": "MaRisk Regulatory Change Management",
+    "description": "Monitor and implement regulatory changes in a timely manner with appropriate impact assessment processes per AT 8.3.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_gov_01",
+    "name": "NIS2 Management Body Accountability",
+    "description": "Management bodies approve and oversee cybersecurity risk-management measures (Art. 20). Members are held liable for infringements.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_gov_02",
+    "name": "NIS2 Management Body Training",
+    "description": "Management body members follow cybersecurity training and encourage organisation-wide training (Art. 20(2)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_gov_03",
+    "name": "NIS2 Entity Registration",
+    "description": "Register with competent authority providing name, sector, contact details, IP ranges per Art. 27.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_rsk_01",
+    "name": "NIS2 Risk Analysis & IS Security Policy",
+    "description": "Implement policies on risk analysis and information system security including risk register and treatment plans (Art. 21(2)(a)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_rsk_02",
+    "name": "NIS2 Risk Assessment Process",
+    "description": "Conduct regular risk assessments using documented methodology covering identification, analysis, and evaluation of risks.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_rsk_03",
+    "name": "NIS2 Network Segmentation & Security",
+    "description": "Implement network segmentation, firewall management, and perimeter security controls.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_rsk_04",
+    "name": "NIS2 Endpoint & Device Protection",
+    "description": "Deploy endpoint protection and mobile device management across all devices accessing network systems.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_rsk_05",
+    "name": "NIS2 Physical & Environmental Security",
+    "description": "Protect network/information systems through physical security and environmental controls (fire, climate, power).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_inc_01",
+    "name": "NIS2 Incident Detection & Monitoring",
+    "description": "Implement technical capabilities for detecting incidents including SIEM, logging, and alerting mechanisms (Art. 21(2)(b)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_inc_02",
+    "name": "NIS2 Incident Response Plan",
+    "description": "Establish incident response plan defining roles, escalation, communication, classification, and forensics (Art. 21(2)(b)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_inc_03",
+    "name": "NIS2 Incident Notification (24h/72h/1m)",
+    "description": "Comply with reporting obligations: early warning 24h, notification 72h, final report 1 month (Art. 23(4)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_inc_04",
+    "name": "NIS2 Post-Incident Review",
+    "description": "Conduct post-incident reviews, root cause analysis, and update procedures based on lessons learned.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_bcp_01",
+    "name": "NIS2 Business Continuity Management",
+    "description": "Implement BCP including backup management, disaster recovery, business impact analysis, and crisis management (Art. 21(2)(c)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_bcp_02",
+    "name": "NIS2 Backup & Recovery",
+    "description": "Implement backup procedures with tested restoration capabilities, defined RTO/RPO for critical services.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_bcp_03",
+    "name": "NIS2 BCP Testing",
+    "description": "Regularly test business continuity and disaster recovery plans and update based on results.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_sup_01",
+    "name": "NIS2 Supply Chain Security Policy",
+    "description": "Address supply chain security including relationships with direct suppliers and service providers (Art. 21(2)(d)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_sup_02",
+    "name": "NIS2 Supplier Risk Assessment",
+    "description": "Conduct risk assessments of suppliers evaluating cybersecurity posture and contractual requirements.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_sup_03",
+    "name": "NIS2 Supplier Monitoring & Contracts",
+    "description": "Include cybersecurity requirements in contracts and monitor supplier compliance ongoing.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_vul_01",
+    "name": "NIS2 Vulnerability Handling & Disclosure",
+    "description": "Implement vulnerability handling and coordinated disclosure including patch management (Art. 21(2)(e)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_vul_02",
+    "name": "NIS2 Secure Development Lifecycle",
+    "description": "Implement SDLC with security requirements, secure coding, security testing, and change management.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_eff_01",
+    "name": "NIS2 Cybersecurity Effectiveness Assessment",
+    "description": "Assess effectiveness of cybersecurity measures through audits, penetration testing, and security metrics (Art. 21(2)(f)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_eff_02",
+    "name": "NIS2 Continuous Improvement",
+    "description": "Implement continuous improvement based on assessment results, incidents, and threat evolution.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_hyg_01",
+    "name": "NIS2 Cyber Hygiene Practices",
+    "description": "Implement basic cyber hygiene including password policies, software updates, and safe browsing (Art. 21(2)(g)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_trn_01",
+    "name": "NIS2 Cybersecurity Training Programme",
+    "description": "Provide role-based cybersecurity training and security awareness programme for all employees (Art. 21(2)(g)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_cry_01",
+    "name": "NIS2 Cryptography & Encryption",
+    "description": "Implement cryptography policies including encryption standards, key management, and certificate management (Art. 21(2)(h)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_acc_01",
+    "name": "NIS2 Access Control & Identity Management",
+    "description": "Implement access control based on least privilege, identity management, and privileged access management (Art. 21(2)(i)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_acc_02",
+    "name": "NIS2 Human Resources Security",
+    "description": "Implement HR security including screening, termination procedures, and asset management (Art. 21(2)(i)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_mfa_01",
+    "name": "NIS2 Multi-Factor Authentication",
+    "description": "Deploy MFA or continuous authentication for accessing network and information systems (Art. 21(2)(j)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_mfa_02",
+    "name": "NIS2 Secured Communications",
+    "description": "Implement secured voice, video, text, and emergency communication systems (Art. 21(2)(j)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_log_01",
+    "name": "NIS2 Security Logging & SIEM",
+    "description": "Implement comprehensive security logging with automated monitoring and analysis capabilities.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_cer_01",
+    "name": "NIS2 Cybersecurity Certification",
+    "description": "Where required, comply with European cybersecurity certification schemes per Art. 24.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_sup_enf_01",
+    "name": "NIS2 Supervisory Compliance",
+    "description": "Cooperate with competent authority inspections, audits, security scans, and information requests (Art. 32).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_sup_enf_02",
+    "name": "NIS2 Corrective Measures",
+    "description": "Implement corrective measures within set deadlines when supervisory findings are identified (Art. 32(4)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2_coop_01",
+    "name": "NIS2 Information Sharing",
+    "description": "Participate in cybersecurity information sharing arrangements with other essential/important entities (Art. 29).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_law_01",
+    "name": "Lawful Basis Determination",
+    "description": "Determine, document, and review the lawful basis for each processing activity under Art. 6.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_law_02",
+    "name": "Purpose Limitation & Compatibility",
+    "description": "Ensure personal data is collected for specified, explicit purposes and not further processed incompatibly (Art. 5(1)(b)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_con_01",
+    "name": "Consent Management",
+    "description": "Obtain, record, and manage consent in compliance with Art. 7-8, including withdrawal mechanisms.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_con_02",
+    "name": "Children's Consent Controls",
+    "description": "Implement age verification and parental consent mechanisms for children's data (Art. 8).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_trn_01",
+    "name": "Transparency & Privacy Notices",
+    "description": "Provide transparent information to data subjects per Art. 12-14 through privacy notices and disclosures.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_rgt_01",
+    "name": "Data Subject Rights Fulfilment",
+    "description": "Implement processes to fulfil data subject rights: access, rectification, erasure, restriction, portability, and objection (Art. 15-22).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_rgt_02",
+    "name": "Subject Access Request Handling",
+    "description": "Process subject access requests within one month, with extensions for complex requests (Art. 15, 12(3)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_rgt_03",
+    "name": "Right to Erasure & Restriction",
+    "description": "Implement erasure and restriction capabilities including notification to third parties (Art. 17-19).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_rgt_04",
+    "name": "Automated Decision-Making Safeguards",
+    "description": "Implement safeguards for automated decision-making including right to human intervention (Art. 22).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_ctl_01",
+    "name": "Controller Accountability",
+    "description": "Implement and demonstrate compliance through policies, procedures, and documentation (Art. 24, 5(2)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_dpd_01",
+    "name": "Data Protection by Design",
+    "description": "Integrate data protection principles into system design and development (Art. 25(1)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_dpd_02",
+    "name": "Data Protection by Default",
+    "description": "Ensure only necessary personal data is processed by default for each specific purpose (Art. 25(2)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_prc_01",
+    "name": "Processor Management",
+    "description": "Select processors with sufficient guarantees and govern relationships through compliant contracts (Art. 28).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_prc_02",
+    "name": "Sub-Processor Oversight",
+    "description": "Control and monitor sub-processor engagement with prior authorisation (Art. 28(2)(4)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_rec_01",
+    "name": "Records of Processing Activities",
+    "description": "Maintain comprehensive records of processing activities for controllers and processors (Art. 30).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_sec_01",
+    "name": "Security of Processing",
+    "description": "Implement appropriate technical and organisational security measures proportionate to risk (Art. 32).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_sec_02",
+    "name": "Encryption & Pseudonymisation",
+    "description": "Apply encryption and pseudonymisation as appropriate security measures (Art. 32(1)(a)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_sec_03",
+    "name": "System Resilience & Availability",
+    "description": "Ensure confidentiality, integrity, availability, and resilience of processing systems (Art. 32(1)(b)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_sec_04",
+    "name": "Backup & Restoration",
+    "description": "Implement ability to restore availability and access to personal data timely after incidents (Art. 32(1)(c)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_sec_05",
+    "name": "Security Testing",
+    "description": "Regularly test, assess, and evaluate effectiveness of security measures (Art. 32(1)(d)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_brn_01",
+    "name": "Breach Detection & Assessment",
+    "description": "Implement capabilities to detect, assess, and classify personal data breaches promptly (Art. 33).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_brn_02",
+    "name": "Breach Notification to Authority",
+    "description": "Notify supervisory authority within 72 hours of awareness of a qualifying personal data breach (Art. 33(1)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_brn_03",
+    "name": "Breach Communication to Subjects",
+    "description": "Communicate high-risk breaches to affected data subjects without undue delay (Art. 34(1)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_brn_04",
+    "name": "Breach Documentation",
+    "description": "Document all personal data breaches with facts, effects, and remedial actions (Art. 33(5)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_dpi_01",
+    "name": "DPIA Process",
+    "description": "Conduct data protection impact assessments for high-risk processing (Art. 35).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_dpi_02",
+    "name": "DPIA Screening",
+    "description": "Screen new/changed processing activities to determine whether DPIA is required (Art. 35(1)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_dpo_01",
+    "name": "DPO Designation & Independence",
+    "description": "Designate a DPO where required and ensure their independence and adequate resources (Art. 37-38).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_dpo_02",
+    "name": "DPO Tasks & Involvement",
+    "description": "Ensure DPO is involved in all data protection issues, advises on compliance, monitors implementation, and cooperates with supervisory authority (Art. 39).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_tfr_01",
+    "name": "International Transfer Controls",
+    "description": "Ensure all international data transfers comply with Chapter V requirements (adequacy, SCCs, BCRs, derogations) (Art. 44-49).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_tfr_02",
+    "name": "Transfer Impact Assessment",
+    "description": "Assess the level of data protection in third countries and implement supplementary measures where needed.",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_min_01",
+    "name": "Data Minimisation & Retention",
+    "description": "Implement data minimisation practices and retention schedules ensuring data is not kept longer than necessary (Art. 5(1)(c)(e)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_acc_01",
+    "name": "Access Control for Personal Data",
+    "description": "Implement role-based access controls for all systems processing personal data (Art. 32(1)).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gdpr_spc_01",
+    "name": "Special Category Data Controls",
+    "description": "Implement additional controls for processing special category data (Art. 9) and criminal data (Art. 10).",
+    "createdAt": "2026-02-06 10:00:00.000",
+    "updatedAt": "2026-02-06 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_csrd_sanctions_screening",
+    "name": "Daily Sanctions Screening",
+    "description": "Screen all suppliers daily against EU Consolidated Sanctions List (FSF), UN Security Council list, OFAC SDN, and UK Sanctions List via OpenSanctions API. Document screening results and investigate all potential matches within 24 hours. Required by CSDDD Art. 7 (identification and assessment of adverse impacts).",
+    "createdAt": "2026-02-20 10:00:00.000",
+    "updatedAt": "2026-02-20 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_csrd_lei_verification",
+    "name": "Supplier LEI Entity Verification",
+    "description": "Verify all supplier legal entity identifiers (LEI) against the GLEIF registry when onboarding new vendors. Auto-populate LEI ownership chain data (direct parent, ultimate parent) for CSDDD due diligence. Required for ESRS digital reporting (iXBRL ESEF taxonomy). GLEIF API: api.gleif.org (free, no authentication required).",
+    "createdAt": "2026-02-20 10:00:00.000",
+    "updatedAt": "2026-02-20 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_csrd_scope3_inventory",
+    "name": "Scope 3 GHG Emissions Inventory",
+    "description": "Maintain annual Scope 3 GHG inventory covering all 15 GHG Protocol categories. Identify significant categories (typically Cat. 1 purchased goods and services constitutes >70% for most companies). Calculate using supplier-specific data where available, otherwise apply average emission factors from DEFRA/BEIS, Climatiq, or ADEME Base Carbone. Document calculation method and data quality per category. Required by ESRS E1-6.",
+    "createdAt": "2026-02-20 10:00:00.000",
+    "updatedAt": "2026-02-20 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_csrd_dma_assessment",
+    "name": "Double Materiality Assessment (DMA)",
+    "description": "Conduct annual Double Materiality Assessment (DMA) per ESRS 1 §§43-99. Assess all 10 ESRS topics (E1-E5, S1-S4, G1) for both impact materiality (actual/potential impacts on people and environment) and financial materiality (risks and opportunities affecting financial performance). Engage with stakeholders per ESRS 1 §74. Document methodology, assumptions, and rationale for material/non-material determinations.",
+    "createdAt": "2026-02-20 10:00:00.000",
+    "updatedAt": "2026-02-20 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_csrd_supplier_questionnaire",
+    "name": "Supplier ESG Questionnaire Programme",
+    "description": "Send structured ESG questionnaires to all Tier 1 suppliers annually. Use Tier 1 Screening for initial assessment (10 questions). Escalate to Full Due Diligence questionnaire (40 questions, ESRS E1/S2/G1) for high-risk suppliers. Use VSME Basic Module B1-B11 for suppliers with <1,000 employees (value chain cap — cannot request more than VSME Basic). Track completion rates and escalate overdue suppliers. Required by CSDDD Art. 8 (due diligence process).",
+    "createdAt": "2026-02-20 10:00:00.000",
+    "updatedAt": "2026-02-20 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_csrd_country_risk_scoring",
+    "name": "Country Inherent Risk Scoring",
+    "description": "Maintain country-level risk scores for all supplier operating countries using: ILOSTAT child labour rates and forced labour indicators, ACLED conflict event data, Transparency International CPI (annual, 182 countries), and OECD Country Risk Classification. Update scores when source data is refreshed (ILOSTAT monthly, TI CPI annual). Flag suppliers operating in high-risk countries (score >70) for enhanced due diligence. Required by ESRS S2-4.",
+    "createdAt": "2026-02-20 10:00:00.000",
+    "updatedAt": "2026-02-20 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_csrd_anti_corruption",
+    "name": "Anti-Corruption & Anti-Bribery Controls",
+    "description": "Implement anti-corruption and anti-bribery controls aligned with UNCAC. Maintain: anti-corruption policy covering all personnel, annual training for relevant employees (track completion rates), third-party due diligence for high-risk supplier relationships, zero-tolerance policy for facilitation payments. Track and report confirmed incidents of corruption and fines per ESRS G1-3 and G1-4. Note: G1-4 confirmed incidents are mandatory disclosures regardless of value chain cap.",
+    "createdAt": "2026-02-20 10:00:00.000",
+    "updatedAt": "2026-02-20 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_csrd_grievance_mechanism",
+    "name": "Value Chain Grievance Mechanism",
+    "description": "Establish and maintain a grievance mechanism accessible to value chain workers and communities (CSDDD Art. 9). The mechanism must: be known to relevant value chain workers, allow anonymous submission, track grievances to resolution, provide feedback to complainants, and be reviewed annually for effectiveness. Disclose number of grievances received and resolution rates per ESRS S2-3. Link to existing whistleblower channel where compliant.",
+    "createdAt": "2026-02-20 10:00:00.000",
+    "updatedAt": "2026-02-20 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_csrd_regulatory_monitoring",
+    "name": "CSRD/ESRS Regulatory Change Monitoring",
+    "description": "Monitor regulatory developments affecting CSRD compliance: subscribe to EUR-Lex RSS feeds for CSRD/CSDDD/ESRS topics (publications.europa.eu), monitor EFRAG website for updated ESRS drafts (efrag.org), track ESMA sustainability reporting taxonomy updates. Assess impact of each change on mandatory data points and disclosure requirements. Key upcoming events: Omnibus I OJ publication (~March 2026), Amended ESRS Delegated Act (Q2-Q3 2026, changes ~1,073 to ~320 data points), ISSA 5000 effective December 15, 2026.",
+    "createdAt": "2026-02-20 10:00:00.000",
+    "updatedAt": "2026-02-20 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_csrd_esg_audit_trail",
+    "name": "ESG Data Audit Trail",
+    "description": "Maintain an immutable audit trail of all ESG data changes, supplier assessments, and monitoring events. Required by CSRD Art. 8 and ISSA 5000 assurance standard (effective Dec 15, 2026). The audit trail must capture: data source, timestamp, method of collection, calculation assumptions, and any changes to previously reported figures. Store audit evidence for minimum 10 years (CSRD Art. 10 record-keeping). Auditors must be able to trace any disclosed figure back to source data.",
+    "createdAt": "2026-02-20 10:00:00.000",
+    "updatedAt": "2026-02-20 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_classify_01",
+    "name": "AI System Risk Classification",
+    "description": "Maintain an inventory of AI systems with risk classification (prohibited, high-risk, limited-risk, minimal-risk) per EU AI Act Article 6 and Annex III",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_prohibit_01",
+    "name": "Prohibited AI Practice Screening",
+    "description": "Screen all AI systems against Article 5 prohibited practices including subliminal manipulation, exploitation of vulnerabilities, social scoring, and biometric categorisation",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_rms_01",
+    "name": "AI Risk Management System",
+    "description": "Establish and maintain a continuous iterative AI risk management system per Article 9 covering risk identification, analysis, estimation, evaluation, and treatment",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_dg_01",
+    "name": "AI Data Governance",
+    "description": "Implement data governance and management practices for training, validation, and testing datasets per Article 10 including quality criteria and bias examination",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_techdoc_01",
+    "name": "AI Technical Documentation",
+    "description": "Maintain technical documentation per Annex IV covering system design, development methodology, testing procedures, and performance metrics",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_log_01",
+    "name": "AI System Automatic Logging",
+    "description": "Design high-risk AI systems with automatic logging capabilities per Article 12 ensuring traceability and auditability of system operations",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_transp_01",
+    "name": "AI Transparency and Instructions for Use",
+    "description": "Provide transparency information and clear instructions for use to deployers per Article 13 including capabilities, limitations, and intended purpose",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_human_01",
+    "name": "Human Oversight Mechanism",
+    "description": "Design human oversight measures per Article 14 enabling human operators to understand, monitor, intervene in, and override AI system outputs",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_accuracy_01",
+    "name": "AI Accuracy, Robustness and Cybersecurity",
+    "description": "Ensure appropriate levels of accuracy, robustness, and cybersecurity per Article 15 including resilience against errors, faults, and adversarial manipulation",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_conform_01",
+    "name": "AI Conformity Assessment and CE Marking",
+    "description": "Conduct conformity assessments per Article 19, prepare EU Declarations of Conformity per Annex V, and affix CE marking per Article 20",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_qms_01",
+    "name": "AI Quality Management System",
+    "description": "Establish a quality management system per Article 17 covering design, development, testing, validation, deployment, and post-market monitoring",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_postmarket_01",
+    "name": "AI Post-Market Monitoring",
+    "description": "Implement a post-market monitoring system per Article 72 proportionate to the nature and risks of the AI system",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_fria_01",
+    "name": "Fundamental Rights Impact Assessment",
+    "description": "Conduct fundamental rights impact assessments per Article 26(5) before deploying high-risk AI systems in public sector and sensitive domains",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_gpai_01",
+    "name": "GPAI Model Obligations",
+    "description": "Fulfil general-purpose AI model obligations per Articles 53-55 including technical documentation, copyright compliance, and systemic risk evaluation",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_literacy_01",
+    "name": "AI Literacy Programme",
+    "description": "Ensure sufficient AI literacy among staff per Article 4 considering their technical knowledge, experience, education, and context of AI use",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_sbd_01",
+    "name": "Security by Design and Default",
+    "description": "Integrate cybersecurity requirements from the earliest stages of product design and ensure secure default configurations per CRA Annex I",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_vuln_01",
+    "name": "Vulnerability Handling Process",
+    "description": "Establish a systematic process for identifying, documenting, and remediating vulnerabilities in products with digital elements per CRA Annex I Part II",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_sbom_01",
+    "name": "Software Bill of Materials (SBOM)",
+    "description": "Generate and maintain an accurate SBOM documenting all components, libraries, and dependencies per CRA Annex I.2(9)",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_report_01",
+    "name": "ENISA/CSIRT Vulnerability Reporting",
+    "description": "Implement a process for reporting actively exploited vulnerabilities to the designated CSIRT within 24 hours and ENISA per CRA Article 14",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_update_01",
+    "name": "Security Update Mechanism",
+    "description": "Implement a secure mechanism for delivering free security updates to users throughout the product support period per CRA Article 13(9)",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_support_01",
+    "name": "Product Support Period Management",
+    "description": "Define and communicate the product support period (minimum 5 years) during which security updates will be provided per CRA Article 13(7)",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_conform_01",
+    "name": "CRA Conformity Assessment and CE Marking",
+    "description": "Conduct conformity assessments appropriate to product class, prepare EU Declaration of Conformity, and affix CE marking per CRA Articles 28-32",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_techdoc_01",
+    "name": "CRA Technical Documentation",
+    "description": "Maintain complete technical documentation per CRA Annex VII covering product design, development, cybersecurity risk assessment, and testing",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_supply_01",
+    "name": "Supply Chain Component Security",
+    "description": "Exercise due diligence on third-party components integrated into products, verifying their cybersecurity per CRA Article 13(3)",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_disclosure_01",
+    "name": "Coordinated Vulnerability Disclosure",
+    "description": "Establish and maintain a coordinated vulnerability disclosure policy enabling external researchers to report vulnerabilities per CRA Annex I.2(5)",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_secconfig_01",
+    "name": "Secure Default Configuration",
+    "description": "Ensure products are shipped with secure default settings, no default passwords, and minimal attack surface per CRA Annex I.1(4)",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_cra_attacksurf_01",
+    "name": "Attack Surface Minimisation",
+    "description": "Minimise the product attack surface including exposed interfaces, network ports, and unnecessary services per CRA Annex I.1(3)(f)",
+    "createdAt": "2026-03-22 10:00:00.000",
+    "updatedAt": "2026-03-22 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_20b17dbd3a4332f55bf17543",
+    "name": "Security Competence & Awareness",
+    "description": "Ensure personnel competence, security awareness and training programmes. Covers ISO 27001 Clauses 7.2-7.4 and Annex A.6.3: determine necessary competence, ensure awareness of IS policy, and maintain training records.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_a50faf080f4d6439b7695655",
+    "name": "ISMS Performance Monitoring & Improvement",
+    "description": "Monitor, measure, analyse and evaluate ISMS effectiveness. Conduct management reviews, handle nonconformities and drive continual improvement per ISO 27001 Clauses 9.1, 10.1, 10.2.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_433fe648a85e0080ded0168f",
+    "name": "Cloud Services Security",
+    "description": "Manage information security for use of cloud services including acquisition, use, management, and exit. Establish cloud security policy covering shared responsibilities per ISO 27001:2022 A.5.23.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_1b9faf781f2c609e3abb62f3",
+    "name": "Confidentiality & Non-Disclosure Agreements",
+    "description": "Identify, regularly review and document confidentiality or non-disclosure requirements reflecting the organisation's needs for protection of information per ISO 27001:2022 A.6.6.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_dd04796994f5c80db058ad2b",
+    "name": "Physical & Environmental Protection",
+    "description": "Protect against physical and environmental threats including natural disasters, utility failures. Covers equipment siting, cabling security, maintenance, supporting utilities per ISO 27001:2022 A.7.5, A.7.8, A.7.11-A.7.13.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_27b3b919f9f29a3902b5af62",
+    "name": "Clear Desk and Clear Screen",
+    "description": "Define and enforce clear desk rules for papers and removable storage media and clear screen rules for information processing facilities per ISO 27001:2022 A.7.7.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_31fd0dfa2683204a983c00a0",
+    "name": "Healthcare DPIA",
+    "description": "Conduct Data Protection Impact Assessment (DPIA) for processing of health data per GDPR Art. 35 and NEN 7510. Assess risks of automated processing, large-scale health data, or vulnerable patient populations.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_00da7bc36add6401341ba74a",
+    "name": "Medical Device Security",
+    "description": "Establish security management process for connected medical devices (IoMT). Cover device inventory, network segmentation, patch management, and incident response for devices processing health information per NEN 7510.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_bbc9344c71434fc006b463bf",
+    "name": "Electronic Health Record Access Control",
+    "description": "Control access to electronic health records based on healthcare worker role, treatment relationship, and clinical need-to-know. Implement break-the-glass emergency access with post-hoc audit per NEN 7510.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_d3bfa0cd1c28a7e8b543c727",
+    "name": "Health Information Exchange Security",
+    "description": "Implement security controls for health information exchange (HIE) with other healthcare organisations. Cover consent management, secure messaging, data format standards (HL7, FHIR), and cross-organisational audit trails per NEN 7510.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_3b19efe4628eeea35de87648",
+    "name": "Telemedicine & Remote Care Security",
+    "description": "Implement security measures for telemedicine and remote care services including end-to-end encryption, patient identity verification, secure video consultation, and clinical data handling per NEN 7510.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_575df76e9914a1fdd039f25e",
+    "name": "Clinical System Availability",
+    "description": "Ensure critical clinical information systems meet defined availability and resilience requirements to support continuity of patient care, including failover mechanisms and maximum acceptable downtime per NEN 7510.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_c2560a8eb4d137ec62d0333c",
+    "name": "Patient Data Rights",
+    "description": "Implement processes to support patient rights regarding their health data, including access to medical records, correction of errors, and data portability between healthcare providers per NEN 7510 and AVG/GDPR.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_e986433794eab9fddd941145",
+    "name": "Patient Data Audit Logging",
+    "description": "Log all access to patient data with sufficient detail to support accountability, including user identity, timestamp, data accessed, and action performed. Support regular audit reviews per NEN 7510.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_00753dbb7b15a238a8ae5b60",
+    "name": "Emergency Access to Health Information",
+    "description": "Establish documented emergency access procedures allowing authorised healthcare workers to access health information in emergency situations when normal authentication is unavailable, with post-hoc audit review per NEN 7510.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_f972f2f7b5b07f4b4e52ef2a",
+    "name": "PCI Network Security Controls",
+    "description": "Install and maintain network security controls (NSCs) including firewalls, network segmentation, and traffic restriction between trusted/untrusted networks per PCI DSS v4.0.1 Requirement 1.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_01561cf48138c7f0449b0c7b",
+    "name": "PCI Wireless Network Security",
+    "description": "Secure wireless networks connected to the cardholder data environment (CDE) or transmitting account data per PCI DSS v4.0.1 Requirements 1.2.3, 2.3, 4.2.1.2, 11.2.1.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_2faddfd9a77bfb383e96fe94",
+    "name": "PCI Account Data Protection",
+    "description": "Protect stored account data including PAN, cardholder name, expiration date through encryption, truncation, masking or hashing per PCI DSS v4.0.1 Requirement 3.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_c288a1ef6084269df74376a6",
+    "name": "PCI Sensitive Authentication Data",
+    "description": "Do not store sensitive authentication data (SAD) after authorisation. SAD includes full track data, card verification code, PIN/PIN block per PCI DSS v4.0.1 Req 3.3.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_96970b5210995baba97324c6",
+    "name": "PCI Cardholder Data Display",
+    "description": "Mask PAN when displayed so only personnel with business need can see full PAN. Display max first 6 and last 4 digits per PCI DSS v4.0.1 Req 3.4.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_ed65efeb3b7c43699ef7c4bd",
+    "name": "PCI Secure System Configuration",
+    "description": "Apply secure configurations to all system components including removing defaults, disabling unnecessary services, hardening per vendor guidelines per PCI DSS v4.0.1 Requirement 2.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_901e97fd408b9656569494ba",
+    "name": "PCI Anti-Malware Controls",
+    "description": "Deploy anti-malware mechanisms on all systems commonly affected by malware in the CDE. Keep definitions current, perform periodic scans, enable audit logging per PCI DSS v4.0.1 Requirement 5.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_acd9d2584f7ba051a83a33a3",
+    "name": "PCI Application Security",
+    "description": "Develop and maintain secure systems and software. Address vulnerabilities in bespoke and custom software, use secure development practices per PCI DSS v4.0.1 Requirement 6.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_2ffe43dfd7402754e8f8de3b",
+    "name": "PCI System Access Restriction",
+    "description": "Restrict access to system components and cardholder data by business need-to-know. Implement least privilege, deny-all default per PCI DSS v4.0.1 Requirement 7.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_9646e0321e624bea9470ae06",
+    "name": "PCI User Identification & Authentication",
+    "description": "Identify users and authenticate access to system components. Assign unique IDs, manage credentials lifecycle, control shared/group accounts per PCI DSS v4.0.1 Requirement 8.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_aeb63ec0b538dc7e556d72a5",
+    "name": "PCI Multi-Factor Authentication",
+    "description": "Implement MFA for all access into the CDE and for all non-console administrative access per PCI DSS v4.0.1 Requirements 8.4, 8.5.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_8344e8b1d9524ccf1b12c57a",
+    "name": "PCI Physical CDE Protection",
+    "description": "Restrict and monitor physical access to cardholder data environment. Control visitor access, secure media, protect POS devices per PCI DSS v4.0.1 Requirement 9.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_d9e4a2d88fad52d4226223f7",
+    "name": "PCI Log Monitoring & Alerting",
+    "description": "Log and monitor all access to system components and cardholder data. Implement automated audit trails, review logs daily, retain history per PCI DSS v4.0.1 Requirement 10.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_f45098805d073e1f093d9504",
+    "name": "PCI Penetration Testing",
+    "description": "Perform internal and external penetration testing at least annually and after significant changes. Test network and application layers per PCI DSS v4.0.1 Requirement 11.4.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_a21e038c36e8ab2f950f7dd1",
+    "name": "PCI Vulnerability Scanning",
+    "description": "Perform internal vulnerability scans quarterly and after significant changes. Perform external ASV scans quarterly per PCI DSS v4.0.1 Requirement 11.3.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_5ffaa1b267b27a364ff96226",
+    "name": "PCI Intrusion Detection",
+    "description": "Deploy intrusion-detection/prevention techniques to detect and alert on suspected compromises at critical points in the CDE per PCI DSS v4.0.1 Requirement 11.5.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_664d94dfa5f525372d92688d",
+    "name": "PCI File Integrity Monitoring",
+    "description": "Deploy file integrity monitoring (FIM) to alert on unauthorised modification of critical system files, configuration files, and content files per PCI DSS v4.0.1 Requirement 11.5.2.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_22929f4c1746e467251a0b40",
+    "name": "PCI Security Policy Management",
+    "description": "Establish, publish, maintain, and disseminate a security policy addressing all PCI DSS requirements. Review annually and update as needed per PCI DSS v4.0.1 Requirement 12.1.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_703fbf902f6b71487c80faf9",
+    "name": "PCI Targeted Risk Assessment",
+    "description": "Perform targeted risk analyses for each PCI DSS requirement with flexibility, documenting the risk, controls, and frequency per PCI DSS v4.0.1 Requirement 12.3.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_32c1521f220fe1af1b6a82a3",
+    "name": "PCI Security Awareness Programme",
+    "description": "Implement security awareness programme for all personnel. Include annual training, acknowledgement, phishing awareness per PCI DSS v4.0.1 Requirement 12.6.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_218c65a0e97d4f28f07c1bbb",
+    "name": "PCI Incident Response Plan",
+    "description": "Implement incident response plan covering detection, containment, recovery, notification. Test annually, train staff, include card brand notification per PCI DSS v4.0.1 Requirement 12.10.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_4ae7cef629d324768577483e",
+    "name": "PCI Service Provider Management",
+    "description": "Manage service providers with written agreements, monitor compliance status, maintain PCI DSS scope responsibility per PCI DSS v4.0.1 Requirements 12.8, 12.9.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_44a28322164b11fd4206fe8c",
+    "name": "HIPAA Risk Analysis & Management",
+    "description": "Conduct accurate and thorough assessment of risks and vulnerabilities to ePHI. Implement security measures to reduce risks to reasonable and appropriate level per HIPAA Security Rule 164.308(a)(1).",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_67ee9b5fbd573146d7a0575a",
+    "name": "HIPAA Contingency Planning",
+    "description": "Establish and implement policies and procedures for responding to emergency or other occurrence that damages systems containing ePHI. Cover data backup, disaster recovery, emergency mode operation per 164.308(a)(7).",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_bb11ce49ac45cc4a9a686727",
+    "name": "HIPAA Security Evaluation",
+    "description": "Perform periodic technical and non-technical evaluation of security policies and procedures in response to environmental or operational changes per HIPAA 164.308(a)(8).",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_8e8896efb7623d3ca9d84574",
+    "name": "HIPAA Business Associate Agreements",
+    "description": "Obtain satisfactory assurances from business associates that they will appropriately safeguard ePHI. Maintain written contracts or other arrangements per HIPAA 164.308(b)(1) and 164.314.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_482ce65d7cbf2c72b7067590",
+    "name": "AI Data Governance & Provenance",
+    "description": "Implement data governance for AI systems covering data quality, provenance, preparation, and bias assessment. Document data sources, collection methods, and fitness for purpose per ISO/IEC 42001 Annex A.7.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_72a4b44ddaea76c90db0d595",
+    "name": "Trustworthy AI Development",
+    "description": "Implement processes for trustworthy AI system design and development including impact assessments, responsible development objectives, and documentation per ISO/IEC 42001 Annex A.5-A.6.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_f678bf340bd9a67115746b3c",
+    "name": "NIS2 Regulatory Landscape Monitoring",
+    "description": "Monitor and maintain awareness of NIS2 regulatory obligations including national cybersecurity strategy (Art. 7), competent authority requirements (Art. 8), CSIRT capabilities (Art. 9-11), and peer review outcomes (Art. 13). A compliance manager tracks these to ensure the organisation responds to any resulting obligations.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_5c36d08b2a01883dd3891060",
+    "name": "NIS2 EU Cooperation Compliance",
+    "description": "Ensure awareness and compliance with EU-level cooperation mechanisms including Cooperation Group participation (Art. 14), CSIRTs network requirements (Art. 15), EU-CyCLONe crisis management (Art. 16), and EU risk assessment participation (Art. 22). Track relevant outputs that may create entity-level obligations.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_ff49a0d061d0041725a343e4",
+    "name": "NIS2 Jurisdiction & Reporting Obligations",
+    "description": "Determine and maintain compliance with NIS2 jurisdictional requirements (Art. 26), entity categorisation (Art. 27-28), designated point of contact, and supervisory regime including penalty framework (Art. 29-36). Ensure voluntary notification channels are understood (Art. 30).",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_f2e6ce3a7c6edf9a6c656966",
+    "name": "GDPR Joint Controller & Representative",
+    "description": "Establish transparent arrangements for joint controllership per Art. 26. Designate EU representative where required per Art. 27. Document respective responsibilities for GDPR obligations.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_818710d3399e4a14da5e71b4",
+    "name": "GDPR Rights, Remedies & Penalties Awareness",
+    "description": "Maintain awareness of data subject rights to lodge complaints (Art. 77), judicial remedies (Art. 79), compensation liability (Art. 82), and administrative fine framework (Art. 83). Ensure organisational readiness to respond.",
+    "createdAt": "2026-04-05 10:00:00.000",
+    "updatedAt": "2026-04-05 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_incident_01",
+    "name": "AI Incident Reporting",
+    "description": "Detect, document, and report serious incidents involving AI systems per Article 73",
+    "createdAt": "2026-04-15 10:00:00.000",
+    "updatedAt": "2026-04-15 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_deployer_01",
+    "name": "AI System Deployer Compliance",
+    "description": "Ensure deployer obligations are met per Article 26 including instructions for use, human oversight, input data, log retention, and worker notification",
+    "createdAt": "2026-04-15 10:00:00.000",
+    "updatedAt": "2026-04-15 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_transp_limited_01",
+    "name": "AI Transparency for Limited-Risk Systems",
+    "description": "Implement transparency obligations for chatbots, deepfakes, emotion recognition, and biometric categorisation per Article 50",
+    "createdAt": "2026-04-15 10:00:00.000",
+    "updatedAt": "2026-04-15 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_euaia_importer_01",
+    "name": "AI System Importer Compliance",
+    "description": "Importer obligations under EU AI Act Article 23: verify that the provider has carried out the appropriate conformity assessment, drawn up technical documentation, and affixed CE marking before placing high-risk AI systems on the EU market. Maintain importer identification on the system, ensure storage and transport conditions do not jeopardize compliance, and cooperate with market surveillance authorities.",
+    "createdAt": "2026-04-27 12:00:00.000",
+    "updatedAt": "2026-04-27 12:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_tlpt_02",
+    "name": "TLPT Scope & Governance",
+    "description": "Define TLPT scope over critical or important functions and supporting ICT, establish the control team, and govern live testing risk (RTS 2025/1190).",
+    "createdAt": "2026-06-01 12:00:00.000",
+    "updatedAt": "2026-06-01 12:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_tlpt_03",
+    "name": "TLPT Threat Intelligence",
+    "description": "Produce targeted threat intelligence and real-actor scenarios driving the TLPT (RTS 2025/1190).",
+    "createdAt": "2026-06-01 12:00:00.000",
+    "updatedAt": "2026-06-01 12:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_tlpt_04",
+    "name": "TLPT Red Team Execution",
+    "description": "Plan and execute red-team active testing against production systems with defined safeguards (RTS 2025/1190).",
+    "createdAt": "2026-06-01 12:00:00.000",
+    "updatedAt": "2026-06-01 12:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_tlpt_05",
+    "name": "TLPT Tester Qualification & Independence",
+    "description": "Ensure external/internal testers and TI providers meet competence, independence and insurance requirements (RTS 2025/1190 / RTS 2024/1774).",
+    "createdAt": "2026-06-01 12:00:00.000",
+    "updatedAt": "2026-06-01 12:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_tlpt_06",
+    "name": "TLPT Rules of Engagement & Secrecy",
+    "description": "Maintain rules of engagement, confidentiality, secure communications, evidence handling and cleanup (RTS 2025/1190).",
+    "createdAt": "2026-06-01 12:00:00.000",
+    "updatedAt": "2026-06-01 12:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_tlpt_07",
+    "name": "TLPT Closure & Remediation",
+    "description": "Conduct replay/purple teaming, produce reports, remediate findings, and attest test conduct to the authority (RTS 2025/1190).",
+    "createdAt": "2026-06-01 12:00:00.000",
+    "updatedAt": "2026-06-01 12:00:00.000"
+  },
+  {
+    "id": "frk_ct_dora_tlpt_08",
+    "name": "TLPT Cross-Border Recognition",
+    "description": "Operate pooled/joint TLPT and mutual recognition aligned to TIBER-EU (RTS 2025/1190).",
+    "createdAt": "2026-06-01 12:00:00.000",
+    "updatedAt": "2026-06-01 12:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2de_scope",
+    "name": "NIS2 Entity Classification (DE)",
+    "description": "Assess and document whether the organisation qualifies as a besonders wichtige or wichtige Einrichtung under § 28 BSIG (sector, size thresholds, special-case entities). Re-assess on material change.",
+    "createdAt": "2026-07-15 10:00:00.000",
+    "updatedAt": "2026-07-15 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2de_registration",
+    "name": "BSI Registration (DE)",
+    "description": "Register the entity with the BSI within three months of meeting the § 28 criteria and keep the registration data current (§ 33 BSIG).",
+    "createdAt": "2026-07-15 10:00:00.000",
+    "updatedAt": "2026-07-15 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2de_s30_measures",
+    "name": "§ 30 Ten-Measure Minimum Catalogue (DE)",
+    "description": "Implement and maintain the ten § 30 Abs. 2 BSIG risk-management measures (risk analysis, incident handling, BCM/backup, supply-chain security, secure development, effectiveness assessment, cyber hygiene and training, cryptography, access control, MFA). Maps to the existing NIS2 Art. 21 controls.",
+    "createdAt": "2026-07-15 10:00:00.000",
+    "updatedAt": "2026-07-15 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2de_reporting",
+    "name": "24h/72h/1-Month BSI Reporting Procedure (DE)",
+    "description": "Establish and test an incident-reporting procedure that meets the § 32 BSIG three-stage deadlines to the BSI (early warning within 24h, notification within 72h, final report within one month).",
+    "createdAt": "2026-07-15 10:00:00.000",
+    "updatedAt": "2026-07-15 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2de_mgmt_approval",
+    "name": "Management Approval & Oversight (DE)",
+    "description": "The management body formally approves the § 30 risk-management measures and oversees their implementation; document accountability and acknowledgement of personal liability (§ 38 BSIG).",
+    "createdAt": "2026-07-15 10:00:00.000",
+    "updatedAt": "2026-07-15 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_nis2de_mgmt_training",
+    "name": "Management Cybersecurity Training (DE)",
+    "description": "Deliver and record recurring cybersecurity training for the management body (§ 38 Abs. 3 BSIG).",
+    "createdAt": "2026-07-15 10:00:00.000",
+    "updatedAt": "2026-07-15 10:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_1",
+    "name": "GC.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik GC.1 \"Grundlagen\" (Thema GC Governance und Compliance). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_2",
+    "name": "GC.2 Institutionskontext",
+    "description": "BSI Grundschutz++ Praktik GC.2 \"Institutionskontext\" (Thema GC Governance und Compliance). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_3",
+    "name": "GC.3 Compliance-Management",
+    "description": "BSI Grundschutz++ Praktik GC.3 \"Compliance-Management\" (Thema GC Governance und Compliance). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_4",
+    "name": "GC.4 Stakeholder",
+    "description": "BSI Grundschutz++ Praktik GC.4 \"Stakeholder\" (Thema GC Governance und Compliance). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_5",
+    "name": "GC.5 Informationssicherheitsleitlinie",
+    "description": "BSI Grundschutz++ Praktik GC.5 \"Informationssicherheitsleitlinie\" (Thema GC Governance und Compliance). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_6",
+    "name": "GC.6 Geltungsbereich",
+    "description": "BSI Grundschutz++ Praktik GC.6 \"Geltungsbereich\" (Thema GC Governance und Compliance). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_7",
+    "name": "GC.7 Infomationssicherheitseinstufung",
+    "description": "BSI Grundschutz++ Praktik GC.7 \"Infomationssicherheitseinstufung\" (Thema GC Governance und Compliance). Covers the 4 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_8",
+    "name": "GC.8 Ressourcen",
+    "description": "BSI Grundschutz++ Praktik GC.8 \"Ressourcen\" (Thema GC Governance und Compliance). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_9",
+    "name": "GC.9 Sicherheitsorganisation",
+    "description": "BSI Grundschutz++ Praktik GC.9 \"Sicherheitsorganisation\" (Thema GC Governance und Compliance). Covers the 8 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_10",
+    "name": "GC.10 Kommunikation",
+    "description": "BSI Grundschutz++ Praktik GC.10 \"Kommunikation\" (Thema GC Governance und Compliance). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_11",
+    "name": "GC.11 Dokumentenlenkung",
+    "description": "BSI Grundschutz++ Praktik GC.11 \"Dokumentenlenkung\" (Thema GC Governance und Compliance). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_gc_12",
+    "name": "GC.12 Risiko",
+    "description": "BSI Grundschutz++ Praktik GC.12 \"Risiko\" (Thema GC Governance und Compliance). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_stm_1",
+    "name": "STM.1 Informationsverbund",
+    "description": "BSI Grundschutz++ Praktik STM.1 \"Informationsverbund\" (Thema STM Strukturmodellierung). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_stm_2",
+    "name": "STM.2 Anforderungspaket",
+    "description": "BSI Grundschutz++ Praktik STM.2 \"Anforderungspaket\" (Thema STM Strukturmodellierung). Covers the 10 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_stm_3",
+    "name": "STM.3 Sicherheitsniveau",
+    "description": "BSI Grundschutz++ Praktik STM.3 \"Sicherheitsniveau\" (Thema STM Strukturmodellierung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_stm_4",
+    "name": "STM.4 Risiko",
+    "description": "BSI Grundschutz++ Praktik STM.4 \"Risiko\" (Thema STM Strukturmodellierung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_stm_5",
+    "name": "STM.5 Parametrisierung",
+    "description": "BSI Grundschutz++ Praktik STM.5 \"Parametrisierung\" (Thema STM Strukturmodellierung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ums_1",
+    "name": "UMS.1 Umsetzungsstatus",
+    "description": "BSI Grundschutz++ Praktik UMS.1 \"Umsetzungsstatus\" (Thema UMS Umsetzung). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ums_2",
+    "name": "UMS.2 Umsetzungsplanung",
+    "description": "BSI Grundschutz++ Praktik UMS.2 \"Umsetzungsplanung\" (Thema UMS Umsetzung). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ums_3",
+    "name": "UMS.3 Umsetzungszuständige",
+    "description": "BSI Grundschutz++ Praktik UMS.3 \"Umsetzungszuständige\" (Thema UMS Umsetzung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ums_4",
+    "name": "UMS.4 Umsetzungsfristen",
+    "description": "BSI Grundschutz++ Praktik UMS.4 \"Umsetzungsfristen\" (Thema UMS Umsetzung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ums_5",
+    "name": "UMS.5 Ausnahmemanagement",
+    "description": "BSI Grundschutz++ Praktik UMS.5 \"Ausnahmemanagement\" (Thema UMS Umsetzung). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ums_6",
+    "name": "UMS.6 Umsetzungsfortschrittsverfolgung",
+    "description": "BSI Grundschutz++ Praktik UMS.6 \"Umsetzungsfortschrittsverfolgung\" (Thema UMS Umsetzung). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ums_7",
+    "name": "UMS.7 Compliance-Management",
+    "description": "BSI Grundschutz++ Praktik UMS.7 \"Compliance-Management\" (Thema UMS Umsetzung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_vrb_1",
+    "name": "VRB.1 Kontinuierliche Verbesserung",
+    "description": "BSI Grundschutz++ Praktik VRB.1 \"Kontinuierliche Verbesserung\" (Thema VRB Verbesserung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_vrb_2",
+    "name": "VRB.2 Umgang mit Nicht-Konformitäten",
+    "description": "BSI Grundschutz++ Praktik VRB.2 \"Umgang mit Nicht-Konformitäten\" (Thema VRB Verbesserung). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_vrb_3",
+    "name": "VRB.3 Verbesserungspotenziale",
+    "description": "BSI Grundschutz++ Praktik VRB.3 \"Verbesserungspotenziale\" (Thema VRB Verbesserung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_vrb_4",
+    "name": "VRB.4 Korrektur- und Verbesserungsvorschläge",
+    "description": "BSI Grundschutz++ Praktik VRB.4 \"Korrektur- und Verbesserungsvorschläge\" (Thema VRB Verbesserung). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_vrb_5",
+    "name": "VRB.5 Korrektur- und Verbesserungsplan",
+    "description": "BSI Grundschutz++ Praktik VRB.5 \"Korrektur- und Verbesserungsplan\" (Thema VRB Verbesserung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_vrb_6",
+    "name": "VRB.6 Wirksamkeitsprüfung",
+    "description": "BSI Grundschutz++ Praktik VRB.6 \"Wirksamkeitsprüfung\" (Thema VRB Verbesserung). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_vrb_7",
+    "name": "VRB.7 Compliance-Management",
+    "description": "BSI Grundschutz++ Praktik VRB.7 \"Compliance-Management\" (Thema VRB Verbesserung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_perf_1",
+    "name": "PERF.1 Leistungsbewertung des ISMS",
+    "description": "BSI Grundschutz++ Praktik PERF.1 \"Leistungsbewertung des ISMS\" (Thema PERF Monitoring-Evaluation). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_perf_2",
+    "name": "PERF.2 Compliance-Management",
+    "description": "BSI Grundschutz++ Praktik PERF.2 \"Compliance-Management\" (Thema PERF Monitoring-Evaluation). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_perf_3",
+    "name": "PERF.3 Audits",
+    "description": "BSI Grundschutz++ Praktik PERF.3 \"Audits\" (Thema PERF Monitoring-Evaluation). Covers the 8 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_perf_4",
+    "name": "PERF.4 Managementbewertungen",
+    "description": "BSI Grundschutz++ Praktik PERF.4 \"Managementbewertungen\" (Thema PERF Monitoring-Evaluation). Covers the 11 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_perf_5",
+    "name": "PERF.5 Monitoring",
+    "description": "BSI Grundschutz++ Praktik PERF.5 \"Monitoring\" (Thema PERF Monitoring-Evaluation). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_risk_1",
+    "name": "RISK.1 Risiko",
+    "description": "BSI Grundschutz++ Praktik RISK.1 \"Risiko\" (Thema RISK Risikomanagement). Covers the 4 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_asst_1",
+    "name": "ASST.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik ASST.1 \"Grundlagen\" (Thema ASST Informationen und Assets). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_asst_2",
+    "name": "ASST.2 Inventarisierung",
+    "description": "BSI Grundschutz++ Praktik ASST.2 \"Inventarisierung\" (Thema ASST Informationen und Assets). Covers the 9 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_asst_3",
+    "name": "ASST.3 Regelungen zum Gebrauch",
+    "description": "BSI Grundschutz++ Praktik ASST.3 \"Regelungen zum Gebrauch\" (Thema ASST Informationen und Assets). Covers the 17 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_asst_4",
+    "name": "ASST.4 Regelungen zum Transfer",
+    "description": "BSI Grundschutz++ Praktik ASST.4 \"Regelungen zum Transfer\" (Thema ASST Informationen und Assets). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_asst_5",
+    "name": "ASST.5 Wartung",
+    "description": "BSI Grundschutz++ Praktik ASST.5 \"Wartung\" (Thema ASST Informationen und Assets). Covers the 7 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_asst_6",
+    "name": "ASST.6 Rücknahme von Assets",
+    "description": "BSI Grundschutz++ Praktik ASST.6 \"Rücknahme von Assets\" (Thema ASST Informationen und Assets). Covers the 4 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_asst_7",
+    "name": "ASST.7 Löschen und Vernichten",
+    "description": "BSI Grundschutz++ Praktik ASST.7 \"Löschen und Vernichten\" (Thema ASST Informationen und Assets). Covers the 11 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_pers_1",
+    "name": "PERS.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik PERS.1 \"Grundlagen\" (Thema PERS Personal). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_pers_2",
+    "name": "PERS.2 Aufgaben, Rollen, Zuständigkeiten",
+    "description": "BSI Grundschutz++ Praktik PERS.2 \"Aufgaben, Rollen, Zuständigkeiten\" (Thema PERS Personal). Covers the 8 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_pers_3",
+    "name": "PERS.3 Personalzugang",
+    "description": "BSI Grundschutz++ Praktik PERS.3 \"Personalzugang\" (Thema PERS Personal). Covers the 8 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_pers_4",
+    "name": "PERS.4 Personalentwicklung",
+    "description": "BSI Grundschutz++ Praktik PERS.4 \"Personalentwicklung\" (Thema PERS Personal). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_pers_5",
+    "name": "PERS.5 Personalbetreuung",
+    "description": "BSI Grundschutz++ Praktik PERS.5 \"Personalbetreuung\" (Thema PERS Personal). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_pers_6",
+    "name": "PERS.6 Weggang von Mitarbeitenden",
+    "description": "BSI Grundschutz++ Praktik PERS.6 \"Weggang von Mitarbeitenden\" (Thema PERS Personal). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_bes_1",
+    "name": "BES.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik BES.1 \"Grundlagen\" (Thema BES Beschaffungsmanagement). Covers the 12 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_bes_2",
+    "name": "BES.2 Bedarfserfassung",
+    "description": "BSI Grundschutz++ Praktik BES.2 \"Bedarfserfassung\" (Thema BES Beschaffungsmanagement). Covers the 16 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_bes_3",
+    "name": "BES.3 Auswahl von Lieferanten",
+    "description": "BSI Grundschutz++ Praktik BES.3 \"Auswahl von Lieferanten\" (Thema BES Beschaffungsmanagement). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_bes_4",
+    "name": "BES.4 Auswahl von Produkten und Dienstleistungen",
+    "description": "BSI Grundschutz++ Praktik BES.4 \"Auswahl von Produkten und Dienstleistungen\" (Thema BES Beschaffungsmanagement). Covers the 18 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_bes_5",
+    "name": "BES.5 Auswahl von Produkten und Dienstleistungen - Zusammenarbeit",
+    "description": "BSI Grundschutz++ Praktik BES.5 \"Auswahl von Produkten und Dienstleistungen - Zusammenarbeit\" (Thema BES Beschaffungsmanagement). Covers the 27 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_bes_6",
+    "name": "BES.6 Auswahl von Produkten und Dienstleistungen - Kündigung",
+    "description": "BSI Grundschutz++ Praktik BES.6 \"Auswahl von Produkten und Dienstleistungen - Kündigung\" (Thema BES Beschaffungsmanagement). Covers the 7 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_bes_7",
+    "name": "BES.7 Abnahme",
+    "description": "BSI Grundschutz++ Praktik BES.7 \"Abnahme\" (Thema BES Beschaffungsmanagement). Covers the 19 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_bes_8",
+    "name": "BES.8 Kompensierende Kontrollmechanismen",
+    "description": "BSI Grundschutz++ Praktik BES.8 \"Kompensierende Kontrollmechanismen\" (Thema BES Beschaffungsmanagement). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_dls_1",
+    "name": "DLS.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik DLS.1 \"Grundlagen\" (Thema DLS Dienstleistersteuerung). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_dls_2",
+    "name": "DLS.2 Nutzung von digitalen Dienstleistungen",
+    "description": "BSI Grundschutz++ Praktik DLS.2 \"Nutzung von digitalen Dienstleistungen\" (Thema DLS Dienstleistersteuerung). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_dls_3",
+    "name": "DLS.3 Kontrolle von Dienstleistern",
+    "description": "BSI Grundschutz++ Praktik DLS.3 \"Kontrolle von Dienstleistern\" (Thema DLS Dienstleistersteuerung). Covers the 7 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_dls_4",
+    "name": "DLS.4 Dekommissionierung von Dienstleistern",
+    "description": "BSI Grundschutz++ Praktik DLS.4 \"Dekommissionierung von Dienstleistern\" (Thema DLS Dienstleistersteuerung). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_test_1",
+    "name": "TEST.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik TEST.1 \"Grundlagen\" (Thema TEST Änderungen und Tests). Covers the 6 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_test_2",
+    "name": "TEST.2 Vorbereitung",
+    "description": "BSI Grundschutz++ Praktik TEST.2 \"Vorbereitung\" (Thema TEST Änderungen und Tests). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_test_3",
+    "name": "TEST.3 Tests",
+    "description": "BSI Grundschutz++ Praktik TEST.3 \"Tests\" (Thema TEST Änderungen und Tests). Covers the 13 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_test_4",
+    "name": "TEST.4 Freigabe",
+    "description": "BSI Grundschutz++ Praktik TEST.4 \"Freigabe\" (Thema TEST Änderungen und Tests). Covers the 7 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_test_5",
+    "name": "TEST.5 Bereitstellung",
+    "description": "BSI Grundschutz++ Praktik TEST.5 \"Bereitstellung\" (Thema TEST Änderungen und Tests). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_geb_1",
+    "name": "GEB.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik GEB.1 \"Grundlagen\" (Thema GEB Gebäudemanagement). Covers the 9 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_geb_2",
+    "name": "GEB.2 Physischer Perimeter",
+    "description": "BSI Grundschutz++ Praktik GEB.2 \"Physischer Perimeter\" (Thema GEB Gebäudemanagement). Covers the 4 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_geb_3",
+    "name": "GEB.3 Physischer Zutritt",
+    "description": "BSI Grundschutz++ Praktik GEB.3 \"Physischer Zutritt\" (Thema GEB Gebäudemanagement). Covers the 12 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_geb_4",
+    "name": "GEB.4 Sicherheitsbereiche",
+    "description": "BSI Grundschutz++ Praktik GEB.4 \"Sicherheitsbereiche\" (Thema GEB Gebäudemanagement). Covers the 4 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_geb_5",
+    "name": "GEB.5 Gemeinsame Arbeitsbereiche",
+    "description": "BSI Grundschutz++ Praktik GEB.5 \"Gemeinsame Arbeitsbereiche\" (Thema GEB Gebäudemanagement). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_geb_6",
+    "name": "GEB.6 Platzierung von Assets",
+    "description": "BSI Grundschutz++ Praktik GEB.6 \"Platzierung von Assets\" (Thema GEB Gebäudemanagement). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_geb_7",
+    "name": "GEB.7 Schlüsselverwaltung",
+    "description": "BSI Grundschutz++ Praktik GEB.7 \"Schlüsselverwaltung\" (Thema GEB Gebäudemanagement). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_geb_8",
+    "name": "GEB.8 Verwahrung von Speichermedien",
+    "description": "BSI Grundschutz++ Praktik GEB.8 \"Verwahrung von Speichermedien\" (Thema GEB Gebäudemanagement). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_geb_9",
+    "name": "GEB.9 Versorgungseinrichtungen",
+    "description": "BSI Grundschutz++ Praktik GEB.9 \"Versorgungseinrichtungen\" (Thema GEB Gebäudemanagement). Covers the 12 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_geb_10",
+    "name": "GEB.10 Schutz vor Elementarschäden",
+    "description": "BSI Grundschutz++ Praktik GEB.10 \"Schutz vor Elementarschäden\" (Thema GEB Gebäudemanagement). Covers the 18 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_1",
+    "name": "SENS.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik SENS.1 \"Grundlagen\" (Thema SENS Sensibilisierung). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_2",
+    "name": "SENS.2 Grundlegende Sensibilisierung",
+    "description": "BSI Grundschutz++ Praktik SENS.2 \"Grundlegende Sensibilisierung\" (Thema SENS Sensibilisierung). Covers the 10 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_3",
+    "name": "SENS.3 Schutz vor Schadprogrammen",
+    "description": "BSI Grundschutz++ Praktik SENS.3 \"Schutz vor Schadprogrammen\" (Thema SENS Sensibilisierung). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_4",
+    "name": "SENS.4 Authentisierung",
+    "description": "BSI Grundschutz++ Praktik SENS.4 \"Authentisierung\" (Thema SENS Sensibilisierung). Covers the 9 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_5",
+    "name": "SENS.5 Umgang mit Informationen",
+    "description": "BSI Grundschutz++ Praktik SENS.5 \"Umgang mit Informationen\" (Thema SENS Sensibilisierung). Covers the 6 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_6",
+    "name": "SENS.6 Umgang mit Datenträgern",
+    "description": "BSI Grundschutz++ Praktik SENS.6 \"Umgang mit Datenträgern\" (Thema SENS Sensibilisierung). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_7",
+    "name": "SENS.7 Umgang mit spezifischen Zielobjekten",
+    "description": "BSI Grundschutz++ Praktik SENS.7 \"Umgang mit spezifischen Zielobjekten\" (Thema SENS Sensibilisierung). Covers the 25 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_8",
+    "name": "SENS.8 Physische Sicherheit",
+    "description": "BSI Grundschutz++ Praktik SENS.8 \"Physische Sicherheit\" (Thema SENS Sensibilisierung). Covers the 12 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_9",
+    "name": "SENS.9 Mobiles Arbeiten",
+    "description": "BSI Grundschutz++ Praktik SENS.9 \"Mobiles Arbeiten\" (Thema SENS Sensibilisierung). Covers the 7 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_10",
+    "name": "SENS.10 Administration",
+    "description": "BSI Grundschutz++ Praktik SENS.10 \"Administration\" (Thema SENS Sensibilisierung). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_11",
+    "name": "SENS.11 Sensibilisierung der Leitungsebene",
+    "description": "BSI Grundschutz++ Praktik SENS.11 \"Sensibilisierung der Leitungsebene\" (Thema SENS Sensibilisierung). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_sens_12",
+    "name": "SENS.12 Spezifische Risiken",
+    "description": "BSI Grundschutz++ Praktik SENS.12 \"Spezifische Risiken\" (Thema SENS Sensibilisierung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_arch_1",
+    "name": "ARCH.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik ARCH.1 \"Grundlagen\" (Thema ARCH Architektur). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_arch_2",
+    "name": "ARCH.2 Netzdesign",
+    "description": "BSI Grundschutz++ Praktik ARCH.2 \"Netzdesign\" (Thema ARCH Architektur). Covers the 18 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_arch_3",
+    "name": "ARCH.3 Wireless LAN",
+    "description": "BSI Grundschutz++ Praktik ARCH.3 \"Wireless LAN\" (Thema ARCH Architektur). Covers the 4 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_arch_4",
+    "name": "ARCH.4 Zugangsbeschränkungen",
+    "description": "BSI Grundschutz++ Praktik ARCH.4 \"Zugangsbeschränkungen\" (Thema ARCH Architektur). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_arch_5",
+    "name": "ARCH.5 Perimeterschutz",
+    "description": "BSI Grundschutz++ Praktik ARCH.5 \"Perimeterschutz\" (Thema ARCH Architektur). Covers the 18 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_arch_6",
+    "name": "ARCH.6 Vertraulichkeit und Integrität im Weitverkehrsnetz",
+    "description": "BSI Grundschutz++ Praktik ARCH.6 \"Vertraulichkeit und Integrität im Weitverkehrsnetz\" (Thema ARCH Architektur). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_arch_7",
+    "name": "ARCH.7 Dedizierte Systeme",
+    "description": "BSI Grundschutz++ Praktik ARCH.7 \"Dedizierte Systeme\" (Thema ARCH Architektur). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_arch_8",
+    "name": "ARCH.8 Ausfallsicherheit",
+    "description": "BSI Grundschutz++ Praktik ARCH.8 \"Ausfallsicherheit\" (Thema ARCH Architektur). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_arch_9",
+    "name": "ARCH.9 Kapazitätsmanagement",
+    "description": "BSI Grundschutz++ Praktik ARCH.9 \"Kapazitätsmanagement\" (Thema ARCH Architektur). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ber_1",
+    "name": "BER.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik BER.1 \"Grundlagen\" (Thema BER Berechtigung). Covers the 7 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ber_2",
+    "name": "BER.2 Identitätsmanagement",
+    "description": "BSI Grundschutz++ Praktik BER.2 \"Identitätsmanagement\" (Thema BER Berechtigung). Covers the 6 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ber_3",
+    "name": "BER.3 Zugangskonten",
+    "description": "BSI Grundschutz++ Praktik BER.3 \"Zugangskonten\" (Thema BER Berechtigung). Covers the 33 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ber_4",
+    "name": "BER.4 Berechtigungsmanagement",
+    "description": "BSI Grundschutz++ Praktik BER.4 \"Berechtigungsmanagement\" (Thema BER Berechtigung). Covers the 12 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ber_5",
+    "name": "BER.5 Passwortgebrauch",
+    "description": "BSI Grundschutz++ Praktik BER.5 \"Passwortgebrauch\" (Thema BER Berechtigung). Covers the 10 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_ber_6",
+    "name": "BER.6 Schlüsselmanagement",
+    "description": "BSI Grundschutz++ Praktik BER.6 \"Schlüsselmanagement\" (Thema BER Berechtigung). Covers the 22 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_not_1",
+    "name": "NOT.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik NOT.1 \"Grundlagen\" (Thema NOT Notfallplanung). Covers the 6 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_not_2",
+    "name": "NOT.2 Besondere Aufbauorganisation",
+    "description": "BSI Grundschutz++ Praktik NOT.2 \"Besondere Aufbauorganisation\" (Thema NOT Notfallplanung). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_not_3",
+    "name": "NOT.3 Notfallvorsorge",
+    "description": "BSI Grundschutz++ Praktik NOT.3 \"Notfallvorsorge\" (Thema NOT Notfallplanung). Covers the 6 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_not_4",
+    "name": "NOT.4 Datensicherung",
+    "description": "BSI Grundschutz++ Praktik NOT.4 \"Datensicherung\" (Thema NOT Notfallplanung). Covers the 20 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_det_1",
+    "name": "DET.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik DET.1 \"Grundlagen\" (Thema DET Detektion). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_det_2",
+    "name": "DET.2 Meldung von Ereignissen",
+    "description": "BSI Grundschutz++ Praktik DET.2 \"Meldung von Ereignissen\" (Thema DET Detektion). Covers the 6 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_det_3",
+    "name": "DET.3 Protokollierung",
+    "description": "BSI Grundschutz++ Praktik DET.3 \"Protokollierung\" (Thema DET Detektion). Covers the 18 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_det_4",
+    "name": "DET.4 Überwachung von Aktivitäten",
+    "description": "BSI Grundschutz++ Praktik DET.4 \"Überwachung von Aktivitäten\" (Thema DET Detektion). Covers the 24 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_det_5",
+    "name": "DET.5 Management von Schwachstellen",
+    "description": "BSI Grundschutz++ Praktik DET.5 \"Management von Schwachstellen\" (Thema DET Detektion). Covers the 22 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_det_6",
+    "name": "DET.6 Vorfallserkennung",
+    "description": "BSI Grundschutz++ Praktik DET.6 \"Vorfallserkennung\" (Thema DET Detektion). Covers the 7 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_rea_1",
+    "name": "REA.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik REA.1 \"Grundlagen\" (Thema REA Sicherheitsvorfallsbehandlung). Covers the 6 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_rea_2",
+    "name": "REA.2 Reaktion",
+    "description": "BSI Grundschutz++ Praktik REA.2 \"Reaktion\" (Thema REA Sicherheitsvorfallsbehandlung). Covers the 15 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_rea_3",
+    "name": "REA.3 Nachbereitung",
+    "description": "BSI Grundschutz++ Praktik REA.3 \"Nachbereitung\" (Thema REA Sicherheitsvorfallsbehandlung). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_1",
+    "name": "KONF.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik KONF.1 \"Grundlagen\" (Thema KONF Konfiguration). Covers the 8 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_2",
+    "name": "KONF.2 Konfiguration von Systemen",
+    "description": "BSI Grundschutz++ Praktik KONF.2 \"Konfiguration von Systemen\" (Thema KONF Konfiguration). Covers the 13 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_3",
+    "name": "KONF.3 Physischer Schutz",
+    "description": "BSI Grundschutz++ Praktik KONF.3 \"Physischer Schutz\" (Thema KONF Konfiguration). Covers the 9 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_4",
+    "name": "KONF.4 Vertrauenswürdige Basisdienste",
+    "description": "BSI Grundschutz++ Praktik KONF.4 \"Vertrauenswürdige Basisdienste\" (Thema KONF Konfiguration). Covers the 7 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_5",
+    "name": "KONF.5 Authentifizierung",
+    "description": "BSI Grundschutz++ Praktik KONF.5 \"Authentifizierung\" (Thema KONF Konfiguration). Covers the 4 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_6",
+    "name": "KONF.6 Rollen und Berechtigungen",
+    "description": "BSI Grundschutz++ Praktik KONF.6 \"Rollen und Berechtigungen\" (Thema KONF Konfiguration). Covers the 21 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_7",
+    "name": "KONF.7 Schutz vor Schadcode",
+    "description": "BSI Grundschutz++ Praktik KONF.7 \"Schutz vor Schadcode\" (Thema KONF Konfiguration). Covers the 17 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_8",
+    "name": "KONF.8 Sicherheitsupdates",
+    "description": "BSI Grundschutz++ Praktik KONF.8 \"Sicherheitsupdates\" (Thema KONF Konfiguration). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_9",
+    "name": "KONF.9 Verfügbarkeit von Ressourcen",
+    "description": "BSI Grundschutz++ Praktik KONF.9 \"Verfügbarkeit von Ressourcen\" (Thema KONF Konfiguration). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_10",
+    "name": "KONF.10 Konfiguration von Anwendungen",
+    "description": "BSI Grundschutz++ Praktik KONF.10 \"Konfiguration von Anwendungen\" (Thema KONF Konfiguration). Covers the 7 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_11",
+    "name": "KONF.11 Vertrauensbeziehungen",
+    "description": "BSI Grundschutz++ Praktik KONF.11 \"Vertrauensbeziehungen\" (Thema KONF Konfiguration). Covers the 13 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_12",
+    "name": "KONF.12 Kontrollierte Datenverarbeitung",
+    "description": "BSI Grundschutz++ Praktik KONF.12 \"Kontrollierte Datenverarbeitung\" (Thema KONF Konfiguration). Covers the 25 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_13",
+    "name": "KONF.13 Senden und Empfangen von Nachrichten",
+    "description": "BSI Grundschutz++ Praktik KONF.13 \"Senden und Empfangen von Nachrichten\" (Thema KONF Konfiguration). Covers the 16 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_14",
+    "name": "KONF.14 Verteilte Anwendungen",
+    "description": "BSI Grundschutz++ Praktik KONF.14 \"Verteilte Anwendungen\" (Thema KONF Konfiguration). Covers the 7 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_konf_15",
+    "name": "KONF.15 Ressourcenauslastung",
+    "description": "BSI Grundschutz++ Praktik KONF.15 \"Ressourcenauslastung\" (Thema KONF Konfiguration). Covers the 4 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_dev_1",
+    "name": "DEV.1 Grundlagen",
+    "description": "BSI Grundschutz++ Praktik DEV.1 \"Grundlagen\" (Thema DEV Entwicklung). Covers the 5 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_dev_2",
+    "name": "DEV.2 Softwareentwicklung - Security by Design",
+    "description": "BSI Grundschutz++ Praktik DEV.2 \"Softwareentwicklung - Security by Design\" (Thema DEV Entwicklung). Covers the 8 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_dev_3",
+    "name": "DEV.3 Softwareentwicklung - Härtung",
+    "description": "BSI Grundschutz++ Praktik DEV.3 \"Softwareentwicklung - Härtung\" (Thema DEV Entwicklung). Covers the 4 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_dev_4",
+    "name": "DEV.4 Softwareentwicklung - Code",
+    "description": "BSI Grundschutz++ Praktik DEV.4 \"Softwareentwicklung - Code\" (Thema DEV Entwicklung). Covers the 11 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_dev_5",
+    "name": "DEV.5 Softwareentwicklung - Updates",
+    "description": "BSI Grundschutz++ Praktik DEV.5 \"Softwareentwicklung - Updates\" (Thema DEV Entwicklung). Covers the 3 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_dev_6",
+    "name": "DEV.6 Freigabe",
+    "description": "BSI Grundschutz++ Praktik DEV.6 \"Freigabe\" (Thema DEV Entwicklung). Covers the 1 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  },
+  {
+    "id": "frk_ct_gspp_dev_7",
+    "name": "DEV.7 Bereitstellung und Betrieb",
+    "description": "BSI Grundschutz++ Praktik DEV.7 \"Bereitstellung und Betrieb\" (Thema DEV Entwicklung). Covers the 2 Anforderungen published under this Praktik.",
+    "createdAt": "2026-07-27 08:00:00.000",
+    "updatedAt": "2026-07-27 08:00:00.000"
+  }
+]

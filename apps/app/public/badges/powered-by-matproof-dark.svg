@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="380" height="128" viewBox="0 0 380 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="380" height="128" rx="18" fill="#215B34"/>
+<!-- "Powered by" text -->
+<text x="28" y="52" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="white" letter-spacing="0.3">Powered by</text>
+<!-- "MATPROOF" text -->
+<text x="28" y="95" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="46" font-weight="700" fill="white" letter-spacing="1">Matproof</text>
+<!-- Matproof logo mark -->
+<g transform="translate(280, 18) scale(0.37)">
+  <path d="m25.69 35.28h39.92c17.46 16.66 31.47 41.79 58.2 41.79 21.37 0 33.46-15.15 59.71-41.79h40.29v44.59h-17.88c-25.14 0-35.14 13.88-48.87 29.06-9.74 10.86-21.13 15.54-35.35 15.54h-96.02v-89.19z" fill="white"/>
+  <path d="m223.5 124.4h-43.18v89.19h43.18v-89.19z" fill="#5DB688"/>
+  <path d="m25.91 170h43.18v43.56h-43.18v-43.56z" fill="white"/>
+</g>
+</svg>

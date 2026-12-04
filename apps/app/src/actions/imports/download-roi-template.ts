@@ -1,0 +1,106 @@
+'use server';
+
+import { authActionClient } from '@/actions/safe-action';
+import { buildTemplateXlsx } from '@/lib/imports/build-template';
+import { z } from 'zod';
+
+export const downloadRoiTemplateAction = authActionClient
+  .inputSchema(z.object({}))
+  .metadata({ name: 'download-roi-template', track: { event: 'download-roi-template', channel: 'server' } })
+  .action(async () => {
+    return buildTemplateXlsx({
+      sheetName: 'RoI',
+      headers: [
+        'referenceNumber',
+        'vendorName',
+        'functionIdentifier',
+        'ictServiceType',
+        'functionDescription',
+        'contractStartDate',
+        'contractEndDate',
+        'contractAutoRenewal',
+        'contractNoticeDays',
+        'contractCountry',
+        'supportsCif',
+        'substitutability',
+        'substitutabilityReason',
+        'hasExitStrategy',
+        'exitStrategyLastTestedAt',
+        'subcontractorSummary',
+        'isDiscontinued',
+        'discontinuationDate',
+        'discontinuationReason',
+        'notes',
+      ],
+      examples: [
+        {
+          referenceNumber: 'ICT-2026-001',
+          vendorName: 'AWS EMEA SARL',
+          functionIdentifier: 'CORE-INFRA',
+          ictServiceType: 'Cloud services — IaaS',
+          functionDescription: 'Production hosting of trading platform — multi-AZ EU-Central-1',
+          contractStartDate: '2024-01-01',
+          contractEndDate: '2027-12-31',
+          contractAutoRenewal: 'yes',
+          contractNoticeDays: 90,
+          contractCountry: 'LU',
+          supportsCif: 'yes',
+          substitutability: 'not_substitutable',
+          substitutabilityReason:
+            'Migration to another hyperscaler would require ~9 months and re-architecture of the data lake. Documented in BC plan §4.2.',
+          hasExitStrategy: 'yes',
+          exitStrategyLastTestedAt: '2025-11-12',
+          subcontractorSummary:
+            'AWS uses third-party datacenter operators (Equinix Frankfurt, Interxion Frankfurt) — disclosed under AWS Operational Continuity Plan.',
+          isDiscontinued: 'no',
+          discontinuationDate: '',
+          discontinuationReason: '',
+          notes: 'Annual review attended by Compliance + IT Operations.',
+        },
+        {
+          referenceNumber: 'ICT-2026-002',
+          vendorName: 'Datadog',
+          functionIdentifier: 'OBSERVABILITY',
+          ictServiceType: 'Cybersecurity services — Monitoring',
+          functionDescription: 'Centralised log + metric ingestion for production systems.',
+          contractStartDate: '2024-06-01',
+          contractEndDate: '2026-05-31',
+          contractAutoRenewal: 'no',
+          contractNoticeDays: 60,
+          contractCountry: 'IE',
+          supportsCif: 'no',
+          substitutability: 'substitutable',
+          substitutabilityReason: '',
+          hasExitStrategy: 'yes',
+          exitStrategyLastTestedAt: '',
+          subcontractorSummary: '',
+          isDiscontinued: 'no',
+          discontinuationDate: '',
+          discontinuationReason: '',
+          notes: '',
+        },
+        {
+          referenceNumber: 'ICT-2025-014',
+          vendorName: 'Legacy Hosting GmbH',
+          functionIdentifier: 'ARCHIVE',
+          ictServiceType: 'Data management services — Archive',
+          functionDescription: 'Legacy email archive retention.',
+          contractStartDate: '2020-01-01',
+          contractEndDate: '2025-12-31',
+          contractAutoRenewal: 'no',
+          contractNoticeDays: 90,
+          contractCountry: 'DE',
+          supportsCif: 'no',
+          substitutability: 'highly_substitutable',
+          substitutabilityReason: '',
+          hasExitStrategy: 'yes',
+          exitStrategyLastTestedAt: '2025-10-04',
+          subcontractorSummary: '',
+          isDiscontinued: 'yes',
+          discontinuationDate: '2025-12-31',
+          discontinuationReason: 'Contract terminated — service migrated to AWS S3 Glacier (ICT-2026-001).',
+          notes: '',
+        },
+      ],
+    });
+  });

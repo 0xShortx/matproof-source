@@ -1,0 +1,181 @@
+{
+  "slug": "hetzner",
+  "name": "Hetzner Cloud",
+  "description": "Proves that servers hosted in the EU are backed up, sit behind a firewall, and cannot be deleted by accident.",
+  "category": "Cloud",
+  "logoUrl": "https://img.logo.dev/hetzner.com",
+  "docsUrl": "https://docs.hetzner.cloud/",
+  "baseUrl": "https://api.hetzner.cloud/v1",
+  "authConfig": {
+    "type": "api_key",
+    "config": {
+      "in": "header",
+      "name": "Authorization",
+      "prefix": "Bearer ",
+      "setupInstructions": "1. Open Hetzner Cloud Console and select your project.\n2. Go to Security, then API tokens.\n3. Generate a token with Read permission. Read is enough; Matproof never writes.\n4. Copy the token. Hetzner shows it once.\n\nA token is scoped to one project. Connect each project separately."
+    }
+  },
+  "capabilities": ["checks"],
+  "isActive": false,
+  "checks": [
+    {
+      "checkSlug": "server_backups_enabled",
+      "name": "Servers have automatic backups",
+      "description": "A server without a backup window has no automatic recovery point. Recovering it after ransomware, a bad deploy or a disk failure means rebuilding it by hand.",
+      "defaultSeverity": "high",
+      "taskMapping": "frk_tt_68e52b26b166e2c0a0d11956",
+      "definition": {
+        "steps": [
+          {
+            "type": "fetchPages",
+            "path": "/servers",
+            "as": "servers",
+            "pagination": { "strategy": "page", "perPage": 50, "dataPath": "servers" }
+          },
+          {
+            "type": "forEach",
+            "collection": "servers",
+            "itemAs": "server",
+            "resourceType": "server",
+            "resourceIdPath": "server.id",
+            "conditions": [{ "field": "server.backup_window", "operator": "exists" }],
+            "onPass": {
+              "title": "{{server.name}} is backed up daily",
+              "description": "Automatic backups run in the {{server.backup_window}} window.",
+              "resourceType": "server",
+              "resourceId": "{{server.id}}"
+            },
+            "onFail": {
+              "title": "{{server.name}} has no automatic backups",
+              "description": "No backup window is set, so this server has no automatic recovery point.",
+              "resourceType": "server",
+              "resourceId": "{{server.id}}",
+              "severity": "high",
+              "remediation": "Open the server in Hetzner Cloud Console, then Backups, and enable them. Backups cost 20 percent of the server price."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "checkSlug": "server_firewall_applied",
+      "name": "Public servers sit behind a firewall",
+      "description": "A Hetzner server with a public IP and no firewall attached is reachable on every port its software happens to open. Defining a firewall is not the same as applying it.",
+      "defaultSeverity": "high",
+      "taskMapping": "frk_tt_68fa2a852e70f757188f0c39",
+      "definition": {
+        "steps": [
+          {
+            "type": "fetchPages",
+            "path": "/servers",
+            "as": "servers",
+            "pagination": { "strategy": "page", "perPage": 50, "dataPath": "servers" }
+          },
+          {
+            "type": "forEach",
+            "collection": "servers",
+            "itemAs": "server",
+            "resourceType": "server",
+            "resourceIdPath": "server.id",
+            "filter": { "field": "server.public_net.ipv4.ip", "operator": "exists" },
+            "conditions": [
+              { "field": "server.public_net.firewalls.0", "operator": "exists" }
+            ],
+            "onPass": {
+              "title": "{{server.name}} is behind a firewall",
+              "description": "A Hetzner cloud firewall is attached to this server.",
+              "resourceType": "server",
+              "resourceId": "{{server.id}}"
+            },
+            "onFail": {
+              "title": "{{server.name}} is exposed with no firewall",
+              "description": "This server has a public IP and no cloud firewall attached, so every port its software opens is reachable from the internet.",
+              "resourceType": "server",
+              "resourceId": "{{server.id}}",
+              "severity": "high",
+              "remediation": "Open Hetzner Cloud Console, then Firewalls, and apply a firewall to this server. A firewall that exists but is applied to nothing protects nothing."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "checkSlug": "server_delete_protection",
+      "name": "Servers are protected from deletion",
+      "description": "Delete protection stops a server being destroyed by a mistyped command or a compromised token. Without it, one API call ends the machine.",
+      "defaultSeverity": "medium",
+      "taskMapping": "frk_tt_69033a6bfeb4759be36257bc",
+      "definition": {
+        "steps": [
+          {
+            "type": "fetchPages",
+            "path": "/servers",
+            "as": "servers",
+            "pagination": { "strategy": "page", "perPage": 50, "dataPath": "servers" }
+          },
+          {
+            "type": "forEach",
+            "collection": "servers",
+            "itemAs": "server",
+            "resourceType": "server",
+            "resourceIdPath": "server.id",
+            "conditions": [{ "field": "server.protection.delete", "operator": "truthy" }],
+            "onPass": {
+              "title": "{{server.name}} cannot be deleted by accident",
+              "description": "Delete protection is on.",
+              "resourceType": "server",
+              "resourceId": "{{server.id}}"
+            },
+            "onFail": {
+              "title": "{{server.name}} can be deleted with one call",
+              "description": "Delete protection is off, so a mistyped command or a stolen token can destroy this server.",
+              "resourceType": "server",
+              "resourceId": "{{server.id}}",
+              "severity": "medium",
+              "remediation": "Open the server in Hetzner Cloud Console, then Protection, and enable delete protection."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "checkSlug": "firewalls_are_applied",
+      "name": "Defined firewalls are actually applied",
+      "description": "A firewall attached to nothing is a rule set nobody enforces. It reads as protection on an audit and provides none.",
+      "defaultSeverity": "medium",
+      "taskMapping": "frk_tt_68fa2a852e70f757188f0c39",
+      "definition": {
+        "steps": [
+          {
+            "type": "fetchPages",
+            "path": "/firewalls",
+            "as": "firewalls",
+            "pagination": { "strategy": "page", "perPage": 50, "dataPath": "firewalls" }
+          },
+          {
+            "type": "forEach",
+            "collection": "firewalls",
+            "itemAs": "firewall",
+            "resourceType": "firewall",
+            "resourceIdPath": "firewall.id",
+            "conditions": [{ "field": "firewall.applied_to.0", "operator": "exists" }],
+            "onPass": {
+              "title": "Firewall {{firewall.name}} is in use",
+              "description": "This firewall is applied to at least one resource.",
+              "resourceType": "firewall",
+              "resourceId": "{{firewall.id}}"
+            },
+            "onFail": {
+              "title": "Firewall {{firewall.name}} protects nothing",
+              "description": "This firewall is defined but applied to no server or label selector, so its rules are never enforced.",
+              "resourceType": "firewall",
+              "resourceId": "{{firewall.id}}",
+              "severity": "medium",
+              "remediation": "Open Hetzner Cloud Console, then Firewalls, select this firewall and apply it to the servers it was written for. Delete it if it is obsolete."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

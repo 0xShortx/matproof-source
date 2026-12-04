@@ -1,0 +1,34 @@
+// Non-repudiable e-signatures over compliance artefacts. Ed25519 detached
+// signature over the SHA-256 of the canonical artefact content. The platform
+// holds the private key; the public key is exposable so an external auditor
+// or notified body can verify a sign-off independently.
+
+enum SignatureEntityType {
+  evidence_submission
+  policy
+  fria
+  ai_declaration
+  control_test
+  audit_report
+}
+
+model Signature {
+  id             String              @id @default(dbgenerated("generate_prefixed_cuid('sig'::text)"))
+  organizationId String
+  organization   Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  memberId       String
+  member         Member              @relation(fields: [memberId], references: [id])
+
+  entityType  SignatureEntityType
+  entityId    String
+  payloadHash String // SHA-256 hex of the canonical signed content
+  algorithm   String  @default("ed25519")
+  signature   String // base64 detached signature over payloadHash
+  publicKeyId String? // identifies the signing key (rotation support)
+
+  signedAt  DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  @@index([organizationId, entityType, entityId])
+  @@index([memberId])
+}

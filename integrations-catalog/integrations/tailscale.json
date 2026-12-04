@@ -1,0 +1,28 @@
+{
+  "slug": "tailscale",
+  "name": "Tailscale",
+  "description": "Proves that devices on the private network hold expiring keys and run current client software.",
+  "category": "Infrastructure",
+  "authType": "api_key",
+  "docsUrl": "https://tailscale.com/api",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "dynamic",
+  "status": "unverified",
+  "checkCount": 2,
+  "checks": [
+    {
+      "slug": "device_key_expiry_enabled",
+      "name": "Device keys expire",
+      "description": "A device with key expiry disabled keeps network access forever, including after the laptop is lost or the person leaves.",
+      "defaultSeverity": "high"
+    },
+    {
+      "slug": "device_updates_applied",
+      "name": "Devices run a current client",
+      "description": "An outdated Tailscale client can carry a known vulnerability on a machine that sits inside the private network.",
+      "defaultSeverity": "medium"
+    }
+  ]
+}

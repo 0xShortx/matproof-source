@@ -1,0 +1,61 @@
+// OAuth2 / OIDC provider models for the better-auth `mcp()` plugin (which wraps
+// `oidcProvider`). Field names + types mirror better-auth's oidc-provider schema
+// EXACTLY (node_modules/better-auth/dist/plugins/oidc-provider/schema.mjs) so its
+// Prisma adapter reads/writes them — do not rename fields. Powers per-user OAuth
+// for the hosted MCP server (POST /v1/mcp). See plan-mcp-v2-2026-07-16.md Slice 2.
+// Ids use generate_prefixed_cuid like the rest of the schema; better-auth lets
+// the DB generate ids (same as the Jwks plugin model in auth.prisma).
+
+model OauthApplication {
+  id           String   @id @default(dbgenerated("generate_prefixed_cuid('oap'::text)"))
+  name         String
+  icon         String?
+  metadata     String?
+  clientId     String   @unique
+  clientSecret String?
+  redirectUrls String
+  type         String
+  disabled     Boolean  @default(false)
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  accessTokens OauthAccessToken[]
+  consents     OauthConsent[]
+
+  @@index([userId])
+}
+
+model OauthAccessToken {
+  id                    String           @id @default(dbgenerated("generate_prefixed_cuid('oat'::text)"))
+  accessToken           String           @unique
+  refreshToken          String           @unique
+  accessTokenExpiresAt  DateTime
+  refreshTokenExpiresAt DateTime
+  clientId              String
+  application           OauthApplication @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  userId                String?
+  user                  User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scopes                String
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+
+  @@index([clientId])
+  @@index([userId])
+}
+
+model OauthConsent {
+  id           String           @id @default(dbgenerated("generate_prefixed_cuid('oac'::text)"))
+  clientId     String
+  application  OauthApplication @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  userId       String
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scopes       String
+  consentGiven Boolean
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([clientId])
+  @@index([userId])
+}

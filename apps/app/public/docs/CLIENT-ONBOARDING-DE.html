@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Matproof</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+--primary: #1a56db;
+--primary-light: #e8eefb;
+--text: #1f2937;
+--text-muted: #6b7280;
+--border: #e5e7eb;
+--bg: #ffffff;
+--bg-muted: #f9fafb;
+--success: #059669;
+--warning: #d97706;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+color: var(--text);
+background: var(--bg);
+line-height: 1.7;
+max-width: 800px;
+margin: 0 auto;
+padding: 40px 32px;
+font-size: 15px;
+}
+
+h1 {
+font-size: 28px;
+font-weight: 700;
+color: var(--primary);
+margin-bottom: 8px;
+padding-bottom: 16px;
+border-bottom: 3px solid var(--primary);
+}
+h2 {
+font-size: 22px;
+font-weight: 600;
+color: var(--text);
+margin-top: 40px;
+margin-bottom: 16px;
+padding-bottom: 8px;
+border-bottom: 1px solid var(--border);
+}
+h3 {
+font-size: 17px;
+font-weight: 600;
+color: var(--text);
+margin-top: 28px;
+margin-bottom: 12px;
+}
+h4 {
+font-size: 15px;
+font-weight: 600;
+color: var(--text-muted);
+margin-top: 20px;
+margin-bottom: 8px;
+}
+p { margin-bottom: 12px; }
+
+blockquote {
+background: var(--primary-light);
+border-left: 4px solid var(--primary);
+padding: 12px 16px;
+margin: 16px 0;
+border-radius: 0 8px 8px 0;
+font-size: 14px;
+}
+blockquote p { margin-bottom: 4px; }
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 16px 0;
+font-size: 14px;
+}
+thead {
+background: var(--bg-muted);
+}
+th {
+font-weight: 600;
+text-align: left;
+padding: 10px 12px;
+border: 1px solid var(--border);
+font-size: 13px;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+color: var(--text-muted);
+}
+td {
+padding: 10px 12px;
+border: 1px solid var(--border);
+vertical-align: top;
+}
+tr:nth-child(even) { background: var(--bg-muted); }
+
+ul, ol {
+margin: 8px 0 16px 24px;
+}
+li {
+margin-bottom: 4px;
+}
+li > ul, li > ol {
+margin-top: 4px;
+margin-bottom: 4px;
+}
+
+ul li input[type="checkbox"] {
+margin-right: 8px;
+transform: scale(1.2);
+}
+
+code {
+background: var(--bg-muted);
+padding: 2px 6px;
+border-radius: 4px;
+font-size: 13px;
+font-family: 'SF Mono', 'Fira Code', monospace;
+}
+pre {
+background: #1f2937;
+color: #e5e7eb;
+padding: 16px;
+border-radius: 8px;
+overflow-x: auto;
+margin: 16px 0;
+font-size: 13px;
+}
+pre code {
+background: none;
+padding: 0;
+color: inherit;
+}
+
+hr {
+border: none;
+border-top: 2px solid var(--border);
+margin: 32px 0;
+}
+
+strong { font-weight: 600; }
+
+a {
+color: var(--primary);
+text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+body::after {
+content: '';
+display: block;
+margin-top: 48px;
+padding-top: 24px;
+border-top: 2px solid var(--primary);
+}
+
+@media print {
+body {
+max-width: 100%;
+padding: 20px;
+font-size: 12px;
+}
+h1 { font-size: 22px; }
+h2 { font-size: 18px; page-break-after: avoid; }
+h3 { font-size: 14px; page-break-after: avoid; }
+table { font-size: 11px; page-break-inside: avoid; }
+th { font-size: 10px; }
+pre { font-size: 10px; }
+blockquote { page-break-inside: avoid; }
+h2, h3 { page-break-after: avoid; }
+table, pre, blockquote { page-break-inside: avoid; }
+a { color: var(--text); }
+a[href]::after { content: none; }
+@page {
+margin: 2cm;
+@bottom-center {
+content: "Matproof — matproof.com";
+font-size: 10px;
+color: #6b7280;
+}
+}
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Matproof</h1>
+</header>
+<h1 id="matproof-kunden-onboarding">Matproof Kunden-Onboarding</h1>
+<blockquote>
+<p><strong>Für:</strong> Neue Matproof-Kunden und deren Teammitglieder
+<strong>Version:</strong> 1.0 | Februar 2026</p>
+</blockquote>
+<hr />
+<h2 id="willkommen-bei-matproof">Willkommen bei Matproof</h2>
+<p>Matproof ist Ihre Compliance-Plattform für regulatorische Frameworks
+wie DORA, ISO 27001, SOC 2, NIS 2, GDPR und weitere. Diese Anleitung
+führt Sie durch die Einrichtung — in unter einer Stunde ist Ihre
+Organisation betriebsbereit.</p>
+<p><strong>Was Sie erreichen werden:</strong> 1. Ersteinrichtung und
+Compliance-Frameworks auswählen 2. Ihr Anbieter-/Drittanbieter-Register
+aufbauen 3. Erste Richtlinien prüfen und veröffentlichen 4.
+Risikoregister konfigurieren 5. Aufgaben an Ihr Team zuweisen 6.
+Teammitglieder einladen</p>
+<h3 id="unterstützte-frameworks">Unterstützte Frameworks</h3>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 20%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Fokus</th>
+<th>Typischer Kunde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DORA</strong></td>
+<td>ICT-Resilienz für den EU-Finanzsektor</td>
+<td>Banken, Fintechs, Versicherer, Zahlungsdienstleister</td>
+</tr>
+<tr>
+<td><strong>BaFin MaRisk</strong></td>
+<td>Deutsche Risikomanagement-Anforderungen</td>
+<td>BaFin-regulierte Institute</td>
+</tr>
+<tr>
+<td><strong>NIS 2</strong></td>
+<td>EU-Cybersicherheitsrichtlinie</td>
+<td>Wesentliche und wichtige Einrichtungen</td>
+</tr>
+<tr>
+<td><strong>GDPR/DSGVO</strong></td>
+<td>EU-Datenschutz</td>
+<td>Jedes Unternehmen, das EU-Personendaten verarbeitet</td>
+</tr>
+<tr>
+<td><strong>ISO 27001</strong></td>
+<td>Informationssicherheits-Managementsystem</td>
+<td>Unternehmen mit ISMS-Zertifizierungsziel</td>
+</tr>
+<tr>
+<td><strong>SOC 2</strong></td>
+<td>Service Organization Controls</td>
+<td>SaaS-Unternehmen, Dienstleister</td>
+</tr>
+<tr>
+<td><strong>PCI DSS</strong></td>
+<td>Zahlungskartensicherheit</td>
+<td>Unternehmen mit Kartenzahlungsverarbeitung</td>
+</tr>
+<tr>
+<td><strong>HIPAA</strong></td>
+<td>US-Gesundheitsdatenschutz</td>
+<td>Healthcare- und Health-Tech-Unternehmen</td>
+</tr>
+<tr>
+<td><strong>ISO 42001</strong></td>
+<td>KI-Risikomanagement</td>
+<td>Unternehmen mit KI-Systemen</td>
+</tr>
+<tr>
+<td><strong>ISO 9001</strong></td>
+<td>Qualitätsmanagementsysteme</td>
+<td>Unternehmen mit Qualitätszertifizierungsziel</td>
+</tr>
+<tr>
+<td><strong>NEN 7510</strong></td>
+<td>Niederländische Gesundheits-IT-Sicherheit</td>
+<td>Niederländische Gesundheitsorganisationen</td>
+</tr>
+</tbody>
+</table>
+<p>Sie können mehrere Frameworks gleichzeitig aktivieren — Kontrollen
+und Evidenz werden geteilt, wo Anforderungen überlappen.</p>
+<hr />
+<h2 id="schritt-1-ersteinrichtung-10-minuten">Schritt 1: Ersteinrichtung
+(10 Minuten)</h2>
+<p>Melden Sie sich unter <strong>https://app.matproof.com</strong> mit
+Ihrem Google-Konto an.</p>
+<h3 id="einrichtungsassistent">Einrichtungsassistent</h3>
+<p>Der Assistent erfasst Informationen über Ihre Organisation, um das
+Compliance-Framework zu personalisieren:</p>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr>
+<th>Frage</th>
+<th>Warum wir fragen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organisationsname</td>
+<td>Wird auf der gesamten Plattform und in Berichten angezeigt</td>
+</tr>
+<tr>
+<td>Branche</td>
+<td>Bestimmt die relevantesten DORA-Anforderungen</td>
+</tr>
+<tr>
+<td>Teamgröße</td>
+<td>Skaliert Aufgabenzuweisung und Richtlinien-Umfang</td>
+</tr>
+<tr>
+<td>Infrastruktur/Hosting</td>
+<td>Identifiziert Ihre ICT-Landschaft für die Risikobewertung</td>
+</tr>
+<tr>
+<td>Verarbeitete Datenarten</td>
+<td>Bestimmt Datenschutzanforderungen</td>
+</tr>
+<tr>
+<td>Geografische Regionen</td>
+<td>Identifiziert geltende regulatorische Zuständigkeiten</td>
+</tr>
+<tr>
+<td>Framework-Auswahl</td>
+<td>Wählen Sie Ihre Compliance-Frameworks (DORA, ISO 27001, SOC 2,
+etc.)</td>
+</tr>
+</tbody>
+</table>
+<p>Nach Abschluss generiert Matproof automatisch für jedes gewählte
+Framework: - <strong>Kontrollen</strong> zugeordnet zu
+Framework-Anforderungen/Artikeln - <strong>Richtlinienvorlagen</strong>
+für alle erforderlichen Bereiche - <strong>Aufgabenvorlagen</strong> zur
+Evidenzsammlung - <strong>Anforderungszuordnungen</strong> die alles
+miteinander verknüpfen</p>
+<p>Bei mehreren Frameworks (z.B. DORA + ISO 27001) werden überlappende
+Anforderungen automatisch verknüpft, damit Sie keine doppelte Arbeit
+haben.</p>
+<p>Die Verarbeitung dauert 1-2 Minuten im Hintergrund.</p>
+<h3 id="spracheinstellungen">Spracheinstellungen</h3>
+<p>Matproof unterstützt <strong>Deutsch</strong> und
+<strong>Englisch</strong>. Wechseln Sie die Sprache jederzeit über den
+Sprachwähler in der Navigation.</p>
+<hr />
+<h2 id="schritt-2-dashboard-übersicht-5-minuten">Schritt 2:
+Dashboard-Übersicht (5 Minuten)</h2>
+<p>Nach der Einrichtung landen Sie auf der
+<strong>Frameworks</strong>-Seite — Ihrem Compliance-Dashboard.</p>
+<h3 id="compliance-score">Compliance-Score</h3>
+<p>Das Dashboard zeigt Ihren DORA-Compliance-Fortschritt in vier
+Bereichen:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 66%" />
+</colgroup>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Was gemessen wird</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Richtlinien</strong></td>
+<td>Wie viele Richtlinien veröffentlicht und bestätigt sind</td>
+</tr>
+<tr>
+<td><strong>Evidenz (Aufgaben)</strong></td>
+<td>Wie viele Evidenz-Aufgaben abgeschlossen sind</td>
+</tr>
+<tr>
+<td><strong>Mitarbeiter</strong></td>
+<td>Teammitglieder-Adoption und Richtlinienbestätigung</td>
+</tr>
+<tr>
+<td><strong>Findings</strong></td>
+<td>Offene vs. behobene Audit-Befunde</td>
+</tr>
+</tbody>
+</table>
+<p>Jeder Bereich zeigt einen Prozentsatz. Ihr Ziel: alle vier auf
+100%.</p>
+<h3 id="navigation">Navigation</h3>
+<p>Die Seitenleiste gibt Zugriff auf alle Plattformbereiche:</p>
+<ul>
+<li><strong>Frameworks</strong> — Compliance-Übersicht und Scores</li>
+<li><strong>Risiken</strong> — ICT-Risikoregister</li>
+<li><strong>Anbieter</strong> — Drittanbieter-Management</li>
+<li><strong>Richtlinien</strong> — Erstellung und Verwaltung</li>
+<li><strong>Aufgaben</strong> — Evidenzsammlung und
+Aufgabenverfolgung</li>
+<li><strong>Kontrollen</strong> — Kontrollzuordnung zu
+Anforderungen</li>
+<li><strong>Personen</strong> — Teamverwaltung und Zuweisungen</li>
+<li><strong>Integrationen</strong> — Cloud-Provider-Anbindungen</li>
+<li><strong>Wissensdatenbank</strong> — Zentrale
+Compliance-Dokumentation</li>
+<li><strong>Einstellungen</strong> — Organisationskonfiguration</li>
+</ul>
+<hr />
+<h2 id="schritt-3-anbieter--drittanbieter-register-15-minuten">Schritt
+3: Anbieter- &amp; Drittanbieter-Register (15 Minuten)</h2>
+<p>Die meisten Compliance-Frameworks fordern ein
+Drittanbieter-Management. DORA Art. 28 verlangt ein vollständiges
+ICT-Register, ISO 27001 deckt Lieferantenbeziehungen ab (A.5.19-A.5.23),
+SOC 2 adressiert Vendor Management, und die DSGVO fordert
+Auftragsverarbeiter-Überwachung. Dies ist oft das Erste, was Prüfer
+kontrollieren.</p>
+<h3 id="anbieter-hinzufügen">Anbieter hinzufügen</h3>
+<p>Gehen Sie zu <strong>Anbieter</strong> in der Seitenleiste.</p>
+<ol type="1">
+<li>Klicken Sie auf <strong>Anbieter hinzufügen</strong></li>
+<li>Füllen Sie die Details aus:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 46%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Beschreibung</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Firmenname des Anbieters</td>
+<td>Amazon Web Services</td>
+</tr>
+<tr>
+<td><strong>Kategorie</strong></td>
+<td>Art der Dienstleistung</td>
+<td>Cloud-Infrastruktur</td>
+</tr>
+<tr>
+<td><strong>Kritikalität</strong></td>
+<td>Wie kritisch für Ihren Betrieb</td>
+<td>Kritisch / Wichtig / Standard</td>
+</tr>
+<tr>
+<td><strong>Vertragsbeginn</strong></td>
+<td>Wann der Vertrag begann</td>
+<td>15.01.2024</td>
+</tr>
+<tr>
+<td><strong>Vertragsende</strong></td>
+<td>Wann der Vertrag ausläuft</td>
+<td>15.01.2026</td>
+</tr>
+<tr>
+<td><strong>Beschreibung</strong></td>
+<td>Welche Dienste bereitgestellt werden</td>
+<td>Cloud-Hosting, Compute, Storage</td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>Bewerten Sie die <strong>Kritikalitätsstufe</strong> jedes
+Anbieters:</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 31%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Definition</th>
+<th>DORA-Implikation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kritisch</strong></td>
+<td>Geschäftsbetrieb ohne Anbieter nicht möglich</td>
+<td>Vollständige Due Diligence, Exit-Strategie erforderlich, jährliche
+Überprüfung</td>
+</tr>
+<tr>
+<td><strong>Wichtig</strong></td>
+<td>Erhebliche Auswirkung bei Ausfall</td>
+<td>Regelmäßiges Monitoring, dokumentierte Exit-Strategie</td>
+</tr>
+<tr>
+<td><strong>Standard</strong></td>
+<td>Begrenzte betriebliche Auswirkung</td>
+<td>Grundlegende Überwachung ausreichend</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dora-register-ansicht">DORA-Register-Ansicht</h3>
+<p>Klicken Sie auf den <strong>DORA-Register</strong>-Tab für die Art.
+28-konforme Darstellung: - Identifikation des Dienstleisters - Erbrachte
+Leistungen - Kritikalitätsbewertung - Datenverarbeitungsstandorte -
+Unterauftragnehmer - Exit-Strategie-Status - Prüfungsrechte</p>
+<p><strong>Prioritäre Anbieter für den Anfang:</strong> - Cloud-Provider
+(AWS, Azure, GCP) - Zahlungsdienstleister -
+Kern-Banking/Fintech-Plattformen - Kommunikationstools (E-Mail,
+Messaging) - Identitäts-/Authentifizierungsanbieter - Datenspeicher- und
+Backup-Dienste</p>
+<hr />
+<h2 id="schritt-4-richtlinien-prüfen-15-minuten">Schritt 4: Richtlinien
+prüfen (15 Minuten)</h2>
+<p>Matproof generiert Richtlinienvorlagen für jedes aktivierte Framework
+basierend auf Ihrem Organisationsprofil. Gehen Sie zu
+<strong>Richtlinien</strong> in der Seitenleiste.</p>
+<h3 id="richtlinien-workflow">Richtlinien-Workflow</h3>
+<p>Jede Richtlinie folgt diesem Lebenszyklus:</p>
+<pre><code>Entwurf → In Prüfung → Veröffentlicht → (Archiviert bei Ablösung)</code></pre>
+<h3 id="was-zu-tun-ist">Was zu tun ist</h3>
+<ol type="1">
+<li><strong>Jeden Entwurf prüfen</strong> — Klicken Sie auf eine
+Richtlinie, um den generierten Inhalt zu lesen</li>
+<li><strong>Anpassen</strong> — Bearbeiten Sie den Text entsprechend
+Ihrer tatsächlichen Prozesse</li>
+<li><strong>Verantwortlichen zuweisen</strong> — Jede Richtlinie braucht
+einen Eigentümer</li>
+<li><strong>Zur Prüfung einreichen</strong> — Status von Entwurf auf In
+Prüfung ändern</li>
+<li><strong>Veröffentlichen</strong> — Nach Freigabe die Richtlinie
+veröffentlichen</li>
+</ol>
+<h3 id="wichtige-dora-richtlinien">Wichtige DORA-Richtlinien</h3>
+<p>Diese Richtlinien sind unter DORA erforderlich und sollten
+priorisiert werden:</p>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 41%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>Richtlinie</th>
+<th>DORA-Artikel</th>
+<th>Zweck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ICT-Risikomanagement-Rahmenwerk</td>
+<td>Art. 5-6</td>
+<td>Gesamte ICT-Risiko-Governance</td>
+</tr>
+<tr>
+<td>ICT-Sicherheitsrichtlinie</td>
+<td>Art. 9</td>
+<td>Technische Sicherheitskontrollen</td>
+</tr>
+<tr>
+<td>Incident-Management-Richtlinie</td>
+<td>Art. 17-19</td>
+<td>Erkennung, Meldung und Reaktion bei Vorfällen</td>
+</tr>
+<tr>
+<td>ICT-Business-Continuity</td>
+<td>Art. 11</td>
+<td>Geschäftskontinuität und Disaster Recovery</td>
+</tr>
+<tr>
+<td>ICT-Drittanbieter-Risikopolitik</td>
+<td>Art. 28-44</td>
+<td>Anbieterüberwachung und -management</td>
+</tr>
+<tr>
+<td>Digitale Resilienz-Tests</td>
+<td>Art. 24-27</td>
+<td>Teststrategie und TLPT</td>
+</tr>
+<tr>
+<td>ICT-Änderungsmanagement</td>
+<td>Art. 8</td>
+<td>Änderungskontrollverfahren</td>
+</tr>
+<tr>
+<td>Zugriffskontrollrichtlinie</td>
+<td>Art. 9(4)</td>
+<td>Identitäts- und Zugriffsmanagement</td>
+</tr>
+<tr>
+<td>Datenschutz &amp; Verschlüsselung</td>
+<td>Art. 9(2)</td>
+<td>Datensicherheitsmaßnahmen</td>
+</tr>
+<tr>
+<td>ICT-Asset-Management</td>
+<td>Art. 8</td>
+<td>Bestandsaufnahme und Klassifizierung</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ki-richtliniengenerierung">KI-Richtliniengenerierung</h3>
+<p>Für jede Richtlinie können Sie die <strong>KI-Generierung</strong>
+nutzen: 1. Klicken Sie auf den KI-Generierung-Button 2. Wählen Sie Ihre
+Sprache (Deutsch oder Englisch) 3. Die KI erstellt einen vollständigen
+Richtlinienentwurf basierend auf Ihrem Organisationskontext 4. Prüfen
+und passen Sie das Ergebnis vor der Veröffentlichung an</p>
+<hr />
+<h2 id="schritt-5-risikoregister-10-minuten">Schritt 5: Risikoregister
+(10 Minuten)</h2>
+<p>Gehen Sie zu <strong>Risiken</strong> in der Seitenleiste. DORA
+verlangt die Identifikation, Bewertung und Steuerung aller ICT-bezogenen
+Risiken.</p>
+<h3 id="risiken-anlegen">Risiken anlegen</h3>
+<p>Klicken Sie auf <strong>Risiko hinzufügen</strong> und füllen Sie
+aus:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Titel</strong></td>
+<td>Klare, beschreibende Bezeichnung</td>
+</tr>
+<tr>
+<td><strong>Beschreibung</strong></td>
+<td>Detailliertes Risikoszenario</td>
+</tr>
+<tr>
+<td><strong>Kategorie</strong></td>
+<td>z.B. Cyber, Anbieter, Betrieblich, Compliance</td>
+</tr>
+<tr>
+<td><strong>Eintrittswahrscheinlichkeit</strong></td>
+<td>Wie wahrscheinlich? (1-5)</td>
+</tr>
+<tr>
+<td><strong>Auswirkung</strong></td>
+<td>Wie schwerwiegend? (1-5)</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Offen / Ausstehend / Geschlossen</td>
+</tr>
+<tr>
+<td><strong>Verantwortlicher</strong></td>
+<td>Wer steuert dieses Risiko?</td>
+</tr>
+<tr>
+<td><strong>Behandlung</strong></td>
+<td>Akzeptieren / Mindern / Transferieren / Vermeiden</td>
+</tr>
+<tr>
+<td><strong>Frist</strong></td>
+<td>Bis wann soll behandelt werden?</td>
+</tr>
+</tbody>
+</table>
+<h3 id="typische-risiken-nach-framework">Typische Risiken nach
+Framework</h3>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr>
+<th>Risiko</th>
+<th>Relevante Frameworks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ransomware-/Cyberangriff auf Kernsysteme</td>
+<td>DORA, ISO 27001, NIS 2, SOC 2</td>
+</tr>
+<tr>
+<td>Cloud-Provider-Ausfall (Konzentrationsrisiko)</td>
+<td>DORA, ISO 27001, SOC 2</td>
+</tr>
+<tr>
+<td>Vendor Lock-in bei kritischen Diensten</td>
+<td>DORA, ISO 27001</td>
+</tr>
+<tr>
+<td>Datenschutzverletzung (personenbezogene/Finanzdaten)</td>
+<td>DSGVO, DORA, ISO 27001, PCI DSS</td>
+</tr>
+<tr>
+<td>Verspätete Vorfallmeldung an Regulierer</td>
+<td>DORA, NIS 2, DSGVO</td>
+</tr>
+<tr>
+<td>Insider-Bedrohung / unautorisierter Zugriff</td>
+<td>ISO 27001, SOC 2, PCI DSS</td>
+</tr>
+<tr>
+<td>Drittanbieter-Datenverarbeitung in Nicht-EU-Ländern</td>
+<td>DSGVO, DORA</td>
+</tr>
+<tr>
+<td>Unvollständiges Asset-Inventar</td>
+<td>ISO 27001, DORA, NIS 2</td>
+</tr>
+<tr>
+<td>Unzureichende Disaster Recovery</td>
+<td>DORA, ISO 27001, SOC 2, NIS 2</td>
+</tr>
+<tr>
+<td>KI-Modell-Bias oder Halluzination</td>
+<td>ISO 42001</td>
+</tr>
+<tr>
+<td>Lieferketten-Kompromittierung</td>
+<td>NIS 2, ISO 27001</td>
+</tr>
+<tr>
+<td>Zahlungsdaten-Exposition</td>
+<td>PCI DSS</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="schritt-6-aufgaben-evidenz-10-minuten">Schritt 6: Aufgaben &amp;
+Evidenz (10 Minuten)</h2>
+<p>Gehen Sie zu <strong>Aufgaben</strong> in der Seitenleiste. Aufgaben
+sind Evidenz-Elemente, die Ihre DORA-Compliance nachweisen.</p>
+<h3 id="aufgaben-status">Aufgaben-Status</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nicht gestartet</strong></td>
+<td>Noch keine Evidenz gesammelt</td>
+</tr>
+<tr>
+<td><strong>In Bearbeitung</strong></td>
+<td>Arbeit hat begonnen</td>
+</tr>
+<tr>
+<td><strong>Erledigt</strong></td>
+<td>Evidenz erbracht, Aufgabe abgeschlossen</td>
+</tr>
+<tr>
+<td><strong>Nicht relevant</strong></td>
+<td>Aufgabe trifft nicht auf Ihre Organisation zu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aufgaben-bearbeiten">Aufgaben bearbeiten</h3>
+<ol type="1">
+<li>Öffnen Sie die <strong>Aufgaben</strong>-Seite</li>
+<li>Nutzen Sie die <strong>Kategorien-Ansicht</strong> für gruppierte
+Darstellung</li>
+<li>Klicken Sie auf eine Aufgabe um zu sehen, welche Evidenz benötigt
+wird</li>
+<li>Laden Sie Dokumentation hoch oder beschreiben Sie Ihre
+Umsetzung</li>
+<li>Markieren Sie als <strong>Erledigt</strong> wenn abgeschlossen</li>
+</ol>
+<h3 id="aufgabenzuweisung">Aufgabenzuweisung</h3>
+<p>Weisen Sie Aufgaben den verantwortlichen Teammitgliedern zu: -
+ICT-Sicherheitsaufgaben → CISO / Sicherheitsbeauftragter -
+Anbieter-Management → Einkauf / Vendor Management - Richtlinien-Aufgaben
+→ Compliance Officer - Technische Aufgaben → CTO /
+Entwicklungsleiter</p>
+<hr />
+<h2 id="schritt-7-team-einladen-5-minuten">Schritt 7: Team einladen (5
+Minuten)</h2>
+<p>Gehen Sie zu <strong>Personen</strong> in der Seitenleiste.</p>
+<h3 id="rollen">Rollen</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 37%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rolle</th>
+<th>Geeignet für</th>
+<th>Berechtigungen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Owner</strong></td>
+<td>Organisationsadmin (Sie)</td>
+<td>Alles</td>
+</tr>
+<tr>
+<td><strong>Admin</strong></td>
+<td>Compliance-Leiter, CISO</td>
+<td>Alle Features, Mitglieder einladen</td>
+</tr>
+<tr>
+<td><strong>Manager</strong></td>
+<td>Abteilungsleiter</td>
+<td>Risiken, Anbieter, Aufgaben verwalten</td>
+</tr>
+<tr>
+<td><strong>Employee</strong></td>
+<td>Allgemeine Mitarbeiter</td>
+<td>Richtlinien lesen, zugewiesene Aufgaben erledigen</td>
+</tr>
+<tr>
+<td><strong>Auditor</strong></td>
+<td>Externer Prüfer</td>
+<td>Nur-Lese-Zugriff auf alle Compliance-Daten</td>
+</tr>
+</tbody>
+</table>
+<h3 id="wen-zuerst-einladen">Wen zuerst einladen</h3>
+<ol type="1">
+<li><strong>Compliance Officer / DSB</strong> — Admin-Rolle, verwaltet
+Richtlinien und Kontrollen</li>
+<li><strong>CISO / IT-Sicherheitsbeauftragter</strong> — Admin-Rolle,
+verwaltet Risiken und Sicherheitsaufgaben</li>
+<li><strong>CTO / Entwicklungsleiter</strong> — Manager-Rolle, liefert
+technische Evidenz</li>
+<li><strong>Einkauf / Vendor Manager</strong> — Manager-Rolle, verwaltet
+Anbieterregister</li>
+<li><strong>Externer Prüfer</strong> — Auditor-Rolle, Nur-Lese-Zugriff
+für Audit-Vorbereitung</li>
+</ol>
+<h3 id="mitglieder-einladen">Mitglieder einladen</h3>
+<ol type="1">
+<li>Klicken Sie auf <strong>Teammitglied einladen</strong></li>
+<li>E-Mail-Adresse eingeben</li>
+<li>Rolle auswählen</li>
+<li>Die Person erhält eine E-Mail-Einladung</li>
+</ol>
+<hr />
+<h2 id="schritt-8-laufende-compliance">Schritt 8: Laufende
+Compliance</h2>
+<p>Nach der Ersteinrichtung ist dies Ihr regelmäßiger
+Compliance-Workflow:</p>
+<h3 id="wöchentlich">Wöchentlich</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Offene Aufgaben prüfen und
+Fortschritt aktualisieren</label></li>
+<li><label><input type="checkbox"></input>Auf neue Risiken oder Vorfälle
+prüfen</label></li>
+<li><label><input type="checkbox"></input>Anbieterstatus aktualisieren bei
+Vertragsänderungen</label></li>
+</ul>
+<h3 id="monatlich">Monatlich</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Compliance-Dashboard-Scores
+überprüfen</label></li>
+<li><label><input type="checkbox"></input>Compliance-Review-Meeting mit dem
+Team</label></li>
+<li><label><input type="checkbox"></input>Risikobewertungen für geänderte
+Risiken aktualisieren</label></li>
+<li><label><input type="checkbox"></input>Findings prüfen und
+bearbeiten</label></li>
+</ul>
+<h3 id="vierteljährlich">Vierteljährlich</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Alle Richtlinien auf
+Aktualisierungsbedarf prüfen</label></li>
+<li><label><input type="checkbox"></input>Anbieter-Review für kritische
+Provider durchführen</label></li>
+<li><label><input type="checkbox"></input>Resilienz-Tests
+durchführen</label></li>
+<li><label><input type="checkbox"></input>Management-Bericht zum
+DORA-Compliance-Status erstellen</label></li>
+</ul>
+<h3 id="jährlich">Jährlich</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Vollständige Richtlinienprüfung und
+Neuveröffentlichung</label></li>
+<li><label><input type="checkbox"></input>Komplette
+Anbieter-Neubewertung</label></li>
+<li><label><input type="checkbox"></input>ICT-Risikomanagement-Framework
+aktualisieren</label></li>
+<li><label><input type="checkbox"></input>Vorbereitung auf regulatorische
+Prüfung der BaFin</label></li>
+</ul>
+<hr />
+<h2 id="vorfallmeldefristen-nach-framework">Vorfallmeldefristen nach
+Framework</h2>
+<p>Verschiedene Frameworks haben unterschiedliche Meldepflichten.
+Matproof bietet Vorlagen für jedes Framework.</p>
+<h3 id="dora-finanzsektor-meldung-an-bafin">DORA (Finanzsektor — Meldung
+an BaFin)</h3>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 29%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Meldung</th>
+<th>Frist</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Erstmeldung</strong></td>
+<td>Innerhalb von 4 Stunden nach Klassifizierung</td>
+<td>Vorfallstyp, Auswirkung, betroffene Dienste</td>
+</tr>
+<tr>
+<td><strong>Zwischenmeldung</strong></td>
+<td>Innerhalb von 72 Stunden</td>
+<td>Ursachenanalyse, ergriffene Maßnahmen</td>
+</tr>
+<tr>
+<td><strong>Abschlussmeldung</strong></td>
+<td>Innerhalb von 1 Monat</td>
+<td>Vollständige Analyse, Lessons Learned, Präventivmaßnahmen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nis-2-wesentliche-wichtige-einrichtungen-meldung-an-csirt">NIS 2
+(Wesentliche &amp; wichtige Einrichtungen — Meldung an CSIRT)</h3>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 29%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Meldung</th>
+<th>Frist</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frühwarnung</strong></td>
+<td>Innerhalb von 24 Stunden</td>
+<td>Erste Warnung über den Vorfall</td>
+</tr>
+<tr>
+<td><strong>Vorfallmeldung</strong></td>
+<td>Innerhalb von 72 Stunden</td>
+<td>Schwere, Auswirkung, Kompromittierungsindikatoren</td>
+</tr>
+<tr>
+<td><strong>Abschlussbericht</strong></td>
+<td>Innerhalb von 1 Monat</td>
+<td>Ursache, Gegenmaßnahmen, grenzüberschreitende Auswirkung</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dsgvo-datenschutzverletzung-meldung-an-aufsichtsbehörde">DSGVO
+(Datenschutzverletzung — Meldung an Aufsichtsbehörde)</h3>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 29%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Meldung</th>
+<th>Frist</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aufsichtsbehörde</strong></td>
+<td>Innerhalb von 72 Stunden</td>
+<td>Art der Verletzung, Datenkategorien, Anzahl betroffener
+Personen</td>
+</tr>
+<tr>
+<td><strong>Betroffene Personen</strong></td>
+<td>Unverzüglich (bei hohem Risiko)</td>
+<td>Was passiert ist, wahrscheinliche Folgen, ergriffene Maßnahmen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pci-dss-zahlungskarten-verletzung-meldung-an-kartenorganisationen">PCI
+DSS (Zahlungskarten-Verletzung — Meldung an Kartenorganisationen)</h3>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 29%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Meldung</th>
+<th>Frist</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kartenorganisation</strong></td>
+<td>Sofort nach Entdeckung</td>
+<td>Kompromittierte Kartennummern, Zeitraum der Exposition</td>
+</tr>
+<tr>
+<td><strong>Forensische Untersuchung</strong></td>
+<td>Innerhalb von 24-72 Stunden</td>
+<td>PCI Forensic Investigator (PFI) beauftragen</td>
+</tr>
+</tbody>
+</table>
+<p>Zugriff auf Meldevorlagen über <strong>Aufgaben</strong> oder
+<strong>Wissensdatenbank</strong>.</p>
+<hr />
+<h2 id="hilfe-support">Hilfe &amp; Support</h2>
+<ul>
+<li><strong>Plattform-Fragen:</strong> Kontaktieren Sie Ihren
+Matproof-Ansprechpartner</li>
+<li><strong>Technische Probleme:</strong> support@matproof.com</li>
+<li><strong>DORA-Compliance-Fragen:</strong> Vereinbaren Sie einen
+Termin mit Ihrem Matproof-Compliance-Berater</li>
+</ul>
+<hr />
+<h2 id="schnellreferenz-framework-abdeckung-in-matproof">Schnellreferenz:
+Framework-Abdeckung in Matproof</h2>
+<h3 id="dora">DORA</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Kapitel</th>
+<th>Artikel</th>
+<th>Matproof-Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ICT-Risikomanagement</td>
+<td>Art. 5-16</td>
+<td>Risiken, Richtlinien, Kontrollen</td>
+</tr>
+<tr>
+<td>ICT-Vorfallmeldung</td>
+<td>Art. 17-23</td>
+<td>Aufgaben (Vorfall-Vorlagen), Findings</td>
+</tr>
+<tr>
+<td>Digitale Resilienz-Tests</td>
+<td>Art. 24-27</td>
+<td>Aufgaben (Test-Evidenz)</td>
+</tr>
+<tr>
+<td>ICT-Drittanbieter-Risiko</td>
+<td>Art. 28-44</td>
+<td>Anbieter, DORA-Register</td>
+</tr>
+<tr>
+<td>Informationsaustausch</td>
+<td>Art. 45</td>
+<td>Wissensdatenbank</td>
+</tr>
+</tbody>
+</table>
+<h3 id="iso-27001">ISO 27001</h3>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Matproof-Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klausel 4-10 (ISMS)</td>
+<td>Frameworks, Richtlinien, Kontrollen</td>
+</tr>
+<tr>
+<td>A.5 Organisatorische Kontrollen</td>
+<td>Richtlinien, Personen, Wissensdatenbank</td>
+</tr>
+<tr>
+<td>A.6 Personelle Kontrollen</td>
+<td>Personen, Aufgaben</td>
+</tr>
+<tr>
+<td>A.7 Physische Kontrollen</td>
+<td>Aufgaben (Evidenz)</td>
+</tr>
+<tr>
+<td>A.8 Technologische Kontrollen</td>
+<td>Cloud Tests, Kontrollen, Aufgaben</td>
+</tr>
+</tbody>
+</table>
+<h3 id="soc-2">SOC 2</h3>
+<table>
+<thead>
+<tr>
+<th>Trust Service Criteria</th>
+<th>Matproof-Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CC1-CC5 (Common Criteria)</td>
+<td>Kontrollen, Richtlinien, Risiken</td>
+</tr>
+<tr>
+<td>CC6 (Logischer/Physischer Zugriff)</td>
+<td>Aufgaben, Kontrollen</td>
+</tr>
+<tr>
+<td>CC7 (Systembetrieb)</td>
+<td>Cloud Tests, Findings</td>
+</tr>
+<tr>
+<td>CC8 (Änderungsmanagement)</td>
+<td>Aufgaben (Evidenz)</td>
+</tr>
+<tr>
+<td>CC9 (Risikominderung)</td>
+<td>Risiken, Anbieter</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dsgvo">DSGVO</h3>
+<table>
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr>
+<th>Kapitel</th>
+<th>Matproof-Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datenverarbeitung (Art. 5-11)</td>
+<td>Richtlinien, Kontrollen</td>
+</tr>
+<tr>
+<td>Betroffenenrechte (Art. 12-23)</td>
+<td>Aufgaben, Richtlinien</td>
+</tr>
+<tr>
+<td>Verantwortlicher/Auftragsverarbeiter (Art. 24-31)</td>
+<td>Anbieter, Richtlinien</td>
+</tr>
+<tr>
+<td>Sicherheit (Art. 32)</td>
+<td>Risiken, Kontrollen, Cloud Tests</td>
+</tr>
+<tr>
+<td>Meldepflicht (Art. 33-34)</td>
+<td>Aufgaben (Vorlagen), Findings</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nis-2">NIS 2</h3>
+<table>
+<thead>
+<tr>
+<th>Artikel</th>
+<th>Matproof-Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Art. 21 Risikomanagement</td>
+<td>Risiken, Kontrollen, Richtlinien</td>
+</tr>
+<tr>
+<td>Art. 23 Vorfallmeldung</td>
+<td>Aufgaben (Vorlagen), Findings</td>
+</tr>
+<tr>
+<td>Lieferkettensicherheit</td>
+<td>Anbieter</td>
+</tr>
+<tr>
+<td>Geschäftskontinuität</td>
+<td>Richtlinien, Aufgaben</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

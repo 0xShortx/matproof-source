@@ -1,0 +1,67 @@
+{
+  "name": "@matproof/email",
+  "description": "Email templates and utilities for Matproof",
+  "version": "1.0.0",
+  "dependencies": {
+    "@react-email/components": "^0.0.41",
+    "@react-email/render": "^1.1.2",
+    "@react-email/tailwind": "1.0.5",
+    "@matproof/utils": "workspace:*",
+    "date-fns": "^4.1.0",
+    "next": "16.4.3",
+    "react-email": "^4.0.15",
+    "resend": "^4.4.1",
+    "responsive-react-email": "^0.0.5"
+  },
+  "devDependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./emails/*": "./emails/*",
+    "./lib/*": "./lib/*"
+  },
+  "files": [
+    "dist/**",
+    "lib/**",
+    "emails/**",
+    "components/**",
+    "README.md"
+  ],
+  "keywords": [
+    "matproof",
+    "email-templates",
+    "react-email"
+  ],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "peerDependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matproof/matproof.git",
+    "directory": "packages/email"
+  },
+  "scripts": {
+    "build": "NODE_OPTIONS='--max-old-space-size=8192' tsup index.ts --format cjs,esm --dts",
+    "clean": "rm -rf .turbo node_modules dist",
+    "dev": "tsup index.ts --format cjs,esm --watch --dts",
+    "format": "prettier --write .",
+    "lint": "prettier --check .",
+    "typecheck": "tsc --noEmit"
+  },
+  "types": "./dist/index.d.ts"
+}

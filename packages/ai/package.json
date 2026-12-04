@@ -1,0 +1,52 @@
+{
+  "name": "@matproof/ai",
+  "description": "Central AI provider layer \u2014 routes inference to Privatemode (Edgeless Systems) confidential computing via the self-hosted privatemode-proxy",
+  "version": "1.0.0",
+  "dependencies": {
+    "@ai-sdk/anthropic": "^2.0.53",
+    "@ai-sdk/mistral": "2.0.47",
+    "@ai-sdk/openai": "^2.0.65"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/**",
+    "README.md"
+  ],
+  "keywords": [
+    "ai",
+    "confidential-computing",
+    "matproof",
+    "privatemode"
+  ],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matproof/matproof.git",
+    "directory": "packages/ai"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "clean": "rm -rf .turbo node_modules dist",
+    "dev": "tsup src/index.ts --format cjs,esm --watch --dts",
+    "format": "prettier --write .",
+    "lint": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "types": "./dist/index.d.ts"
+}

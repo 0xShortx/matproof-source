@@ -1,0 +1,52 @@
+/// Append-only audit trail for Asset + STRIDE + dependency edits.
+///
+/// BAIT §8.4 ("Protokollierung von Zugriffen und Änderungen") and DORA
+/// Art. 9(2)(b) expect firms to answer "who changed what, when?" for
+/// every mutation of an ICT asset's compliance-relevant fields.
+/// Auditors run sample queries during reviews — the answer needs to be
+/// fast and tamper-evident.
+///
+/// Append-only by convention (the application never UPDATEs a log row;
+/// only INSERTs new ones). Snapshots `before` / `after` as JSON so we
+/// can diff in the UI without losing structure.
+model AssetChangeLog {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('acl'::text)"))
+  // Nullable + SetNull so the audit trail survives Asset deletion. The
+  // `before` snapshot still carries the asset's code + name, and
+  // organizationId remains so auditors can list deleted-asset history.
+  assetId String? @map("asset_id")
+  asset   Asset?  @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Who made the change. NULL only when the change was a system-driven
+  // mutation (e.g. CSV import) with no Member context.
+  changedById String? @map("changed_by_id")
+  changedBy   Member? @relation(fields: [changedById], references: [id])
+
+  // What kind of change. Free string with these canonical values:
+  //   "created"               — first INSERT of the Asset
+  //   "updated"               — generic field update via saveAssetAction
+  //   "deleted"               — Asset removed
+  //   "stride_updated"        — STRIDE analysis upserted
+  //   "dependencies_updated"  — dependsOn[] set semantics changed
+  //   "imported"              — bulk XLSX import touched this row
+  changeType String @map("change_type")
+
+  // JSON snapshots for diff. `before` is null on `created`, `after` is
+  // null on `deleted`.
+  before Json?
+  after  Json?
+
+  // Array of top-level field names that changed (e.g. ["confidentialityRating",
+  // "isCriticalOrImportantFunction"]). Lets the UI render a compact diff
+  // without parsing the full snapshots.
+  changedFields String[] @map("changed_fields")
+
+  changedAt DateTime @default(now()) @map("changed_at")
+
+  @@index([assetId, changedAt(sort: Desc)])
+  @@index([organizationId, changedAt(sort: Desc)])
+  @@index([changedById])
+  @@map("asset_change_log")
+}

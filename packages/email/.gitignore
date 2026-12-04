@@ -1,0 +1,13 @@
+# Build
+/dist
+
+# Compiled lib files (keep .ts source files)
+/lib/*.js
+/lib/*.js.map
+/lib/*.d.ts
+
+# Dependencies
+/node_modules
+
+# Turbo
+.turbo

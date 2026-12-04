@@ -1,0 +1,95 @@
+---
+title: "Roles and Permissions"
+description: "Control access with built-in and custom roles, department-based visibility, and API key scopes"
+---
+
+# Roles and Permissions
+
+Matproof provides role-based access control (RBAC) to manage who can see and do what across your organization. Use built-in roles for common access patterns or create custom roles with a granular permission matrix.
+
+## Key Features
+
+- **Built-in Roles** - Pre-configured roles for common personas
+- **Custom Roles** - Create roles with a granular permission matrix
+- **Department-Based Visibility** - Restrict policy visibility by department
+- **API Key Scopes** - Control what API keys can access
+- **Audit Logging** - Track all permission changes
+
+## Built-in Roles
+
+| Role | Description |
+| :--- | :---------- |
+| **Owner** | Full access to all features, billing, and organization settings. Cannot be restricted. |
+| **Admin** | Full access to features and settings. Cannot manage billing or delete the organization. |
+| **Auditor** | Read-only access to all compliance data, tasks, evidence, and reports. Can add comments but cannot modify data. |
+| **Employee** | Access to assigned tasks, personal device agent, and policies relevant to their department. |
+| **Contractor** | Limited access similar to Employee, scoped to specific projects or departments. |
+
+## Custom Roles
+
+Create custom roles when built-in roles do not match your needs:
+
+1. Navigate to **Organization Settings** > **Roles**
+2. Click **Create Role**
+3. Name the role and set a description
+4. Configure permissions using the permission matrix
+
+### Permission Matrix
+
+The permission matrix covers all major areas of the platform:
+
+| Area | Permissions |
+| :--- | :---------- |
+| **Tasks** | View, create, edit, delete, submit for review, approve |
+| **Policies** | View, create, edit, publish, delete |
+| **Risks** | View, create, edit, delete, manage treatment plans |
+| **Vendors** | View, create, edit, delete, send questionnaires |
+| **Audits** | View, create, manage workpapers, generate reports |
+| **Security** | Run penetration tests, cloud tests, view results |
+| **Settings** | Manage members, roles, integrations, billing |
+
+## Department-Based Policy Visibility
+
+Restrict which policies are visible to users based on their department assignment:
+
+1. Assign users to departments (Admin, IT, HR, Governance, etc.)
+2. Tag policies with relevant departments
+3. Users only see policies tagged for their department (plus any marked as organization-wide)
+
+<Note>
+  Admins and Owners can always see all policies regardless of department restrictions.
+</Note>
+
+## API Key Scopes
+
+When creating API keys, you can limit their access:
+
+- **Read-only** - Can only fetch data
+- **Read/Write** - Can fetch and modify data
+- **Scoped to modules** - Restrict to specific areas (tasks, policies, risks, etc.)
+
+## Audit Logging
+
+All permission-related changes are logged:
+
+- Role assignments and removals
+- Custom role creation and modification
+- Permission matrix changes
+- API key creation and revocation
+
+View the audit log in **Organization Settings** > **Audit Log**.
+
+## Getting Started
+
+1. Navigate to **Organization Settings** > **Members**
+2. Review the current roles assigned to your team
+3. Assign built-in roles or create custom roles as needed
+4. Set department assignments for policy visibility
+5. Review the audit log to verify changes
+
+## Support
+
+For additional assistance with Roles and Permissions:
+
+1. Contact support at [support@matproof.com](mailto:support@matproof.com)
+2. Join our [Discord community](https://discord.gg/matproof) for peer support

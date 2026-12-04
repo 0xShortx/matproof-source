@@ -1,0 +1,15 @@
+{
+  "slug": "gusto",
+  "name": "Gusto",
+  "description": "Sync employees from Gusto - payroll, benefits, and HR for US companies",
+  "category": "HR & People",
+  "authType": "oauth2",
+  "docsUrl": "https://docs.gusto.com/embedded-payroll/docs/introduction",
+  "capabilities": [
+    "sync"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

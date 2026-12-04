@@ -1,0 +1,133 @@
+model Device {
+  id            String         @id @default(dbgenerated("generate_prefixed_cuid('dev'::text)"))
+  name          String
+  hostname      String
+  platform      DevicePlatform
+  osVersion     String
+  serialNumber  String?
+  hardwareModel String?
+
+  memberId       String
+  member         Member       @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  agentSessionId String?
+  agentSession   Session? @relation("DeviceAgentSession", fields: [agentSessionId], references: [id], onDelete: SetNull)
+
+  isCompliant           Boolean  @default(false)
+  diskEncryptionEnabled Boolean  @default(false)
+  antivirusEnabled      Boolean  @default(false)
+  passwordPolicySet     Boolean  @default(false)
+  screenLockEnabled     Boolean  @default(false)
+  // Tier 1 additions (v0.0.2 agent). Nullable so devices on the older
+  // agent that don't report these checks aren't penalised in the
+  // isCompliant rollup until they upgrade.
+  firewallEnabled       Boolean?
+  osPatchFresh          Boolean?
+  avSignatureFresh      Boolean?
+  backupRecent          Boolean?
+  // Tier 3 additions (v0.0.3 agent). Same nullable treatment so older
+  // agents aren't penalised.
+  mdmEnrolled           Boolean?
+  idleLockVerified      Boolean?
+  // Tier 3A (v0.0.4 agent). Number of installed apps with at least one
+  // CVSS ≥ 7 CVE matched against NVD. null = inventory not yet collected
+  // for this device. Recomputed by the hourly device-match-cves task.
+  vulnerableAppsCount   Int?
+  checkDetails          Json?
+
+  lastCheckIn  DateTime?
+  agentVersion String?
+  installedAt  DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  controlEvidence DeviceControlEvidence[]
+  installedApps   DeviceInstalledApp[]
+
+  @@unique([serialNumber, organizationId])
+  @@index([memberId])
+  @@index([organizationId])
+  @@index([isCompliant])
+  @@index([agentSessionId])
+}
+
+enum DevicePlatform {
+  macos
+  windows
+  linux
+}
+
+/// One row per (device, framework requirement, check type) tuple. Auto-populated
+/// by the device-agent check-in handler as each report arrives, so the framework
+/// page can answer "show me every endpoint complying with ISO 27001 A.8.24" without
+/// joining check booleans to a static mapping at read time.
+model DeviceControlEvidence {
+  id            String                     @id @default(dbgenerated("generate_prefixed_cuid('dce'::text)"))
+  deviceId      String
+  device        Device                     @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  requirementId String
+  requirement   FrameworkEditorRequirement @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+  checkType     String // matches DeviceCheckType from the agent
+  passed        Boolean
+  details       Json?
+  lastCheckIn   DateTime
+  createdAt     DateTime                   @default(now())
+  updatedAt     DateTime                   @updatedAt
+
+  @@unique([deviceId, requirementId, checkType])
+  @@index([requirementId, passed])
+  @@index([deviceId])
+}
+
+/// One row per installed application on a device. Reported by the agent's
+/// installed_apps check (every 6h on macOS via system_profiler). The
+/// hourly device-match-cves task joins this table to CveCacheEntry by
+/// the canonical CPE field to compute Device.vulnerableAppsCount.
+model DeviceInstalledApp {
+  id         String   @id @default(dbgenerated("generate_prefixed_cuid('dia'::text)"))
+  deviceId   String
+  device     Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  name       String
+  version    String
+  bundleId   String?
+  path       String?
+  /// Canonical CPE prefix populated when the app's display name / bundle
+  /// ID matches the curated cpe-map. Null = app exists but is unmapped.
+  cpe        String?
+  /// Shadow-AI discovery: set when this app matches the AI-tools catalog.
+  /// `aiToolKey` is the catalog key (ai-tools-catalog.ts); `isAiTool` is the
+  /// queryable flag. Recomputed by the match-shadow-ai-endpoint task.
+  isAiTool   Boolean  @default(false)
+  aiToolKey  String?
+  /// Whether this inventory entry is a native app or a browser extension.
+  /// Browser extensions carry `extensionId` (store id) + `browser`.
+  kind        InstalledAppKind @default(app)
+  extensionId String?
+  browser     String?
+  lastSeenAt DateTime
+  createdAt  DateTime @default(now())
+
+  @@unique([deviceId, name, version, kind])
+  @@index([deviceId])
+  @@index([cpe])
+  @@index([isAiTool])
+}
+
+enum InstalledAppKind {
+  app
+  browser_extension
+}
+
+/// Cache of NVD CVE lookups keyed by canonical CPE (vendor + product +
+/// version). 24h TTL; the device-match-cves task refreshes expired
+/// entries and the recomputes Device.vulnerableAppsCount + Finding rows.
+model CveCacheEntry {
+  id        String   @id @default(dbgenerated("generate_prefixed_cuid('cve'::text)"))
+  cpe       String   @unique
+  vulns     Json
+  fetchedAt DateTime
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}

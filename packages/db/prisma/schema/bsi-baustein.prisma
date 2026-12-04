@@ -1,0 +1,42 @@
+/// BSI IT-Grundschutz Kompendium 2023 — curated Bausteine catalog
+/// (P1.5).
+///
+/// 80–120 entries covering the BaFin/MaRisk-relevant subset of the 111
+/// total Bausteine: ISMS, ORP (Organisation und Personal), CON
+/// (Konzeption und Vorgehensweisen), OPS (Betrieb), DER (Detektion und
+/// Reaktion), APP (Anwendungen), SYS (IT-Systeme), NET (Netze und
+/// Kommunikation), INF (Infrastruktur). Industrial OT (IND), legacy
+/// telephony (NET.4.x), and outdated platforms are intentionally
+/// skipped — they're not material for fintech / crypto-exchange /
+/// insurance BaFin audits.
+///
+/// Each Baustein carries the IDs of its Anforderungen split by tier
+/// (Basis / Standard / Hoch). The actual Anforderung text is NOT
+/// stored — auditors reference the BSI Kompendium PDF as the source
+/// of truth, and matproof tracks per-tenant fulfillment elsewhere.
+///
+/// Seeded from prisma/seed/primitives/BsiBaustein.json with
+/// deterministic ids (bsib_<lowercase-snake-of-code>) so re-seeds and
+/// migrations stay idempotent.
+model BsiBaustein {
+  id            String @id // Deterministic seed id, e.g. "bsib_isms_1"
+  code          String @unique // "ISMS.1", "ORP.2", "CON.1"
+  titleDe       String @map("title_de")
+  titleEn       String @map("title_en")
+  descriptionDe String @map("description_de")
+  layer         String // "ISMS" | "ORP" | "CON" | "OPS" | "DER" | "APP" | "SYS" | "NET" | "INF"
+  scope         String // "process" | "system"
+  version       String // "2023"
+
+  // Anforderung IDs (e.g. "ISMS.1.A1") grouped by Schutzbedarfsstufe
+  anforderungenBasis    String[] @map("anforderungen_basis")
+  anforderungenStandard String[] @map("anforderungen_standard")
+  anforderungenHoch     String[] @map("anforderungen_hoch")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([layer])
+  @@index([scope])
+  @@map("bsi_baustein")
+}

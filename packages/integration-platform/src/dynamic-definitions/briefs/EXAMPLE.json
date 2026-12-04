@@ -1,0 +1,14 @@
+{
+  "slug": "linear",
+  "name": "Linear",
+  "description": "Proves that issue data is reachable only by current staff",
+  "category": "Development",
+  "docsUrl": "https://developers.linear.app/docs",
+  "baseUrl": "https://api.linear.app",
+  "authNotes": "Personal API key sent in the Authorization header with no Bearer prefix.",
+  "checkIntents": [
+    "Every workspace member is active, so a departed employee cannot still read issues",
+    "The workspace requires SAML single sign-on rather than password login"
+  ],
+  "apiNotes": "Linear is GraphQL only, at POST https://api.linear.app/graphql. The DSL fetch step supports POST with a body, so a query goes in the body as { \"query\": \"...\" }.\n\nReplace this section with the real endpoints, the exact response shape and the exact field names before authoring. The model is told never to invent a field, so a thin apiNotes produces few checks or none."
+}

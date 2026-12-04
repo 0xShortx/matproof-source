@@ -1,0 +1,28 @@
+{
+  "slug": "entra-id",
+  "name": "Microsoft Entra ID",
+  "description": "Connect Microsoft Entra ID to monitor identity governance, conditional access policies, and directory security.",
+  "category": "Identity & Access",
+  "authType": "oauth2",
+  "docsUrl": "https://learn.microsoft.com/en-us/graph/api/overview",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 2,
+  "checks": [
+    {
+      "slug": "mfa_registration",
+      "name": "MFA Registration",
+      "description": "Verify that all enabled Entra ID users have registered for Multi-Factor Authentication (DORA Art. 9)",
+      "defaultSeverity": "high"
+    },
+    {
+      "slug": "conditional_access",
+      "name": "Conditional Access Policies",
+      "description": "Verify that conditional access policies exist and enforce MFA for user access control",
+      "defaultSeverity": "high"
+    }
+  ]
+}

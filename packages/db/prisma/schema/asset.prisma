@@ -1,0 +1,152 @@
+/// BSI IT-Grundschutz Asset model (P1.1 Schutzbedarfsanalyse foundation).
+///
+/// Backs the Schutzbedarfsanalyse and Strukturanalyse described in
+/// BSI-Standard 200-2. One row per Geschäftsprozess / Anwendung /
+/// IT-System / Information / Raum / Personnel / Communication object
+/// in the customer's Informationsverbund. Each carries V/I/V
+/// (Vertraulichkeit / Integrität / Verfügbarkeit) ratings plus
+/// per-rating Begründung text, mirroring the RECPLAST canonical
+/// template (`Schutzbedarfsfeststellung.xlsx` from BSI Hilfsmittel).
+///
+/// Two graphs live on this model:
+///   1. `parent` / `children` — hierarchy for sub-processes
+///      (e.g. GP006a → GP006).
+///   2. `dependsOn` / `dependents` — Strukturanalyse-Abhängigkeiten
+///      so a high-availability process can derive its requirement
+///      onto the IT systems it relies on (Maximumprinzip).
+model Asset {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('ast'::text)"))
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // BSI Kürzel — short id like "GP001", "APP-CRM", "ITS-FIREWALL-1"
+  code        String
+  name        String
+  description String?
+  type        AssetType @default(BUSINESS_PROCESS)
+
+  // Hierarchy for sub-processes (BSI examples: GP006a → GP006)
+  parentId String?  @map("parent_id")
+  parent   Asset?   @relation("AssetHierarchy", fields: [parentId], references: [id])
+  children Asset[]  @relation("AssetHierarchy")
+
+  // Dependencies (Strukturanalyse-Abhängigkeiten) — self-referential M2M
+  dependsOn  Asset[] @relation("AssetDependencies")
+  dependents Asset[] @relation("AssetDependencies")
+
+  // Informationsverbund grouping (P1.2)
+  informationDomainId String?            @map("information_domain_id")
+  informationDomain   InformationDomain? @relation(fields: [informationDomainId], references: [id])
+
+  // Schutzbedarf — V/I/V ratings, Begründung, Ableitungsprinzip
+  confidentialityRating SchutzbedarfLevel @default(normal) @map("confidentiality_rating")
+  integrityRating       SchutzbedarfLevel @default(normal) @map("integrity_rating")
+  availabilityRating    SchutzbedarfLevel @default(normal) @map("availability_rating")
+
+  confidentialityJustification String? @map("confidentiality_justification")
+  integrityJustification       String? @map("integrity_justification")
+  availabilityJustification    String? @map("availability_justification")
+
+  confidentialityDerivation SchutzbedarfDerivation @default(keine) @map("confidentiality_derivation")
+  integrityDerivation       SchutzbedarfDerivation @default(keine) @map("integrity_derivation")
+  availabilityDerivation    SchutzbedarfDerivation @default(keine) @map("availability_derivation")
+
+  // Custom Schutzbedarf-categories (Schadenskategorien) — JSON blob keyed
+  // by category name (e.g. "Finanzielle Auswirkungen") so customers can
+  // adjust their threshold mapping per category. Null = use BSI defaults
+  // (50k EUR → hoch, 500k EUR → sehr_hoch).
+  schadenskategorien Json? @map("schadenskategorien")
+
+  // DORA Art. 6(8), 11(1), 16 — "Critical or Important Function" (CIF).
+  // When true, this Asset supports a function whose failure would
+  // materially impair the firm's continued compliance with the conditions
+  // of its authorization, its financial performance, or the soundness/
+  // continuity of its services. Triggers stricter requirements:
+  // - More rigorous testing (TLPT for significant entities)
+  // - Mandatory BIA with RTO/RPO
+  // - Tightened ICT third-party rules per DORA Art. 28-30
+  // - Higher control density (BSI Hoch-Schutzbedarf-Anforderungen apply
+  //   regardless of V/I/V ratings)
+  isCriticalOrImportantFunction Boolean @default(false) @map("is_critical_or_important_function")
+  // Optional structured RTO/RPO when CIF is true. Minutes for precision
+  // (DORA RTS expects minute-granularity for tier-1 functions).
+  recoveryTimeObjectiveMinutes      Int? @map("recovery_time_objective_minutes")
+  recoveryPointObjectiveMinutes     Int? @map("recovery_point_objective_minutes")
+  // Free-text justification for CIF designation (auditor evidence)
+  cifJustification String? @map("cif_justification")
+
+  strideAnalysis AssetStrideAnalysis?
+  changeLogs     AssetChangeLog[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+  @@index([type])
+  @@index([parentId])
+  @@index([informationDomainId])
+  @@map("assets")
+}
+
+/// BSI Asset-Schichten — the canonical 7 types per IT-Grundschutz
+/// methodology. Maps 1:1 to the categories used in the RECPLAST
+/// Strukturanalyse-Vorlage. `OTHER` keeps the door open for
+/// customer-specific asset types without schema changes.
+enum AssetType {
+  BUSINESS_PROCESS // Geschäftsprozess
+  APPLICATION // Anwendung
+  IT_SYSTEM // IT-System
+  INFORMATION // Information / Datenart
+  ROOM // Raum
+  PERSONNEL // Personal / Personnel
+  COMMUNICATION // Kommunikationsverbindung
+  OTHER
+}
+
+/// BSI Schutzbedarfsstufen — Normal / Hoch / Sehr Hoch, per the
+/// RECPLAST template. Levels map to per-tenant Schadenskategorien
+/// (e.g. financial impact < 50k EUR → normal, 50–500k → hoch).
+enum SchutzbedarfLevel {
+  normal
+  hoch
+  sehr_hoch
+}
+
+/// BSI Ableitungsprinzipien — how the rating was derived from the
+/// asset's dependencies. `maximum` is the default in BSI methodology
+/// (worst-case bubble up), `verteilung` / `kumulation` are explicit
+/// overrides, `keine` means a manual rating (no inheritance).
+enum SchutzbedarfDerivation {
+  maximum // Maximumprinzip — inherit highest from dependencies
+  verteilung // Verteilungseffekt — split impact across multiple systems
+  kumulation // Kumulationseffekt — multiple low ratings aggregate up
+  keine // Keine Ableitung — manually set, ignores dependencies
+}
+
+/// BSI Informationsverbund (P1.2) — a scoped collection of assets
+/// that share an information security purpose. The Informationsverbund
+/// is the unit of scope for an ISMS audit: BaFin asks "what is in
+/// your Informationsverbund?" and expects a defensible list.
+///
+/// One Asset belongs to at most one InformationDomain; an Information-
+/// Domain has many Assets. Cross-domain dependencies are still
+/// expressible via `Asset.dependsOn`.
+model InformationDomain {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('inv'::text)"))
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  code        String
+  name        String
+  description String?
+
+  assets Asset[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+  @@map("information_domains")
+}

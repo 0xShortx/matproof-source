@@ -1,0 +1,15 @@
+{
+  "slug": "personio",
+  "name": "Personio",
+  "description": "Sync employees from Personio - the leading HR platform in Germany and EU",
+  "category": "HR & People",
+  "authType": "api_key",
+  "docsUrl": "https://developer.personio.de/reference/introduction",
+  "capabilities": [
+    "sync"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

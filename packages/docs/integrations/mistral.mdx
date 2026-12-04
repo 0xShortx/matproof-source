@@ -1,0 +1,52 @@
+---
+title: 'Mistral AI'
+description: 'Connect Mistral AI to inventory the models and agents you use as AI systems'
+---
+
+## Overview
+
+The Mistral AI integration reads the models and agents your Mistral API key can access and registers each one as an AI system in Matproof. From there the EU AI Act workflow takes over: automatic risk classification, GPAI profile, FRIA and Annex IV where they apply.
+
+Mistral AI is established in France. The generated risk profile carries the EU data-processing note instead of the GDPR Chapter V transfer risk that US-based providers get.
+
+## What Matproof Collects
+
+### Model inventory
+
+- Every model the key can call (`GET /v1/models`): id, owner, type, context length, capabilities
+- Archived models are listed but not registered as AI systems
+- Fine-tuned models are registered as **modified third-party** systems, because they embed your training data
+
+### Agent inventory
+
+- Every agent configured under the key (`GET /v1/agents`, beta API): name, description, base model, tool types, version
+- Each agent is registered as a **modified third-party** AI system with its description and base model filled in
+
+### Availability
+
+- One check confirms the key still works. It fails with `HTTP 401` when the key is revoked.
+
+## What Matproof Does Not Do
+
+- It never sends prompts or data to Mistral. Both calls are read-only listings.
+- It does not set the systemic-risk flag for any Mistral model. Mistral has not published training compute, so that field stays open for a human decision.
+
+## Setup
+
+1. In the Mistral console, open **API Keys** and create a key. Read access is enough.
+2. In Matproof, open **Integrations → AI Providers → Mistral AI** and paste the key.
+3. Discovery starts in the background. New AI systems appear under **AI Systems** within a few minutes.
+
+## Verify It Works
+
+1. Open the Mistral AI integration in Matproof
+2. Click **Run** on the availability check
+3. You should see a passing run with the number of accessible models
+4. Under **AI Systems**, filter by provider "Mistral AI"
+
+If the check fails with `HTTP 401: Unauthorized`, the key is wrong or revoked. Create a new one in the Mistral console.
+
+## References
+
+- Mistral API reference: https://docs.mistral.ai/api/
+- Mistral models overview: https://docs.mistral.ai/getting-started/models/models_overview/

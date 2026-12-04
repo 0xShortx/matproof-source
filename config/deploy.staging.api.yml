@@ -1,0 +1,163 @@
+service: matproof-api-staging
+image: 0xshortx/matproof-api-staging
+
+servers:
+  web:
+    - <SERVER_IP>
+
+proxy:
+  hosts:
+    - staging-api.matproof.com
+  ssl: true
+  app_port: 8000
+  healthcheck:
+    path: /up
+    interval: 3
+    timeout: 5
+
+registry:
+  server: ghcr.io
+  username: 0xShortx
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch:
+    - arm64
+  # Build on helio (100.70.138.20 via Tailscale), NOT the prod box — building
+  # staging on the shared revenue box starved RAM/disk and wedged deploys.
+  remote: ssh://root@100.70.138.20
+  cache:
+    type: registry
+    options: mode=max
+    image: 0xshortx/matproof-api-staging-build-cache
+  dockerfile: Dockerfile.kamal.api
+  context: .
+
+env:
+  clear:
+    PRIVATEMODE_URL: http://matproof-api-staging-privatemode-proxy:8080/v1
+    NODE_ENV: production
+    PORT: "8000"
+    BASE_URL: https://staging-api.matproof.com
+    BETTER_AUTH_URL: https://staging-app.matproof.com
+    APP_URL: https://staging-app.matproof.com
+    NEXT_PUBLIC_LOGO_DEV_TOKEN: pk_AZatYxV5QDSfWpRDaBxzRQ
+    # Cloud Security Posture (Prowler) engine
+    PROWLER_API_BASE_URL: http://162.55.51.39:8080
+    CLOUD_POSTURE_WEBHOOK_URL: https://staging-api.matproof.com
+    # Pentest/scenario engine — staging is wired to the dedicated Sentinel
+    # STAGING box (NOT the shared prod engine). The matching staging shared
+    # secret is injected as SENTINEL_SHARED_SECRET (STAGING_SENTINEL_SHARED_SECRET).
+    SENTINEL_API_BASE_URL: http://162.55.51.39:8081
+    # Staging tests scans against on-box benchmarks (Juice Shop, crAPI) that
+    # can't be ownership-verified — skip the app-side target-ownership gate here.
+    # PROD intentionally does NOT set this, so prod always enforces ownership.
+    SKIP_TARGET_OWNERSHIP_CHECK: "true"
+  secret:
+    - DATABASE_URL
+    - UNSTRUCTURED_API_KEY
+    # Browser automations (Browserbase). STAGING ONLY — deliberately not in
+    # config/deploy.api.yml: the key currently available belongs to the
+    # DemoLoop project, so prod must not run customer sessions through it.
+    - BROWSERBASE_API_KEY
+    - BROWSERBASE_PROJECT_ID
+    - DIRECT_DATABASE_URL
+    - BETTER_AUTH_SECRET
+    - SECRET_KEY
+    - ENCRYPTION_KEY
+    - APP_AWS_REGION
+    - APP_AWS_ACCESS_KEY_ID
+    - APP_AWS_SECRET_ACCESS_KEY
+    - APP_AWS_BUCKET_NAME
+    - APP_AWS_QUESTIONNAIRE_UPLOAD_BUCKET
+    - APP_AWS_KNOWLEDGE_BASE_BUCKET
+    - APP_AWS_ORG_ASSETS_BUCKET
+    - OPENAI_API_KEY
+    - ANTHROPIC_API_KEY
+    - PRIVATEMODE_API_KEY
+    - MISTRAL_API_KEY
+    - RESEND_API_KEY
+    - RESEND_FROM_DEFAULT
+    - RESEND_FROM_SYSTEM
+    - TRIGGER_SECRET_KEY
+    - TRIGGER_SECRET_KEY_API
+    - INTERNAL_API_TOKEN
+    - FIRECRAWL_API_KEY
+    - UPSTASH_REDIS_REST_URL
+    - UPSTASH_REDIS_REST_TOKEN
+    - UPSTASH_VECTOR_REST_URL
+    - UPSTASH_VECTOR_CONFIDENTIAL_REST_URL
+    - UPSTASH_VECTOR_REST_TOKEN
+    - UPSTASH_VECTOR_CONFIDENTIAL_REST_TOKEN
+    - STRIPE_SECRET_KEY
+    - STRIPE_WEBHOOK_SECRET
+    - STRIPE_PENTEST_WEBHOOK_SECRET
+    - STRIPE_PENTEST_SUBSCRIPTION_PRICE_ID
+    - STRIPE_PENTEST_GROWTH_PRICE_ID
+    - STRIPE_PENTEST_OVERAGE_PRICE_ID
+    - STRIPE_TAX_ENABLED
+    - STRIPE_PRICE_STARTER_SS_MONTHLY
+    - STRIPE_PRICE_STARTER_SS_YEARLY
+    - STRIPE_PRICE_PROFESSIONAL_SS_MONTHLY
+    - STRIPE_PRICE_PROFESSIONAL_SS_YEARLY
+    - STRIPE_COUPON_TRIAL_SAVE
+    - SENTINEL_SHARED_SECRET
+    - PROWLER_SHARED_SECRET
+    - CLOUD_POSTURE_INTERNAL_SECRET
+    - SENTRY_DSN
+    - GIT_SHA
+    # Sealed Evidence Bundle signing. Staging has its OWN key
+    # (mp-staging-2026-08): a staging signature that validated against the
+    # production key would let test data pass as issued evidence.
+    # These MUST stay in step with the .kamal/secrets heredoc in
+    # .github/workflows/deploy-staging.yml — Kamal refuses to boot if a name
+    # is listed here but CI never wrote it.
+    - EVIDENCE_SIGNING_KEY_ED25519_B64
+    - EVIDENCE_SIGNING_KEY_ID
+    - EVIDENCE_SIGNING_KEYS_JSON
+
+# Privatemode (Edgeless Systems) confidential-inference proxy.
+# - Attests the remote deployment (AMD SEV-SNP) and E2E-encrypts prompts;
+#   the app talks plain OpenAI-compatible HTTP to it.
+# - PASS-THROUGH auth mode (no --apiKey here): every client sends the real
+#   Privatemode API key as Bearer. Required because Trigger.dev tasks run on
+#   Trigger.dev cloud and reach this proxy via the public TLS route
+#   (staging-ai.matproof.com, registered in kamal-proxy); without our key,
+#   upstream api.privatemode.ai rejects the request.
+# - Boot: kamal accessory boot privatemode-proxy -c config/deploy.staging.api.yml
+# - The cache salt only scopes prompt-cache sharing among users of THIS proxy.
+#
+# Public route (BOOTED MANUALLY 2026-06-11, on-host state, not managed here):
+#   1. matproof-staging-ai-edge — caddy:2-alpine health shim on the kamal
+#      network (/opt/privatemode-staging/Caddyfile): serves /up -> 200 and
+#      reverse-proxies to this accessory. Needed because kamal-proxy requires
+#      an unauthenticated 200 health check and privatemode-proxy has no health
+#      endpoint (every path is 401/404 in pass-through mode).
+#   2. kamal-proxy route: docker exec kamal-proxy kamal-proxy deploy \
+#        privatemode-staging --target matproof-staging-ai-edge:8080 \
+#        --host staging-ai.matproof.com --tls --health-check-path /up
+#   DNS: covered by the existing wildcard *.matproof.com -> <SERVER_IP>.
+#   3. DIRECT PORT 8444 (2026-09-14, origin lockdown): Trigger.dev cloud uses
+#      https://staging-ai.matproof.com:8444/v1, NOT port 443. Port 443 on this host only
+#      accepts Cloudflare, and AI traffic must never go through Cloudflare (confidential
+#      inference). matproof-staging-ai-edge serves TLS on :8444 for this host name only, with
+#      kamal-proxy's LE cert copied by /usr/local/sbin/ai-edge-cert-sync (systemd timer
+#      every 6 h). Keep the kamal-proxy route above: it renews that cert via HTTP-01.
+accessories:
+  privatemode-proxy:
+    # Pinned on purpose. With `:latest` the container ran a stale build for five
+    # weeks (2026-08-02 → 2026-09-09): Privatemode retired clients < v1.46 and every
+    # confidential call failed closed while /v1/models still answered 200.
+    # `kamal accessory reboot` does NOT pull, so bump this tag AND run
+    #   kamal server exec -c <this file> "docker pull <image>"
+    #   kamal server exec -c <this file> "docker rm -f <name>-privatemode-proxy"
+    #   kamal accessory boot privatemode-proxy -c <this file>
+    # then verify with a real POST /v1/embeddings through the proxy.
+    image: ghcr.io/edgelesssys/privatemode/privatemode-proxy:v1.55.0
+    host: <SERVER_IP>
+    cmd: "--workspace /workspace --sharedPromptCache --promptCacheSalt ceddc434178f3c927a0cfecfbe21aa816bb957158efea04b"
+    volumes:
+      - /opt/privatemode-staging/workspace:/workspace
+
+retain_containers: 1

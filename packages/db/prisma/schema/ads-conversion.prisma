@@ -1,0 +1,36 @@
+// Google Ads offline-conversion event log (ads-engine 2026-06).
+//
+// One row per funnel event attributable to an ad click. Written by:
+//   - the app signup action (trial_start) when the landing `mp_tracking`
+//     cookie carries a Google click ID,
+//   - the Stripe webhooks (pentest_sub_start / compliance_sub_start),
+//   - pentest overage billing (pentest_overage — the €149 extra runs).
+// Rows without any click ID are never created. The Hetzner uploader cron
+// reads pending rows (uploadedAt IS NULL) via the internal API
+// (/v1/internal/ads-conversions) and acks them after a successful Google
+// Ads ClickConversion upload. Google accepts uploads up to 90 days after
+// the click, so rows can sit here while API access is pending.
+model AdsConversion {
+  id             String    @id @default(dbgenerated("generate_prefixed_cuid('adsc'::text)"))
+  organizationId String?   @map("organization_id")
+  gclid          String?
+  gbraid         String?
+  wbraid         String?
+  eventName      String    @map("event_name") // trial_start | pentest_sub_start | compliance_sub_start | pentest_overage
+  // Idempotency key per event: orgId for trial_start, Stripe subscription id
+  // for *_sub_start (dedupes across the two webhook endpoints that both see
+  // checkout.session.completed), PaymentIntent id for pentest_overage.
+  sourceId       String    @map("source_id")
+  valueCents     Int       @default(0) @map("value_cents")
+  currency       String    @default("EUR")
+  occurredAt     DateTime  @default(now()) @map("occurred_at")
+  uploadedAt     DateTime? @map("uploaded_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+
+  @@unique([eventName, sourceId])
+  @@index([uploadedAt, occurredAt])
+  @@index([organizationId])
+  @@map("ads_conversions")
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "remote",
+  "name": "Remote",
+  "description": "Sync employees from Remote.com - global employment platform",
+  "category": "HR & People",
+  "authType": "oauth2",
+  "docsUrl": "https://remote.com/resources/api/introduction",
+  "capabilities": [
+    "sync"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

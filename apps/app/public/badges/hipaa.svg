@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="630" height="630" viewBox="0 0 630 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0)">
+  <path d="M315 625C486.2 625 625 486.2 625 315C625 143.8 486.2 5 315 5C143.8 5 5 143.8 5 315C5 486.2 143.8 625 315 625Z" fill="white" stroke="#215B34" stroke-width="10" stroke-miterlimit="10"/>
+  <mask id="mask0" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="5" y="5" width="621" height="621">
+    <path d="M315 625C486.2 625 625 486.2 625 315C625 143.8 486.2 5 315 5C143.8 5 5 143.8 5 315C5 486.2 143.8 625 315 625Z" fill="white"/>
+  </mask>
+  <g mask="url(#mask0)">
+    <path d="M-335 -236C-335 -236 -440 -70 -308 69C-176 209 -201 352 -201 352C-201 352 -113 367 -97 315C-97 315 -43 418 39 353C39 353 105 488 256 404C407 321 479 441 479 441C479 441 515 402 517 362C517 362 769 552 823 311L988 -38L-198 -599C-198 -599 -492 -379 -335 -236Z" fill="#215B34"/>
+    <path d="M52 288C61 152 178 45 314 45C397 44 478 85 527 151C537 164 545 178 552 193C567 222 575 254 577 286C578 290 572 291 572 287C556 177 470 86 360 67C251 47 140 102 87 200C73 227 63 257 58 289C58 290 57 291 55 291C53 291 52 289 52 288Z" fill="#5DB688"/>
+  </g>
+  <text x="315" y="280" font-family="Helvetica, Arial, sans-serif" font-size="100" font-weight="800" fill="white" text-anchor="middle" letter-spacing="3">HIPAA</text>
+  <text x="315" y="470" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="500" fill="#5DB688" text-anchor="middle" letter-spacing="3">POWERED BY</text>
+  <text x="315" y="530" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#215B34" text-anchor="middle" letter-spacing="2">Matproof</text>
+</g>
+<defs>
+  <clipPath id="clip0"><rect width="630" height="630" fill="white"/></clipPath>
+</defs>
+</svg>

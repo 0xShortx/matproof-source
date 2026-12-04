@@ -1,0 +1,45 @@
+{
+  "id": "00dd9aaa-2525-4dbe-aa7d-8bd560838c3b",
+  "status": "completed",
+  "filename": "unst-probe.pdf",
+  "file_id": "unst-probe-8fe3f51b.pdf",
+  "cancellation_requested": false,
+  "source": {
+    "file_id": "unst-probe-8fe3f51b.pdf",
+    "filename": "unst-probe.pdf",
+    "mimetype": "application/pdf",
+    "expires_at": "2026-12-05T08:50:29.134887Z"
+  },
+  "error": null,
+  "configuration": {
+    "profile": "balanced",
+    "advanced_options": {
+      "enrichments": {
+        "image_description": false
+      },
+      "extract_confidence": null
+    }
+  },
+  "result": {
+    "id": "00dd9aaa-2525-4dbe-aa7d-8bd560838c3b",
+    "status": "completed",
+    "profile": "balanced",
+    "markdown": "# Matproof Unstructured probe: access control policy test.",
+    "format_version": "2.0",
+    "metadata": {
+      "page_count": 1
+    },
+    "extracted_data": [],
+    "warnings": [],
+    "elements": [],
+    "source": {
+      "file_id": "unst-probe-8fe3f51b.pdf",
+      "filename": "unst-probe.pdf",
+      "mimetype": "application/pdf",
+      "expires_at": "2026-12-05T08:50:29.134887Z"
+    }
+  },
+  "request_source": "transform-api",
+  "parse_id": null,
+  "page_count": 1
+}

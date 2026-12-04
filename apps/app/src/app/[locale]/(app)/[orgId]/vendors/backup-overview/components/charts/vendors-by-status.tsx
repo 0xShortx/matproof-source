@@ -1,0 +1,36 @@
+import { Card, CardContent, CardHeader, CardTitle } from '@matproof/ui/card';
+import { db } from '@db/server';
+import { getTranslations } from 'next-intl/server';
+import { StatusChart } from './status-chart';
+interface Props {
+  organizationId: string;
+}
+
+export async function VendorsByStatus({ organizationId }: Props) {
+  const t = await getTranslations('vendors');
+  const vendors = await getVendorsByStatus(organizationId);
+
+  const data = vendors.map((vendor) => ({
+    name: vendor.status,
+    value: vendor._count,
+  }));
+
+  return (
+    <Card className="h-full w-full">
+      <CardHeader>
+        <CardTitle>{t('vendorStatus')}</CardTitle>
+      </CardHeader>
+      <CardContent className="w-full">
+        <StatusChart data={data} />
+      </CardContent>
+    </Card>
+  );
+}
+
+const getVendorsByStatus = async (organizationId: string) => {
+  return await db.vendor.groupBy({
+    by: ['status'],
+    where: { organizationId },
+    _count: true,
+  });
+};

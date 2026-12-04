@@ -1,0 +1,74 @@
+// Fundamental Rights Impact Assessment (EU AI Act Art. 27)
+//
+// Required for high-risk AI systems deployed by:
+//   - public bodies (Art. 27(1))
+//   - private entities providing public services
+//   - deployers of Annex III(5)(b)-(c) systems (credit / life- & health-insurance)
+//
+// Lifecycle: created before first use; updated on substantial modification
+// or scheduled periodic review; retained for audit by national competent
+// authorities.
+
+model Fria {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('fria'::text)"))
+
+  // Scope — a FRIA is tied to a specific AI system within an organization.
+  // The same AiSystem can have multiple FRIAs over time (first use → updates).
+  aiSystemId     String
+  aiSystem       AiSystem     @relation(fields: [aiSystemId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Lifecycle
+  status              FriaStatus @default(draft)
+  reasonForAssessment FriaReason
+
+  approvedAt   DateTime?
+  approvedById String?
+  approvedBy   Member?   @relation("FriaApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  nextReviewAt DateTime? // periodic-review scheduling
+
+  // Art. 27(1) sections — stored as JSON for flexibility while the wizard
+  // schema iterates. Promote to typed columns once the shape stabilises.
+  systemDescription      Json? // 27(1)(a): processes, intended purpose, frequency, duration
+  affectedPersons        Json? // 27(1)(b): natural persons + vulnerable population flags
+  riskEvaluation         Json? // 27(1)(c): likelihood, severity, reversibility, scale per Charter right
+  humanOversightMeasures Json? // 27(1)(d): safeguards, override mechanisms, complaint channels
+  riskMitigation         Json? // 27(1)(d): bias testing thresholds, mitigation strategies
+
+  // LLM-drafted scaffold (preserved separately from edited fields so users
+  // can diff the human edits vs. the original AI draft).
+  llmDraft      Json?
+  llmDraftedAt  DateTime?
+  llmConfidence Float?
+
+  // Live generation tracking — set by POST /generate-draft when
+  // tasks.trigger() returns the runId, cleared by fria-generator-task on
+  // completion (both success and failure paths). UI polls /run-status
+  // while triggerRunId is non-null.
+  triggerRunId        String?
+  generationStartedAt DateTime?
+
+  // Audit trail
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  archivedAt DateTime?
+
+  @@index([aiSystemId])
+  @@index([organizationId, status])
+}
+
+enum FriaStatus {
+  draft
+  in_review
+  approved
+  needs_update
+  archived
+}
+
+enum FriaReason {
+  first_use
+  substantial_modification
+  periodic_review
+}

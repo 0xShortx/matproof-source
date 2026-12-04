@@ -1,0 +1,108 @@
+service: matproof-app
+image: 0xshortx/matproof-app
+
+servers:
+  web:
+    - <SERVER_IP>
+
+proxy:
+  hosts:
+    - app.matproof.com
+  ssl: true
+  app_port: 3000
+  healthcheck:
+    path: /up
+    interval: 3
+    timeout: 5
+
+registry:
+  server: ghcr.io
+  username: 0xShortx
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch:
+    - arm64
+  remote: ssh://root@<SERVER_IP>
+  cache:
+    type: registry
+    options: mode=max
+    image: 0xshortx/matproof-app-build-cache
+  dockerfile: Dockerfile.kamal.app
+  context: .
+  args:
+    NEXT_PUBLIC_BETTER_AUTH_URL: https://app.matproof.com
+    NEXT_PUBLIC_PORTAL_URL: https://portal.matproof.com
+    NEXT_PUBLIC_API_URL: https://api.matproof.com
+    NEXT_PUBLIC_POSTHOG_KEY: <%= ENV['NEXT_PUBLIC_POSTHOG_KEY'] %>
+    NEXT_PUBLIC_POSTHOG_HOST: /ingest
+    NEXT_PUBLIC_LOGO_DEV_TOKEN: <%= ENV['NEXT_PUBLIC_LOGO_DEV_TOKEN'] %>
+    NEXT_PUBLIC_SENTRY_DSN: <%= ENV['NEXT_PUBLIC_SENTRY_DSN'] %>
+    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: <%= ENV['NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY'] %>
+    NEXT_PUBLIC_IS_DUB_ENABLED: "false"
+    # Build-time only: lets the Sentry CLI upload source maps and tag the
+    # release. Per feedback_kamal_build_args memory, args MUST use ERB
+    # — `env.secret:` on builder.args silently bakes the literal string.
+    SENTRY_AUTH_TOKEN: <%= ENV['SENTRY_AUTH_TOKEN'] %>
+    NEXT_PUBLIC_GIT_SHA: <%= ENV['GIT_SHA'] %>
+    GIT_SHA: <%= ENV['GIT_SHA'] %>
+
+env:
+  clear:
+    NODE_ENV: production
+    PORT: "3000"
+    HOSTNAME: "0.0.0.0"
+    NEXT_PUBLIC_BETTER_AUTH_URL: https://app.matproof.com
+    BETTER_AUTH_URL: https://app.matproof.com
+    # Canonical public origin for transactional email links (getAppBaseUrl).
+    APP_URL: https://app.matproof.com
+    NEXT_PUBLIC_API_URL: https://api.matproof.com
+    NEXT_PUBLIC_PORTAL_URL: https://portal.matproof.com
+    PORTAL_URL: https://portal.matproof.com
+    # Confidential-inference enclave (Privatemode) — the App container reaches
+    # the API's proxy accessory by container name on the shared `kamal` network.
+    # See config/deploy.api.yml for the accessory + public-route details.
+    PRIVATEMODE_URL: http://matproof-api-privatemode-proxy:8080/v1
+  secret:
+    - DATABASE_URL
+    - DIRECT_DATABASE_URL
+    - AUTH_SECRET
+    - GIT_SHA
+    - SECRET_KEY
+    - AUTH_GOOGLE_ID
+    - AUTH_GOOGLE_SECRET
+    - AUTH_MICROSOFT_CLIENT_ID
+    - AUTH_MICROSOFT_CLIENT_SECRET
+    - APP_AWS_REGION
+    - APP_AWS_ACCESS_KEY_ID
+    - APP_AWS_SECRET_ACCESS_KEY
+    - APP_AWS_BUCKET_NAME
+    - APP_AWS_ORG_ASSETS_BUCKET
+    - OPENAI_API_KEY
+    - ANTHROPIC_API_KEY
+    - PRIVATEMODE_API_KEY
+    - MISTRAL_API_KEY
+    - RESEND_API_KEY
+    - RESEND_FROM_DEFAULT
+    - RESEND_FROM_SYSTEM
+    - TRIGGER_SECRET_KEY
+    # API-project key: apps/app triggers apps/api tasks with it (lib/trigger-api-client.ts).
+    # Missing since the project split → sanctions screening, NIS2 + DPIA onboarding tasks never ran.
+    - TRIGGER_SECRET_KEY_API
+    - REVALIDATION_SECRET
+    - INTERNAL_API_TOKEN
+    - FIRECRAWL_API_KEY
+    - UPSTASH_REDIS_REST_URL
+    - UPSTASH_REDIS_REST_TOKEN
+    - DUB_API_KEY
+    - OPENSANCTIONS_API_KEY
+    - STRIPE_SECRET_KEY
+    - STRIPE_PENTEST_WEBHOOK_SECRET
+    - STRIPE_PENTEST_SUBSCRIPTION_PRICE_ID
+    - STRIPE_PENTEST_GROWTH_PRICE_ID
+    - STRIPE_PENTEST_OVERAGE_PRICE_ID
+    - SENTINEL_API_BASE_URL
+    - SENTINEL_SHARED_SECRET
+
+retain_containers: 2

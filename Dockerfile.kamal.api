@@ -1,0 +1,180 @@
+# =============================================================================
+# MATPROOF API - Kamal Deployment Dockerfile
+# NestJS backend (api.matproof.com)
+# 2026-10-23: redeployed to pick up the rolled STRIPE_SECRET_KEY (Node.js RCE follow-up, T-238).
+# Build context: repository root
+# =============================================================================
+
+# =============================================================================
+# STAGE 1: Dependencies
+# =============================================================================
+FROM oven/bun:1.2.8 AS deps
+
+WORKDIR /app
+
+# Copy root workspace config
+COPY package.json bun.lock ./
+
+# Copy all workspace package.json files
+COPY packages/ai/package.json ./packages/ai/
+COPY packages/kv/package.json ./packages/kv/
+COPY packages/ui/package.json ./packages/ui/
+COPY packages/email/package.json ./packages/email/
+COPY packages/integration-platform/package.json ./packages/integration-platform/
+COPY packages/integrations/package.json ./packages/integrations/
+COPY packages/utils/package.json ./packages/utils/
+COPY packages/tsconfig/package.json ./packages/tsconfig/
+COPY packages/analytics/package.json ./packages/analytics/
+COPY packages/company/package.json ./packages/company/
+COPY packages/db/package.json ./packages/db/
+COPY packages/docs/package.json ./packages/docs/
+COPY packages/auth/package.json ./packages/auth/
+COPY packages/design-system/package.json ./packages/design-system/
+# oscal: seed/transform-only, but packages/db declares it as a workspace dep,
+# so bun must resolve it here or `bun install` fails before any build step.
+COPY packages/oscal/package.json ./packages/oscal/
+
+# Copy all app package.json files (needed for workspace resolution)
+COPY apps/api/package.json ./apps/api/
+COPY apps/app/package.json ./apps/app/
+COPY apps/portal/package.json ./apps/portal/
+
+# Install all dependencies (full workspace)
+RUN PRISMA_SKIP_POSTINSTALL_GENERATE=true bun install --ignore-scripts
+
+# =============================================================================
+# STAGE 2: Builder
+# =============================================================================
+FROM deps AS builder
+
+WORKDIR /app
+
+# Copy workspace packages source
+COPY packages/db ./packages/db
+COPY packages/utils ./packages/utils
+COPY packages/integration-platform ./packages/integration-platform
+COPY packages/tsconfig ./packages/tsconfig
+COPY packages/email ./packages/email
+COPY packages/company ./packages/company
+COPY packages/auth ./packages/auth
+COPY packages/ai ./packages/ai
+
+# Copy API source
+COPY apps/api ./apps/api
+
+# Bring in node_modules from deps stage
+COPY --from=deps /app/node_modules ./node_modules
+
+# Build workspace packages
+RUN cd packages/db && bun run build && cd ../..
+RUN cd packages/integration-platform && bun run build && cd ../..
+RUN cd packages/email && bun run build && cd ../..
+RUN cd packages/ai && bun run build && cd ../..
+
+# Generate Prisma client for API
+RUN cd packages/db && node scripts/combine-schemas.js && cd ../..
+RUN cp packages/db/dist/schema.prisma apps/api/prisma/schema.prisma
+RUN cd apps/api && bunx prisma generate
+
+# Build NestJS application
+RUN cd apps/api && bunx nest build
+
+# =============================================================================
+# STAGE 3: Production deps — fresh install, prod-only, no devDeps
+# =============================================================================
+FROM oven/bun:1.2.8-alpine AS prod-deps
+
+WORKDIR /app
+
+# All workspace package.json files (must match what deps stage saw, so lockfile resolves)
+COPY package.json bun.lock ./
+COPY packages/ai/package.json ./packages/ai/
+COPY packages/kv/package.json ./packages/kv/
+COPY packages/ui/package.json ./packages/ui/
+COPY packages/email/package.json ./packages/email/
+COPY packages/integration-platform/package.json ./packages/integration-platform/
+COPY packages/integrations/package.json ./packages/integrations/
+COPY packages/utils/package.json ./packages/utils/
+COPY packages/tsconfig/package.json ./packages/tsconfig/
+COPY packages/analytics/package.json ./packages/analytics/
+COPY packages/company/package.json ./packages/company/
+COPY packages/db/package.json ./packages/db/
+COPY packages/docs/package.json ./packages/docs/
+COPY packages/auth/package.json ./packages/auth/
+COPY packages/design-system/package.json ./packages/design-system/
+# oscal: seed/transform-only, but packages/db declares it as a workspace dep,
+# so bun must resolve it here or `bun install` fails before any build step.
+COPY packages/oscal/package.json ./packages/oscal/
+COPY apps/api/package.json ./apps/api/
+COPY apps/app/package.json ./apps/app/
+COPY apps/portal/package.json ./apps/portal/
+
+# Production install scoped to the API workspace only — drops Next.js, react-icons,
+# monaco-editor, mermaid and all the other frontend deps that frontend workspaces declare.
+# Lockfile removed in this stage to bypass bun's frozen-lockfile auto-enable in non-tty;
+# reproducibility is guaranteed by the `deps` and `builder` stages above which used the
+# locked versions.
+RUN rm -f bun.lock && PRISMA_SKIP_POSTINSTALL_GENERATE=true \
+    bun install --filter './apps/api' --filter './packages/db' --filter './packages/email' \
+                --filter './packages/integration-platform' --filter './packages/utils' \
+                --filter './packages/company' --filter './packages/auth' --filter './packages/ai' \
+                --production --ignore-scripts \
+ && rm -rf node_modules/next node_modules/@next \
+           node_modules/.cache
+# NOTE: react + react-dom are NOT pruned — @react-email/* (used by packages/email
+# to render transactional emails server-side) requires them at runtime.
+
+# =============================================================================
+# STAGE 4: Production runtime
+# =============================================================================
+# Runtime Bun is newer than the install/build stages on purpose. react-dom 19.3
+# (since #416) ships production server builds that Bun 1.2.x/1.3.x cannot parse
+# ("Unexpected keyword 'if'. Cannot find scope for the label 'a'."), so every
+# email the API rendered failed. Bun 1.4.2 (= the CI runner Bun) parses them.
+# Install stages stay on 1.2.8: prod-deps installs WITHOUT a lockfile, and newer
+# Bun changes the default linker for that case.
+# Check: NODE_ENV=production bun packages/email/scripts/render-all-templates.tsx
+FROM oven/bun:1.4.2-alpine AS production
+
+WORKDIR /app
+
+RUN apk add --no-cache wget libc6-compat openssl \
+  && addgroup --system nestjs && adduser --system --ingroup nestjs nestjs
+
+# Built NestJS app — apply chown at COPY time to avoid a separate layer that doubles size
+COPY --from=builder --chown=nestjs:nestjs /app/apps/api/dist ./apps/api/dist
+COPY --from=builder --chown=nestjs:nestjs /app/apps/api/prisma ./apps/api/prisma
+COPY --from=builder --chown=nestjs:nestjs /app/apps/api/package.json ./apps/api/package.json
+
+# Workspace packages — only built outputs + package.json, NOT source
+COPY --from=builder --chown=nestjs:nestjs /app/packages/db/dist ./packages/db/dist
+COPY --from=builder --chown=nestjs:nestjs /app/packages/db/package.json ./packages/db/package.json
+COPY --from=builder --chown=nestjs:nestjs /app/packages/email/dist ./packages/email/dist
+COPY --from=builder --chown=nestjs:nestjs /app/packages/email/emails ./packages/email/emails
+COPY --from=builder --chown=nestjs:nestjs /app/packages/email/package.json ./packages/email/package.json
+COPY --from=builder --chown=nestjs:nestjs /app/packages/integration-platform/dist ./packages/integration-platform/dist
+COPY --from=builder --chown=nestjs:nestjs /app/packages/integration-platform/package.json ./packages/integration-platform/package.json
+COPY --from=builder --chown=nestjs:nestjs /app/packages/utils ./packages/utils
+COPY --from=builder --chown=nestjs:nestjs /app/packages/company ./packages/company
+COPY --from=builder --chown=nestjs:nestjs /app/packages/auth ./packages/auth
+COPY --from=builder --chown=nestjs:nestjs /app/packages/tsconfig ./packages/tsconfig
+COPY --from=builder --chown=nestjs:nestjs /app/packages/ai/dist ./packages/ai/dist
+COPY --from=builder --chown=nestjs:nestjs /app/packages/ai/package.json ./packages/ai/package.json
+
+# Prod-only node_modules (no dev/frontend deps)
+COPY --from=prod-deps --chown=nestjs:nestjs /app/node_modules ./node_modules
+
+# Generated Prisma client from builder (avoids re-running prisma generate)
+COPY --from=builder --chown=nestjs:nestjs /app/node_modules/.prisma ./node_modules/.prisma
+COPY --from=builder --chown=nestjs:nestjs /app/node_modules/@prisma/client ./node_modules/@prisma/client
+
+ENV NODE_ENV=production
+ENV PORT=8000
+
+USER nestjs
+
+EXPOSE 8000
+
+# Health checks handled by kamal-proxy externally
+
+CMD ["bun", "run", "apps/api/dist/apps/api/src/main.js"]

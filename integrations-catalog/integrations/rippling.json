@@ -1,0 +1,15 @@
+{
+  "slug": "rippling",
+  "name": "Rippling",
+  "description": "Sync employees from Rippling to your organization members",
+  "category": "HR & People",
+  "authType": "oauth2",
+  "docsUrl": "https://developer.rippling.com",
+  "capabilities": [
+    "sync"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

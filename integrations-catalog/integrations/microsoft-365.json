@@ -1,0 +1,22 @@
+{
+  "slug": "microsoft-365",
+  "name": "Microsoft 365",
+  "description": "Connect Microsoft 365 to monitor device compliance, information protection, and security events.",
+  "category": "Communication",
+  "authType": "oauth2",
+  "docsUrl": "https://learn.microsoft.com/en-us/graph/api/overview",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 1,
+  "checks": [
+    {
+      "slug": "device_compliance",
+      "name": "Device Compliance Policies",
+      "description": "Verify that Intune device compliance policies are configured for secure device management",
+      "defaultSeverity": "high"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+// ===== Integration OAuth error capture =====
+// Append-only diagnostic log of OAuth callback errors, recorded by the frontend
+// when an OAuth connect redirects back with `?error=...&error_description=...`.
+// This makes failed connects diagnosable after the fact (the redirect error was
+// previously shown to the user and then lost). Never stores secrets (no auth
+// `code`, no tokens) — only the provider's error code + description.
+model IntegrationOAuthError {
+  id String @id @default(dbgenerated("generate_prefixed_cuid('ioe'::text)"))
+
+  /// Organization that initiated the OAuth flow.
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  /// User that initiated it (from the session), if available.
+  userId String? @map("user_id")
+
+  /// Provider slug (e.g. "github", "slack").
+  providerSlug String @map("provider_slug")
+
+  /// OAuth error code from the provider redirect (e.g. "access_denied").
+  errorCode String? @map("error_code")
+
+  /// Human-readable error description from the provider redirect.
+  errorDescription String? @map("error_description")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([organizationId, providerSlug])
+  @@index([createdAt])
+  @@map("integration_oauth_errors")
+}

@@ -1,0 +1,121 @@
+// Control operating-effectiveness / design testing with sampling.
+// Gives external auditors a place to perform and record sampling-based
+// control tests (SOC 2 Type II, ISO 27001/42001 Stage 2, DORA internal
+// audit) INSIDE Matproof — the single biggest auditor-readiness gap.
+
+enum ControlTestType {
+  design // design effectiveness — is the control suitably designed?
+  operating_effectiveness // operating effectiveness — did it operate over the period?
+}
+
+enum ControlTestMethod {
+  inquiry
+  observation
+  inspection
+  reperformance
+}
+
+enum ControlTestSamplingMethod {
+  random
+  judgmental
+  systematic
+  full_population
+}
+
+enum ControlTestStatus {
+  draft
+  in_progress
+  completed
+  reviewed
+}
+
+enum ControlTestDesignConclusion {
+  effective
+  deficient
+  not_tested
+}
+
+enum ControlTestOperatingConclusion {
+  effective
+  exception_noted
+  not_tested
+}
+
+enum ControlTestSampleResult {
+  pass
+  fail
+  not_applicable
+}
+
+model ControlTest {
+  id          String  @id @default(dbgenerated("generate_prefixed_cuid('ctt'::text)"))
+  name        String
+  description String?
+
+  testType ControlTestType
+  method   ControlTestMethod
+
+  // Test period (operating-effectiveness window)
+  periodStart DateTime?
+  periodEnd   DateTime?
+  testDate    DateTime
+
+  // Sampling
+  populationSize  Int?
+  sampleSize      Int?
+  samplingMethod  ControlTestSamplingMethod?
+  exceptionsCount Int                        @default(0)
+
+  // Conclusions
+  designConclusion    ControlTestDesignConclusion?
+  operatingConclusion ControlTestOperatingConclusion?
+  conclusion          String?
+
+  status ControlTestStatus @default(draft)
+
+  // Relationships
+  control        Control @relation(fields: [controlId], references: [id], onDelete: Cascade)
+  controlId      String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId String
+
+  // Optional framework-instance scoping (which framework this test evidences)
+  frameworkInstance   FrameworkInstance? @relation(fields: [frameworkInstanceId], references: [id], onDelete: SetNull)
+  frameworkInstanceId String?
+
+  // Who tested / who reviewed (sign-off)
+  tester       Member  @relation("ControlTestTester", fields: [testerId], references: [id])
+  testerId     String
+  reviewedBy   Member? @relation("ControlTestReviewer", fields: [reviewedById], references: [id])
+  reviewedById String?
+  reviewedAt   DateTime?
+
+  samples ControlTestSample[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([organizationId, controlId])
+  @@index([controlId, status])
+}
+
+model ControlTestSample {
+  id            String @id @default(dbgenerated("generate_prefixed_cuid('cts'::text)"))
+  controlTest   ControlTest @relation(fields: [controlTestId], references: [id], onDelete: Cascade)
+  controlTestId String
+
+  sampleRef String // identifier of the sampled item (e.g. ticket #, date, user)
+  result    ControlTestSampleResult
+  note      String?
+
+  // Soft reference to an EvidenceLink backing this sample (no FK to keep the
+  // hot evidence model untouched; resolved in the UI/service layer).
+  evidenceLinkId String?
+
+  testedAt  DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([controlTestId, sampleRef])
+  @@index([controlTestId])
+}

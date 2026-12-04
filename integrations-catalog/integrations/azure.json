@@ -1,0 +1,15 @@
+{
+  "slug": "azure",
+  "name": "Microsoft Azure",
+  "description": "Monitor alerting configurations in Microsoft Azure",
+  "category": "Cloud",
+  "authType": "custom",
+  "docsUrl": "https://docs.microsoft.com/en-us/azure/defender-for-cloud/",
+  "capabilities": [
+    "checks"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}

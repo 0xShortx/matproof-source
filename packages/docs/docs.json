@@ -1,0 +1,171 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Matproof - Documentation",
+  "colors": {
+    "primary": "#0E0E10",
+    "light": "#E6E6E6",
+    "dark": "#0E0E10"
+  },
+  "favicon": "/favicon.ico",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Getting Started",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "frameworks/overview"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Frameworks",
+        "groups": [
+          {
+            "group": "EU Financial Services",
+            "pages": [
+              "frameworks/dora",
+              "frameworks/nis2",
+              "frameworks/gdpr",
+              "frameworks/bafin-marisk"
+            ]
+          },
+          {
+            "group": "International Standards",
+            "pages": [
+              "frameworks/iso-27001",
+              "frameworks/iso-42001",
+              "frameworks/iso-9001",
+              "frameworks/soc-2",
+              "frameworks/hipaa",
+              "frameworks/pci-dss",
+              "frameworks/nen-7510",
+              "frameworks/nist",
+              "frameworks/nist-800-53"
+            ]
+          },
+          {
+            "group": "AI & Emerging",
+            "pages": [
+              "frameworks/eu-ai-act",
+              "frameworks/cyber-resilience-act",
+              "frameworks/csrd"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Features",
+        "groups": [
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/ai-policy-editor",
+              "features/custom-frameworks",
+              "features/findings",
+              "features/evidence-collection",
+              "features/evidence-review",
+              "features/vendor-management",
+              "features/risk-management",
+              "features/audit-management"
+            ]
+          },
+          {
+            "group": "Security",
+            "pages": [
+              "features/penetration-tests",
+              "features/device-agent",
+              "features/cloud-tests"
+            ]
+          },
+          {
+            "group": "Collaboration",
+            "pages": [
+              "features/trust-portal",
+              "features/security-questionnaire",
+              "features/rbac-roles"
+            ]
+          },
+          {
+            "group": "Plans",
+            "pages": [
+              "features/plans"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Integrations",
+        "groups": [
+          {
+            "group": "Platform Overview",
+            "pages": [
+              "integrations/index"
+            ]
+          },
+          {
+            "group": "Integration Guides",
+            "pages": [
+              "integrations/aikido",
+              "integrations/mistral"
+            ]
+          },
+          {
+            "group": "Developer Guides",
+            "pages": [
+              "integrations/writing-integrations",
+              "integrations/authentication",
+              "integrations/variables",
+              "integrations/checks",
+              "integrations/contributing"
+            ]
+          },
+          {
+            "group": "Self-Hosting",
+            "pages": [
+              "self-hosting/docker",
+              "self-hosting/env-reference",
+              "integrations/oauth-setup"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API",
+        "openapi": { "source": "./openapi.json" }
+      }
+    ],
+    "global": {
+      "anchors": []
+    }
+  },
+  "logo": {
+    "light": "/logo/matproof-dark.svg",
+    "dark": "/logo/matproof-white.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "mailto:support@matproof.com"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get Started",
+      "href": "https://app.matproof.com"
+    }
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/trymatproof",
+      "github": "https://github.com/0xShortx/matproof",
+      "linkedin": "https://linkedin.com/company/matproof"
+    }
+  }
+}

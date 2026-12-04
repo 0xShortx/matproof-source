@@ -1,0 +1,29 @@
+{
+  "slug": "google-workspace",
+  "name": "Google Workspace",
+  "description": "Monitor security settings and user compliance in Google Workspace",
+  "category": "Identity & Access",
+  "authType": "oauth2",
+  "docsUrl": "https://developers.google.com/admin-sdk",
+  "capabilities": [
+    "checks",
+    "sync"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 2,
+  "checks": [
+    {
+      "slug": "two-factor-auth",
+      "name": "2-Step Verification Enabled",
+      "description": "Verify all users have 2-Step Verification (2FA) enabled in Google Workspace",
+      "defaultSeverity": "medium"
+    },
+    {
+      "slug": "employee-access",
+      "name": "Employee Access Review",
+      "description": "Fetch all employees and their roles from Google Workspace for access review",
+      "defaultSeverity": "medium"
+    }
+  ]
+}

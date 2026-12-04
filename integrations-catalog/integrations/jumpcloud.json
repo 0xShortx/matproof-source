@@ -1,0 +1,23 @@
+{
+  "slug": "jumpcloud",
+  "name": "JumpCloud",
+  "description": "Sync users from JumpCloud as employees for access review and compliance.",
+  "category": "Identity & Access",
+  "authType": "api_key",
+  "docsUrl": "https://docs.matproof.com/integrations/jumpcloud",
+  "capabilities": [
+    "checks",
+    "sync"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 1,
+  "checks": [
+    {
+      "slug": "employee-sync",
+      "name": "Employee Sync",
+      "description": "Sync users from JumpCloud as employees for access review and verification",
+      "defaultSeverity": "info"
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Matproof</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+--primary: #1a56db;
+--primary-light: #e8eefb;
+--text: #1f2937;
+--text-muted: #6b7280;
+--border: #e5e7eb;
+--bg: #ffffff;
+--bg-muted: #f9fafb;
+--success: #059669;
+--warning: #d97706;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+color: var(--text);
+background: var(--bg);
+line-height: 1.7;
+max-width: 800px;
+margin: 0 auto;
+padding: 40px 32px;
+font-size: 15px;
+}
+
+h1 {
+font-size: 28px;
+font-weight: 700;
+color: var(--primary);
+margin-bottom: 8px;
+padding-bottom: 16px;
+border-bottom: 3px solid var(--primary);
+}
+h2 {
+font-size: 22px;
+font-weight: 600;
+color: var(--text);
+margin-top: 40px;
+margin-bottom: 16px;
+padding-bottom: 8px;
+border-bottom: 1px solid var(--border);
+}
+h3 {
+font-size: 17px;
+font-weight: 600;
+color: var(--text);
+margin-top: 28px;
+margin-bottom: 12px;
+}
+h4 {
+font-size: 15px;
+font-weight: 600;
+color: var(--text-muted);
+margin-top: 20px;
+margin-bottom: 8px;
+}
+p { margin-bottom: 12px; }
+
+blockquote {
+background: var(--primary-light);
+border-left: 4px solid var(--primary);
+padding: 12px 16px;
+margin: 16px 0;
+border-radius: 0 8px 8px 0;
+font-size: 14px;
+}
+blockquote p { margin-bottom: 4px; }
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 16px 0;
+font-size: 14px;
+}
+thead {
+background: var(--bg-muted);
+}
+th {
+font-weight: 600;
+text-align: left;
+padding: 10px 12px;
+border: 1px solid var(--border);
+font-size: 13px;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+color: var(--text-muted);
+}
+td {
+padding: 10px 12px;
+border: 1px solid var(--border);
+vertical-align: top;
+}
+tr:nth-child(even) { background: var(--bg-muted); }
+
+ul, ol {
+margin: 8px 0 16px 24px;
+}
+li {
+margin-bottom: 4px;
+}
+li > ul, li > ol {
+margin-top: 4px;
+margin-bottom: 4px;
+}
+
+ul li input[type="checkbox"] {
+margin-right: 8px;
+transform: scale(1.2);
+}
+
+code {
+background: var(--bg-muted);
+padding: 2px 6px;
+border-radius: 4px;
+font-size: 13px;
+font-family: 'SF Mono', 'Fira Code', monospace;
+}
+pre {
+background: #1f2937;
+color: #e5e7eb;
+padding: 16px;
+border-radius: 8px;
+overflow-x: auto;
+margin: 16px 0;
+font-size: 13px;
+}
+pre code {
+background: none;
+padding: 0;
+color: inherit;
+}
+
+hr {
+border: none;
+border-top: 2px solid var(--border);
+margin: 32px 0;
+}
+
+strong { font-weight: 600; }
+
+a {
+color: var(--primary);
+text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+body::after {
+content: '';
+display: block;
+margin-top: 48px;
+padding-top: 24px;
+border-top: 2px solid var(--primary);
+}
+
+@media print {
+body {
+max-width: 100%;
+padding: 20px;
+font-size: 12px;
+}
+h1 { font-size: 22px; }
+h2 { font-size: 18px; page-break-after: avoid; }
+h3 { font-size: 14px; page-break-after: avoid; }
+table { font-size: 11px; page-break-inside: avoid; }
+th { font-size: 10px; }
+pre { font-size: 10px; }
+blockquote { page-break-inside: avoid; }
+h2, h3 { page-break-after: avoid; }
+table, pre, blockquote { page-break-inside: avoid; }
+a { color: var(--text); }
+a[href]::after { content: none; }
+@page {
+margin: 2cm;
+@bottom-center {
+content: "Matproof — matproof.com";
+font-size: 10px;
+color: #6b7280;
+}
+}
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Matproof</h1>
+</header>
+<h1 id="compliance-quickstart-checklist">Compliance Quickstart
+Checklist</h1>
+<blockquote>
+<p><strong>Matproof — Your first 30 days</strong></p>
+</blockquote>
+<p>Use this checklist to track your compliance setup progress. Applies
+to all frameworks (DORA, ISO 27001, SOC 2, NIS 2, GDPR, and others).
+Check off items as you complete them.</p>
+<hr />
+<h2 id="week-1-foundation">Week 1: Foundation</h2>
+<h3 id="day-1-2-platform-setup">Day 1-2: Platform Setup</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Sign in to Matproof at
+https://app.matproof.com</label></li>
+<li><label><input type="checkbox"></input>Complete the setup wizard
+(organization details, framework selection)</label></li>
+<li><label><input type="checkbox"></input>Verify selected frameworks are
+activated and controls are generated</label></li>
+<li><label><input type="checkbox"></input>Switch to your preferred language
+(DE/EN)</label></li>
+<li><label><input type="checkbox"></input>Review the compliance dashboard and
+understand the four score pillars</label></li>
+<li><label><input type="checkbox"></input>If using multiple frameworks, review
+where requirements overlap</label></li>
+</ul>
+<h3 id="day-3-5-vendor-third-party-register">Day 3-5: Vendor &amp;
+Third-Party Register</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>List all ICT/service third-party
+providers your organization uses</label></li>
+<li><label><input type="checkbox"></input>Add each vendor to Matproof with
+basic information</label></li>
+<li><label><input type="checkbox"></input>Classify each vendor as Critical /
+Important / Standard</label></li>
+<li><label><input type="checkbox"></input>For <strong>critical</strong>
+vendors: Document exit strategy, audit rights, SLA terms</label></li>
+<li><label><input type="checkbox"></input>For <strong>critical</strong>
+vendors: Record data processing locations</label></li>
+<li><label><input type="checkbox"></input>Review the register view for your
+framework (DORA Register, ISO 27001 supplier list, etc.)</label></li>
+</ul>
+<hr />
+<h2 id="week-2-policies-risks">Week 2: Policies &amp; Risks</h2>
+<h3 id="day-6-8-core-policies">Day 6-8: Core Policies</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Review auto-generated Risk
+Management policy</label></li>
+<li><label><input type="checkbox"></input>Review auto-generated Security
+Policy</label></li>
+<li><label><input type="checkbox"></input>Review auto-generated Incident
+Management Policy</label></li>
+<li><label><input type="checkbox"></input>Review auto-generated Business
+Continuity Policy</label></li>
+<li><label><input type="checkbox"></input>Review auto-generated
+Third-Party/Supplier Policy</label></li>
+<li><label><input type="checkbox"></input>Review any framework-specific
+policies (e.g., Data Protection for GDPR, Access Control for SOC
+2)</label></li>
+<li><label><input type="checkbox"></input>Customize each policy to match your
+actual processes</label></li>
+<li><label><input type="checkbox"></input>Assign a policy owner to each
+policy</label></li>
+<li><label><input type="checkbox"></input>Publish at least 3 core
+policies</label></li>
+</ul>
+<h3 id="day-9-10-risk-register">Day 9-10: Risk Register</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Identify your top 10 risks relevant
+to your frameworks</label></li>
+<li><label><input type="checkbox"></input>Add each risk to the register with
+likelihood and impact scores</label></li>
+<li><label><input type="checkbox"></input>Assign a risk owner to each
+risk</label></li>
+<li><label><input type="checkbox"></input>Document treatment strategy for each
+risk (Accept/Mitigate/Transfer/Avoid)</label></li>
+<li><label><input type="checkbox"></input>Set review deadlines for all open
+risks</label></li>
+</ul>
+<hr />
+<h2 id="week-3-team-evidence">Week 3: Team &amp; Evidence</h2>
+<h3 id="day-11-12-team-onboarding">Day 11-12: Team Onboarding</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Invite Compliance Officer / DPO
+(Admin role)</label></li>
+<li><label><input type="checkbox"></input>Invite CISO / IT Security Lead
+(Admin role)</label></li>
+<li><label><input type="checkbox"></input>Invite CTO / Engineering Lead
+(Manager role)</label></li>
+<li><label><input type="checkbox"></input>Invite other relevant team
+members</label></li>
+<li><label><input type="checkbox"></input>Ensure all members acknowledge
+published policies</label></li>
+</ul>
+<h3 id="day-13-15-evidence-collection-tasks">Day 13-15: Evidence
+Collection (Tasks)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Review all auto-generated
+tasks</label></li>
+<li><label><input type="checkbox"></input>Mark tasks as “Not Relevant” where
+they don’t apply</label></li>
+<li><label><input type="checkbox"></input>Assign tasks to responsible team
+members</label></li>
+<li><label><input type="checkbox"></input>Begin working through high-priority
+tasks</label></li>
+<li><label><input type="checkbox"></input>Upload initial evidence
+documents</label></li>
+</ul>
+<hr />
+<h2 id="week-4-integration-review">Week 4: Integration &amp; Review</h2>
+<h3 id="day-16-18-integrations-automation">Day 16-18: Integrations &amp;
+Automation</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Connect cloud providers
+(AWS/Azure/GCP) if applicable</label></li>
+<li><label><input type="checkbox"></input>Configure integration credentials in
+Settings → Secrets</label></li>
+<li><label><input type="checkbox"></input>Run initial cloud security
+scans</label></li>
+<li><label><input type="checkbox"></input>Review automated findings and link
+to risks/controls</label></li>
+</ul>
+<h3 id="day-19-20-first-compliance-review">Day 19-20: First Compliance
+Review</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Check compliance dashboard — all
+four pillars should show progress</label></li>
+<li><label><input type="checkbox"></input>Review any open findings from cloud
+scans</label></li>
+<li><label><input type="checkbox"></input>Ensure all critical vendors have
+complete DORA register entries</label></li>
+<li><label><input type="checkbox"></input>Verify core policies are published
+and acknowledged</label></li>
+<li><label><input type="checkbox"></input>Document any gaps for the next
+sprint</label></li>
+</ul>
+<hr />
+<h2 id="ongoing-monthly-maintenance">Ongoing: Monthly Maintenance</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>Review and update risk register (add
+new risks, close resolved ones)</label></li>
+<li><label><input type="checkbox"></input>Check vendor contracts approaching
+renewal</label></li>
+<li><label><input type="checkbox"></input>Review compliance scores and address
+declining areas</label></li>
+<li><label><input type="checkbox"></input>Complete new evidence tasks as they
+become due</label></li>
+<li><label><input type="checkbox"></input>Hold monthly compliance team
+meeting</label></li>
+<li><label><input type="checkbox"></input>Update policies when processes
+change</label></li>
+</ul>
+<hr />
+<h2 id="regulatory-readiness-check">Regulatory Readiness Check</h2>
+<p>Before your first audit or regulatory review, verify the items for
+your active frameworks:</p>
+<h3 id="all-frameworks">All Frameworks</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>All policies have been acknowledged
+by relevant team members</label></li>
+<li><label><input type="checkbox"></input>Evidence tasks are at least 80%
+complete</label></li>
+<li><label><input type="checkbox"></input>All critical/high risks have
+documented treatment plans</label></li>
+<li><label><input type="checkbox"></input>Vendor register is complete with all
+critical providers</label></li>
+</ul>
+<h3 id="dora-bafin-national-regulator">DORA (BaFin / National
+Regulator)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input><strong>Art. 5-6:</strong> ICT risk
+management framework policy is published</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 8:</strong> ICT asset
+inventory is documented</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 9:</strong> ICT
+security policy with access controls is published</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 11:</strong> Business
+continuity and disaster recovery plans exist</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 17-19:</strong>
+Incident classification and reporting procedures are
+documented</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 24-27:</strong> Digital
+resilience testing strategy is defined</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 28:</strong> Complete
+ICT third-party register with all critical providers</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 28:</strong> Exit
+strategies documented for critical providers</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 28:</strong>
+Concentration risk assessment completed</label></li>
+</ul>
+<h3 id="iso-27001-certification-audit">ISO 27001 (Certification
+Audit)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input><strong>Clause 4:</strong> ISMS
+scope defined and documented</label></li>
+<li><label><input type="checkbox"></input><strong>Clause 5:</strong>
+Management commitment and information security policy</label></li>
+<li><label><input type="checkbox"></input><strong>Clause 6:</strong> Risk
+assessment and treatment plan complete</label></li>
+<li><label><input type="checkbox"></input><strong>Clause 7:</strong>
+Resources, competence, and awareness documented</label></li>
+<li><label><input type="checkbox"></input><strong>Clause 8:</strong>
+Operational planning and risk treatment implemented</label></li>
+<li><label><input type="checkbox"></input><strong>Clause 9:</strong>
+Performance evaluation and internal audit completed</label></li>
+<li><label><input type="checkbox"></input><strong>Clause 10:</strong>
+Nonconformities addressed and continual improvement
+documented</label></li>
+<li><label><input type="checkbox"></input><strong>Annex A:</strong> Statement
+of Applicability (SoA) completed</label></li>
+</ul>
+<h3 id="soc-2-type-i-type-ii-audit">SOC 2 (Type I / Type II Audit)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input><strong>CC1-CC5:</strong> Control
+environment, communication, risk assessment documented</label></li>
+<li><label><input type="checkbox"></input><strong>CC6:</strong> Logical and
+physical access controls implemented</label></li>
+<li><label><input type="checkbox"></input><strong>CC7:</strong> System
+operations monitoring in place</label></li>
+<li><label><input type="checkbox"></input><strong>CC8:</strong> Change
+management procedures documented and followed</label></li>
+<li><label><input type="checkbox"></input><strong>CC9:</strong> Risk
+mitigation strategies implemented</label></li>
+<li><label><input type="checkbox"></input>Evidence of control operation over
+the examination period (Type II)</label></li>
+</ul>
+<h3 id="gdpr-dpa-audit-dpia">GDPR (DPA Audit / DPIA)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input><strong>Art. 30:</strong> Records of
+processing activities maintained</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 32:</strong> Technical
+and organizational security measures documented</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 33-34:</strong> Data
+breach notification procedures in place</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 35:</strong> Data
+protection impact assessments for high-risk processing</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 28:</strong> Data
+processing agreements with all processors</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 44-49:</strong>
+International transfer safeguards documented</label></li>
+</ul>
+<h3 id="nis-2-national-authority-audit">NIS 2 (National Authority
+Audit)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"></input><strong>Art. 21:</strong>
+Cybersecurity risk management measures implemented</label></li>
+<li><label><input type="checkbox"></input><strong>Art. 23:</strong> Incident
+reporting procedures in place (24h/72h/1 month)</label></li>
+<li><label><input type="checkbox"></input>Supply chain security measures
+documented</label></li>
+<li><label><input type="checkbox"></input>Business continuity and crisis
+management plans exist</label></li>
+<li><label><input type="checkbox"></input>Vulnerability handling and
+disclosure procedures documented</label></li>
+</ul>
+<hr />
+<h2 id="key-contacts">Key Contacts</h2>
+<table>
+<colgroup>
+<col style="width: 64%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr>
+<th>Contact</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your Matproof Account Manager</td>
+<td>Platform questions, compliance guidance</td>
+</tr>
+<tr>
+<td>support@matproof.com</td>
+<td>Technical issues</td>
+</tr>
+<tr>
+<td>BaFin IT Supervision</td>
+<td>IT-Aufsicht@bafin.de</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Matproof — DORA Compliance Platform</em>
+<em>https://matproof.com</em></p>
+</body>
+</html>

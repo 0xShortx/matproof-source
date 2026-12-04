@@ -1,0 +1,91 @@
+/// GDPR Personal Data Breach register & notification workflow (Art. 33–34).
+/// Art. 33(5) requires controllers to document ALL personal data breaches
+/// (facts, effects, remedial action) — this register is that documentation.
+/// Art. 33(1): notify the supervisory authority without undue delay and, where
+/// feasible, within 72 hours of becoming aware, unless the breach is unlikely
+/// to result in a risk. Art. 34(1): communicate to affected data subjects
+/// without undue delay when the breach is likely to result in a high risk.
+/// One row = one breach.
+model BreachIncident {
+  id             String       @id @default(dbgenerated("generate_prefixed_cuid('brch'::text)"))
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  reference String? @map("reference") // internal case reference
+  title     String  @map("title")
+  status    BreachStatus @default(DETECTED)
+
+  // Nature of the breach (Art. 33(3)(a)) — CIA triad classification + description
+  breachType  BreachType @default(CONFIDENTIALITY) @map("breach_type")
+  description String?    @map("description")
+
+  // Timeline — the Art. 33 72h clock runs from awareness.
+  occurredAt   DateTime? @map("occurred_at")   // when the breach happened (if known)
+  discoveredAt DateTime  @default(now()) @map("discovered_at") // when the controller became aware
+  authorityDeadline DateTime @map("authority_deadline") // discoveredAt + 72h (Art. 33(1))
+
+  // Affected scope (Art. 33(3)(a))
+  dataSubjectCategories String[] @map("data_subject_categories")
+  approxDataSubjects    Int?     @map("approx_data_subjects")
+  dataCategories        String[] @map("data_categories")
+  approxRecords         Int?     @map("approx_records")
+
+  // Consequences & remediation (Art. 33(3)(c)(d))
+  likelyConsequences String? @map("likely_consequences")
+  measuresTaken      String? @map("measures_taken")
+  dpoContact         String? @map("dpo_contact") // Art. 33(3)(b) / 34(2)
+
+  // Risk assessment — drives whether Art. 33 / Art. 34 notification is required
+  riskLevel      BreachRiskLevel @default(MEDIUM) @map("risk_level")
+  riskAssessment String?         @map("risk_assessment")
+
+  // Art. 33 — supervisory authority notification
+  authorityNotificationRequired Boolean   @default(true) @map("authority_notification_required")
+  authorityNotifiedAt           DateTime? @map("authority_notified_at")
+  supervisoryAuthority          String?   @map("supervisory_authority") // e.g. BfDI, CNIL, ...
+  authorityReference            String?   @map("authority_reference")
+  authorityDelayReason          String?   @map("authority_delay_reason") // required if notified > 72h (Art. 33(1))
+
+  // Art. 34 — communication to data subjects
+  dataSubjectsNotificationRequired Boolean   @default(false) @map("data_subjects_notification_required")
+  dataSubjectsNotifiedAt           DateTime? @map("data_subjects_notified_at")
+  dataSubjectsNotificationMethod   String?   @map("data_subjects_notification_method")
+  // Art. 34(3) exemption relied on (encryption / subsequent measures / disproportionate effort → public communication)
+  dataSubjectsExemption            String?   @map("data_subjects_exemption")
+
+  notes String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([organizationId])
+  @@index([organizationId, status])
+  @@index([authorityDeadline])
+  @@map("breach_incidents")
+}
+
+/// CIA classification of a personal data breach (Art. 4(12) / EDPB guidance).
+enum BreachType {
+  CONFIDENTIALITY // unauthorised disclosure of / access to personal data
+  INTEGRITY // unauthorised or accidental alteration of personal data
+  AVAILABILITY // accidental or unlawful loss of access to / destruction of personal data
+}
+
+/// Breach lifecycle state machine.
+enum BreachStatus {
+  DETECTED
+  UNDER_ASSESSMENT
+  CONTAINED
+  AUTHORITY_NOTIFIED
+  DATA_SUBJECTS_NOTIFIED
+  NO_NOTIFICATION_REQUIRED
+  CLOSED
+}
+
+/// Risk to the rights and freedoms of data subjects — determines the Art. 33 /
+/// Art. 34 notification obligations.
+enum BreachRiskLevel {
+  HIGH // Art. 34 communication to data subjects likely required
+  MEDIUM // Art. 33 authority notification likely required
+  LOW // may be exempt from notification (unlikely to result in a risk)
+}

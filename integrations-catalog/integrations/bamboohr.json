@@ -1,0 +1,15 @@
+{
+  "slug": "bamboohr",
+  "name": "BambooHR",
+  "description": "Sync employees and track onboarding/offboarding from BambooHR",
+  "category": "HR & People",
+  "authType": "api_key",
+  "docsUrl": "https://documentation.bamboohr.com/reference/get-employee",
+  "capabilities": [
+    "sync"
+  ],
+  "source": "code",
+  "status": "live",
+  "checkCount": 0,
+  "checks": []
+}
